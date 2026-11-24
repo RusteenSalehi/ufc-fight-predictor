@@ -47,9 +47,7 @@ ATTRIBUTE_LABELS = {
 
 
 def feature_config(pipeline: Mapping) -> FeatureConfig:
-    raw = dict(pipeline["config"])
-    raw["train_end"] = date.fromisoformat(raw["train_end"])
-    return FeatureConfig(**raw)
+    return FeatureConfig.from_dict(pipeline["config"])
 
 
 def feature_store(

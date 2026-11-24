@@ -21,7 +21,7 @@ import logging
 import os
 import sys
 from dataclasses import replace
-from datetime import UTC, date, datetime
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
@@ -102,9 +102,7 @@ def _load_data(db_path: Path) -> FeatureData | None:
 
 def feature_config_from(meta: dict) -> FeatureConfig:
     """The feature settings a saved model's inputs were built with."""
-    raw = dict(meta["config"])
-    raw["train_end"] = date.fromisoformat(raw["train_end"])
-    return FeatureConfig(**raw)
+    return FeatureConfig.from_dict(meta["config"])
 
 
 # --- train ---------------------------------------------------------------------

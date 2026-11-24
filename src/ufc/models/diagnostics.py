@@ -524,11 +524,9 @@ def main(argv: list[str] | None = None) -> int:
     backtest = json.loads((args.eval / "walk_forward.json").read_text())
     candidate, _ = registry.load_candidate(args.models, version)
     config = registry.read_json(args.models, version, "config.json")
-    raw = dict(
+    feature_config = FeatureConfig.from_dict(
         registry.read_json(args.models, version, "feature_pipeline.json")["config"]
     )
-    raw["train_end"] = date.fromisoformat(raw["train_end"])
-    feature_config = FeatureConfig(**raw)
     conn = connect(args.db)
     try:
         data = load_feature_data(conn)

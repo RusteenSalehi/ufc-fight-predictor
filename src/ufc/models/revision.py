@@ -735,7 +735,7 @@ def calibration_window(args: argparse.Namespace) -> int:
     )
     final = build_features(
         data,
-        _config_from(pipeline["config"]),
+        FeatureConfig.from_dict(pipeline["config"]),
         FittedParams.from_dict(pipeline["params"]),
     ).frame
     recent = labelled(final[final["date"] >= pd.Timestamp(date(last.year, 1, 1))])
@@ -772,18 +772,12 @@ def calibration_window(args: argparse.Namespace) -> int:
     return 0
 
 
-def _config_from(raw: Mapping) -> FeatureConfig:
-    raw = dict(raw)
-    raw["train_end"] = date.fromisoformat(raw["train_end"])
-    return FeatureConfig(**raw)
-
-
 # --- command ---------------------------------------------------------------------
 
 
 def _feature_config(models: Path, version: str) -> FeatureConfig:
     pipeline = registry.read_json(models, version, "feature_pipeline.json")
-    return _config_from(pipeline["config"])
+    return FeatureConfig.from_dict(pipeline["config"])
 
 
 def run(args: argparse.Namespace) -> int:

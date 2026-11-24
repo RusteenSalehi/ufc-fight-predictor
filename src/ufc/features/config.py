@@ -6,7 +6,7 @@ pipeline (``python -m ufc.models train``); its default here is "off".
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date
 
@@ -60,6 +60,11 @@ class FeatureConfig:
     def __post_init__(self) -> None:
         if self.shrink_minutes < 0:
             raise ValueError("shrink_minutes cannot be negative")
+
+    @classmethod
+    def from_dict(cls, raw: Mapping) -> FeatureConfig:
+        """The settings a saved pipeline recorded (``train_end`` as ISO text)."""
+        return cls(**{**raw, "train_end": date.fromisoformat(raw["train_end"])})
 
 
 _WEIGHT_LIMIT_LBS: dict[str, float] = {

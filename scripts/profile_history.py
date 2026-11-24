@@ -229,8 +229,9 @@ def as_available(
     fighter with no profile in the capture gets no attributes."""
     version = json.loads((args.eval / "selection.json").read_text())["version"]
     candidate, _ = registry.load_candidate(args.models, version)
-    raw = registry.read_json(args.models, version, "feature_pipeline.json")["config"]
-    config = FeatureConfig(**{**raw, "train_end": date.fromisoformat(raw["train_end"])})
+    config = FeatureConfig.from_dict(
+        registry.read_json(args.models, version, "feature_pipeline.json")["config"]
+    )
     conn = connect(args.db)
     try:
         data = load_feature_data(conn)

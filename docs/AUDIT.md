@@ -183,6 +183,9 @@ without reading every line. I ran no command that writes data, trains or evaluat
 - **Batch 3 (M1, M2, M5): done.** `registry.write_json` and `registry.log_test_look` replace three and
   four copies. The `profile_history` ledger entries now carry the `git_*` fields like the others (a test
   covers `log_test_look`). The generated block of `MODEL_REPORT.md` is identical before and after.
+- **Batch 4 (F1): done.** `FeatureConfig.from_dict` replaces five copies. `feature_config_from` and
+  `predict.feature_config` stay as one-line callers (a test uses the first). `predict show` output is
+  identical before and after.
 - **Batch 5: declined.** Not done, including M4 and M6.
 - **Batch 6: declined.** The analysis modules (`revision.py`, `revision_m46.py`, `diagnostics.py`,
   `scripts/profile_history.py`) and the family 14 and 16 candidate code stay. They are the reproducible
