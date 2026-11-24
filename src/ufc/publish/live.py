@@ -37,6 +37,7 @@ from datetime import UTC, date, datetime, time, timedelta
 import numpy as np
 
 from ufc.models import metrics
+from ufc.publish.artifacts import dataset_id
 
 EARLIEST_UTC_OFFSET = timedelta(hours=14)
 """UTC+14 (Kiribati's Line Islands) is the furthest-ahead time zone, so a
@@ -161,13 +162,6 @@ class LiveOutcome:
         }
 
 
-def _dataset_id(ref: str, links: Mapping[str, str | None]) -> str | None:
-    """A prediction's fighter reference as a dataset fighter ID."""
-    if ref.startswith("wp"):
-        return links.get(ref)
-    return ref
-
-
 def score_bout(
     bout: CardBout,
     predictions: Sequence[PredictionRow],
@@ -194,8 +188,8 @@ def score_bout(
         )
     if dataset_last_event is None or dataset_last_event < bout.event_date:
         return LiveOutcome(bout, "pending", "results not in the dataset yet", chosen)
-    a_id = _dataset_id(chosen.fighter_a_ref, links)
-    b_id = _dataset_id(chosen.fighter_b_ref, links)
+    a_id = dataset_id(chosen.fighter_a_ref, links)
+    b_id = dataset_id(chosen.fighter_b_ref, links)
     if a_id is None or b_id is None:
         ref = chosen.fighter_a_ref if a_id is None else chosen.fighter_b_ref
         return LiveOutcome(

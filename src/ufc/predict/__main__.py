@@ -28,10 +28,6 @@ from ufc.publish import gate
 from ufc.publish.performance import DEFAULT_REPORTS
 
 
-def _pct(p: float) -> str:
-    return f"{100 * p:.1f}%"
-
-
 def print_summary(result: RefreshResult, publish_dir: Path) -> None:
     print(f"Refresh at {result.run_at}: {result.requests} Wikipedia request(s)")
     if result.stopped:
@@ -96,8 +92,8 @@ def print_summary(result: RefreshResult, publish_dir: Path) -> None:
     for bout in event["bouts"]:
         a, b = bout["fighter_a"], bout["fighter_b"]
         line = (
-            f"  {a['name']} {_pct(bout['p_fighter_a'])}  vs.  "
-            f"{_pct(bout['p_fighter_b'])} {b['name']}  [{bout['weight_class']}]"
+            f"  {a['name']} {show.pct(bout['p_fighter_a'])}  vs.  "
+            f"{show.pct(bout['p_fighter_b'])} {b['name']}  [{bout['weight_class']}]"
         )
         print(line)
         for reason in bout["limited_data_reasons"]:

@@ -23,6 +23,8 @@ import sys
 from datetime import date, timedelta
 from pathlib import Path
 
+from ufc.models.report import table
+
 BEGIN = "<!-- BEGIN GENERATED: scripts/data_quality.py -->"
 END = "<!-- END GENERATED -->"
 
@@ -40,18 +42,6 @@ ATTRIBUTE_LABELS = ("height", "reach", "stance", "date of birth")
 
 def pct(part: int, whole: int) -> str:
     return "n/a" if whole == 0 else f"{100 * part / whole:.1f}%"
-
-
-def table(headers: list[str], rows: list[list[object]]) -> str:
-    def cell(value: object) -> str:
-        return f"{value:,}" if isinstance(value, int) else str(value)
-
-    lines = [
-        "| " + " | ".join(headers) + " |",
-        "|" + "|".join(["---"] + ["---:"] * (len(headers) - 1)) + "|",
-    ]
-    lines += ["| " + " | ".join(cell(v) for v in row) + " |" for row in rows]
-    return "\n".join(lines)
 
 
 # --- queries -------------------------------------------------------------------

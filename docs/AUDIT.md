@@ -177,6 +177,9 @@ without reading every line. I ran no command that writes data, trains or evaluat
 
 - **Batch 1 (S1, S2, W1): done.** Removed `scripts/check_env.py`, `scripts/explain_bouts.py`,
   `formatNumber`, and the `shap`, `beautifulsoup4` and `lxml` dependencies (`uv sync` resolves).
+- **Batch 2 (P1, P2, S3): done.** `live.py` uses `artifacts.dataset_id`; `predict.show.pct` is the one
+  percent formatter; `scripts/data_quality.py` uses `ufc.models.report.table`. The generated block of
+  `DATA_QUALITY.md` is identical before and after, run with the same `--today` against the same database.
 - **Batch 5: declined.** Not done, including M4 and M6.
 - **Batch 6: declined.** The analysis modules (`revision.py`, `revision_m46.py`, `diagnostics.py`,
   `scripts/profile_history.py`) and the family 14 and 16 candidate code stay. They are the reproducible

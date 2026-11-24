@@ -47,7 +47,7 @@ def connect_readonly(path: Path) -> sqlite3.Connection:
 # --- formatting ----------------------------------------------------------------
 
 
-def _pct(p: float) -> str:
+def pct(p: float) -> str:
     return f"{100 * p:.1f}%"
 
 
@@ -79,7 +79,7 @@ def format_prediction(
     if heading:
         lines += _wrap(heading, width, "  ")
     lines += _wrap(
-        f"{name_a} {_pct(p_a)}  vs.  {_pct(p_b)} {name_b}", width, "    ", "  "
+        f"{name_a} {pct(p_a)}  vs.  {pct(p_b)} {name_b}", width, "    ", "  "
     )
     if labels:
         lines += _wrap("[" + "] [".join(labels) + "]", width, "    ")
