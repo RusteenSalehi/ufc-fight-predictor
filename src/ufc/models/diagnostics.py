@@ -29,7 +29,7 @@ import os
 import sys
 from collections.abc import Mapping, Sequence
 from dataclasses import replace
-from datetime import UTC, date, datetime
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -55,7 +55,6 @@ DEFAULT_EVAL = Path("data/reports/eval")
 DEFAULT_OUT = Path("data/reports/diagnostics")
 OUT_FILE = "era_shift.json"
 BOUTS_FILE = "era_shift_bouts.parquet"
-LEDGER_FILE = "test_diagnostics.jsonl"
 
 PROFILE_REFRESH = date(2025, 11, 22)
 """The date after which debutants' profiles are mostly incomplete
@@ -506,13 +505,6 @@ def reproduces(bouts: pd.DataFrame, backtest: dict) -> dict:
 # --- command -------------------------------------------------------------------
 
 
-def _write_json(path: Path, value: object) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(path.name + ".tmp")
-    temporary.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
-    os.replace(temporary, path)
-
-
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(
         level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s"
@@ -545,14 +537,7 @@ def main(argv: list[str] | None = None) -> int:
     frame = pd.read_parquet(args.features / FEATURES_FILE)
 
     reason = f"era-shift diagnostic of {version} (analysis only)"
-    ledger = args.models / LEDGER_FILE
-    with ledger.open("a", encoding="utf-8") as handle:
-        entry = {
-            "what": reason,
-            "run_at": datetime.now(UTC).isoformat(timespec="seconds"),
-            **{f"git_{k}": v for k, v in registry.git_state().items()},
-        }
-        handle.write(json.dumps(entry, sort_keys=True) + "\n")
+    registry.log_test_look(args.models, reason)
 
     # The requested reruns, then every other family removed in turn, to see
     # which inputs the difference between the periods depends on.
@@ -616,7 +601,7 @@ def main(argv: list[str] | None = None) -> int:
         ),
         "same_card": same_card_check(data, feature_config),
     }
-    _write_json(args.out / OUT_FILE, record)
+    registry.write_json(args.out / OUT_FILE, record)
     bouts.to_parquet(args.out / BOUTS_FILE, index=False)
     print(f"Wrote {args.out / OUT_FILE} and {args.out / BOUTS_FILE}")
     print(f"Saved backtest reproduced: {record['reproduces_saved_backtest']}")

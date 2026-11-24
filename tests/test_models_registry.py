@@ -249,3 +249,12 @@ def test_git_state_reports_commit_and_dirtiness(tmp_path):
     assert state["commit"] is None or len(state["commit"]) == 40
     outside = registry.git_state(tmp_path)
     assert outside == {"commit": None, "dirty": None}
+
+
+def test_log_test_look_records_the_git_fields(tmp_path):
+    registry.log_test_look(tmp_path, "a look")
+    registry.log_test_look(tmp_path, "another look")
+    lines = (tmp_path / registry.DIAGNOSTICS_LEDGER_FILE).read_text().splitlines()
+    first = json.loads(lines[0])
+    assert len(lines) == 2
+    assert {"what", "run_at", "git_commit", "git_dirty"} == set(first)

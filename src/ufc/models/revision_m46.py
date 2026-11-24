@@ -48,8 +48,6 @@ from ufc.models.revision import (
     VALIDATION,
     Variant,
     _feature_config,
-    _log_test_look,
-    _write_json,
     reproduces_backtest,
     run_backtest,
     run_validation,
@@ -218,7 +216,7 @@ def run(args: argparse.Namespace) -> int:
             f"model revision M4.6 of {version} (analysis only; 2025-2026 reported "
             "as a secondary, already-seen check, not used for any decision)"
         )
-        _log_test_look(args.models, reason)
+        registry.log_test_look(args.models, reason)
     logger.info("backtest: %d years x %d variants", len(years), len(VARIANTS))
     bouts = run_backtest(
         data, candidate.recipe, config, list(VARIANTS), years, reason, args.jobs
@@ -247,7 +245,7 @@ def run(args: argparse.Namespace) -> int:
     record["rule"] = apply_rule(record[VALIDATION], record[BACKTEST])
 
     args.out.mkdir(parents=True, exist_ok=True)
-    _write_json(args.out / "revision.json", record)
+    registry.write_json(args.out / "revision.json", record)
     valid.to_parquet(args.out / "validation.parquet", index=False)
     bouts.to_parquet(args.out / "backtest.parquet", index=False)
     print(f"Wrote {args.out / 'revision.json'}")
@@ -278,7 +276,7 @@ def ablation(args: argparse.Namespace) -> int:
     result = ablate(splits, recipe, families, args.seeds, args.jobs)
     splits.assert_test_locked("revision M4.6: ablation")
     out = {"candidate": version, "with": "performance", "ablation": result}
-    _write_json(args.out / "ablation.json", out)
+    registry.write_json(args.out / "ablation.json", out)
     print(f"Wrote {args.out / 'ablation.json'}; full {result['full_log_loss']:.4f}")
     for row in result["families"]:
         print(
@@ -376,7 +374,7 @@ def transform(args: argparse.Namespace) -> int:
     example bouts. Logged as a look at the test period because examples and
     finish summaries include 2025-2026 bouts; no model is scored."""
     version, _, config, data = _context(args)
-    _log_test_look(
+    registry.log_test_look(
         args.models,
         "model revision M4.6: performance transform sanity checks and example "
         "bouts (analysis only; no model scored, nothing used for a decision)",
@@ -548,7 +546,7 @@ def transform(args: argparse.Namespace) -> int:
     ]
 
     args.out.mkdir(parents=True, exist_ok=True)
-    _write_json(args.out / "transform.json", out)
+    registry.write_json(args.out / "transform.json", out)
     print(f"Wrote {args.out / 'transform.json'}")
     for period, row in out["decisions"].items():
         a = row["all"]

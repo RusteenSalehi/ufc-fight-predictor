@@ -89,13 +89,6 @@ TEST_FILE = "test_metrics.json"
 WALK_FORWARD_FILE = "walk_forward.json"
 
 
-def _write_json(path: Path, value: object) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(path.name + ".tmp")
-    temporary.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
-    os.replace(temporary, path)
-
-
 def _load_data(db_path: Path) -> FeatureData | None:
     if not db_path.exists():
         print(f"No database at {db_path}; run the ingest load first.", file=sys.stderr)
@@ -275,7 +268,7 @@ def _save_selection(
         "elo_fit": chosen_meta.get("elo_fit"),
         "rate_prior_classes": chosen_meta["params"]["rate_priors"]["n_bouts"],
     }
-    _write_json(args.reports / SELECTION_FILE, report)
+    registry.write_json(args.reports / SELECTION_FILE, report)
     plots.period_plots(
         report["validation"], args.reports / "plots" / "validation", "Validation period"
     )
@@ -418,8 +411,8 @@ def run_evaluate(args: argparse.Namespace) -> int:
     backtest["already_seen"] = record["already_seen"]
 
     registry.record_test_metrics(args.models, version, record)
-    _write_json(args.reports / TEST_FILE, record)
-    _write_json(args.reports / WALK_FORWARD_FILE, backtest)
+    registry.write_json(args.reports / TEST_FILE, record)
+    registry.write_json(args.reports / WALK_FORWARD_FILE, backtest)
     plots.period_plots(record, args.reports / "plots" / "test", "Test period")
     plots.walk_forward(backtest, args.reports / "plots" / "walk_forward.png")
     looks = registry.append_ledger(
@@ -538,7 +531,7 @@ def run_refit(args: argparse.Namespace) -> int:
         "checks_passed": passed,
     }
     if not passed:
-        _write_json(args.reports / REFIT_FILE, record)
+        registry.write_json(args.reports / REFIT_FILE, record)
         print("A sanity check failed; nothing was saved.", file=sys.stderr)
         print(json.dumps(checks, indent=2), file=sys.stderr)
         return 1
@@ -587,7 +580,7 @@ def run_refit(args: argparse.Namespace) -> int:
         },
     )
     record["version"] = saved.version
-    _write_json(args.reports / REFIT_FILE, record)
+    registry.write_json(args.reports / REFIT_FILE, record)
 
     cal, versus = record["calibration"], checks["versus_candidate"]
     print(f"Refit of {parent} on bouts through {record['fitted_through']}")

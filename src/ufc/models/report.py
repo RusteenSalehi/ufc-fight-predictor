@@ -97,13 +97,13 @@ def _group_table(groups: Mapping[str, Mapping[str, Mapping]], label: str) -> str
 # --- sections ------------------------------------------------------------------
 
 
-def _header(selection: Mapping, manifest: Mapping, config: Mapping) -> list[str]:
+def _header(selection: Mapping, manifest: Mapping) -> list[str]:
     splits = selection["splits"]
     recipe = selection["selected"]["recipe"]
     dataset = manifest["dataset"]
     meta = selection["feature_meta"]
     elo, elo_fit = meta["elo"], meta["elo_fit"]
-    lines = [
+    return [
         "## Candidate",
         "",
         f"- Registry version: `{manifest['version']}` (created {manifest['created_at']})",
@@ -167,7 +167,6 @@ def _header(selection: Mapping, manifest: Mapping, config: Mapping) -> list[str]
         ),
         "",
     ]
-    return lines
 
 
 def _attribute_gap(selection: Mapping) -> list[str]:
@@ -464,7 +463,7 @@ def _calibration(selection: Mapping) -> list[str]:
 
 
 def _period(record: Mapping, title: str, note: str) -> list[str]:
-    lines = [
+    return [
         title,
         "",
         f"{record['n_bouts']:,} bouts from {record['first_date']} to {record['last_date']}: "
@@ -510,7 +509,6 @@ def _period(record: Mapping, title: str, note: str) -> list[str]:
         ),
         "",
     ]
-    return lines
 
 
 def _breakdowns(record: Mapping) -> list[str]:
@@ -753,7 +751,7 @@ def generated_block(
     ledger: Sequence[Mapping],
 ) -> str:
     lines: list[str] = []
-    lines += _header(selection, manifest, config)
+    lines += _header(selection, manifest)
     lines += _attribute_gap(selection)
     lines += _shrinkage(selection)
     lines += _levels(selection)

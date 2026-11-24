@@ -37,7 +37,7 @@ import os
 import sys
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field, replace
-from datetime import UTC, date, datetime
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -81,7 +81,6 @@ ELO_GAPS: tuple[float, ...] = (50.0, 100.0)
 
 DEFAULT_DB = Path("data/ufc.db")
 DEFAULT_OUT = Path("data/reports/revision")
-LEDGER_FILE = "test_diagnostics.jsonl"
 N_BOOT = 2000
 
 VALIDATION = "validation"
@@ -703,7 +702,7 @@ def calibration_window(args: argparse.Namespace) -> int:
         f"model revision M4.5: calibration window for the refit of {version} "
         "(analysis only; nothing saved or adopted)"
     )
-    _log_test_look(args.models, reason)
+    registry.log_test_look(args.models, reason)
     last = max(b.date for b in data.bouts)
     valid_start, test_start = SPLIT_DATES.valid_start, SPLIT_DATES.test_start
 
@@ -763,7 +762,7 @@ def calibration_window(args: argparse.Namespace) -> int:
             "production_spread": spread(cal.apply(raw)),
             "out_of_time_spread_calibrated": spread(cal.apply(frame["p"].to_numpy())),
         }
-    _write_json(args.out / "calibration_window.json", out)
+    registry.write_json(args.out / "calibration_window.json", out)
     print(f"Wrote {args.out / 'calibration_window.json'}")
     for name, row in out["windows"].items():
         print(
@@ -782,26 +781,9 @@ def _config_from(raw: Mapping) -> FeatureConfig:
 # --- command ---------------------------------------------------------------------
 
 
-def _write_json(path: Path, value: object) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(path.name + ".tmp")
-    temporary.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
-    os.replace(temporary, path)
-
-
 def _feature_config(models: Path, version: str) -> FeatureConfig:
     pipeline = registry.read_json(models, version, "feature_pipeline.json")
     return _config_from(pipeline["config"])
-
-
-def _log_test_look(models: Path, what: str) -> None:
-    entry = {
-        "what": what,
-        "run_at": datetime.now(UTC).isoformat(timespec="seconds"),
-        **{f"git_{k}": v for k, v in registry.git_state().items()},
-    }
-    with (models / LEDGER_FILE).open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(entry, sort_keys=True) + "\n")
 
 
 def run(args: argparse.Namespace) -> int:
@@ -865,7 +847,7 @@ def run(args: argparse.Namespace) -> int:
             f"model revision M4.5 of {version} (analysis only; 2025-2026 reported "
             "as a secondary, already-seen check, not used for any decision)"
         )
-        _log_test_look(args.models, reason)
+        registry.log_test_look(args.models, reason)
     logger.info("backtest: %d years x %d variants", len(years), len(variants))
     bouts = run_backtest(
         data, candidate.recipe, config, variants, years, reason, args.jobs
@@ -893,7 +875,7 @@ def run(args: argparse.Namespace) -> int:
 
     args.out.mkdir(parents=True, exist_ok=True)
     tag = "-".join(names)
-    _write_json(args.out / f"revision_{tag}.json", record)
+    registry.write_json(args.out / f"revision_{tag}.json", record)
     valid.to_parquet(args.out / f"validation_{tag}.parquet", index=False)
     bouts.to_parquet(args.out / f"backtest_{tag}.parquet", index=False)
     print(f"Wrote {args.out / f'revision_{tag}.json'}")

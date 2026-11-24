@@ -30,10 +30,12 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import platform
 import subprocess
 from collections.abc import Mapping
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from importlib.metadata import version as package_version
 from pathlib import Path
 
@@ -48,6 +50,7 @@ from ufc.models.recipe import Candidate, Recipe
 DEFAULT_ROOT = Path("data/models")
 APPROVED_FILE = "approved.json"
 LEDGER_FILE = "test_evaluations.jsonl"
+DIAGNOSTICS_LEDGER_FILE = "test_diagnostics.jsonl"
 MANIFEST = "manifest.json"
 TEST_METRICS = "test_metrics.json"
 _PACKAGES = ("xgboost", "lightgbm", "numpy", "pandas", "scikit-learn")
@@ -63,6 +66,14 @@ def file_sha256(path: Path) -> str:
 
 def _dump(value: object) -> str:
     return json.dumps(value, indent=2, sort_keys=True) + "\n"
+
+
+def write_json(path: Path, value: object) -> None:
+    """Replace ``path`` with ``value`` as JSON, all or nothing."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(_dump(value))
+    os.replace(temporary, path)
 
 
 def dataset_hash(frame: pd.DataFrame, spec: FeatureSpec) -> str:
@@ -285,6 +296,17 @@ def append_ledger(root: Path, entry: Mapping) -> int:
     with path.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(dict(entry), sort_keys=True) + "\n")
     return len(read_ledger(root))
+
+
+def log_test_look(models: Path, what: str) -> None:
+    """Record an analysis that reads test-period rows (DECISIONS D45)."""
+    entry = {
+        "what": what,
+        "run_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        **{f"git_{k}": v for k, v in git_state().items()},
+    }
+    with (models / DIAGNOSTICS_LEDGER_FILE).open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(entry, sort_keys=True) + "\n")
 
 
 def read_ledger(root: Path) -> list[dict]:

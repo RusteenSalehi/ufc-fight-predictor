@@ -33,7 +33,7 @@ import sys
 import time
 from collections.abc import Callable, Mapping
 from dataclasses import replace
-from datetime import UTC, date, datetime, timedelta
+from datetime import date, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -59,7 +59,7 @@ from ufc.ingest.parsing import (
     parse_stance,
 )
 from ufc.models import registry
-from ufc.models.diagnostics import LEDGER_FILE, group_summaries
+from ufc.models.diagnostics import group_summaries
 from ufc.models.metrics import bootstrap_mean_interval, bout_log_loss, summary
 from ufc.models.splits import Splits, attribute_gap, labelled
 
@@ -243,12 +243,7 @@ def as_available(
         for fighter in data.fighters
     }
     reason = f"era-shift diagnostic of {version} (analysis only): profiles as available"
-    with (args.models / LEDGER_FILE).open("a", encoding="utf-8") as handle:
-        entry = {
-            "what": reason,
-            "run_at": datetime.now(UTC).isoformat(timespec="seconds"),
-        }
-        handle.write(json.dumps(entry, sort_keys=True) + "\n")
+    registry.log_test_look(args.models, reason)
     start, end = date.fromisoformat(args.test_start), date.fromisoformat(captured[:10])
     out: dict = {
         "capture": captured,

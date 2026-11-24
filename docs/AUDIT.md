@@ -180,6 +180,9 @@ without reading every line. I ran no command that writes data, trains or evaluat
 - **Batch 2 (P1, P2, S3): done.** `live.py` uses `artifacts.dataset_id`; `predict.show.pct` is the one
   percent formatter; `scripts/data_quality.py` uses `ufc.models.report.table`. The generated block of
   `DATA_QUALITY.md` is identical before and after, run with the same `--today` against the same database.
+- **Batch 3 (M1, M2, M5): done.** `registry.write_json` and `registry.log_test_look` replace three and
+  four copies. The `profile_history` ledger entries now carry the `git_*` fields like the others (a test
+  covers `log_test_look`). The generated block of `MODEL_REPORT.md` is identical before and after.
 - **Batch 5: declined.** Not done, including M4 and M6.
 - **Batch 6: declined.** The analysis modules (`revision.py`, `revision_m46.py`, `diagnostics.py`,
   `scripts/profile_history.py`) and the family 14 and 16 candidate code stay. They are the reproducible
