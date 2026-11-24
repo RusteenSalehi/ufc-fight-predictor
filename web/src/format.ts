@@ -62,7 +62,3 @@ export function formatStat(value: number | null, kind: string): string {
       return value.toFixed(2)
   }
 }
-
-export function formatNumber(value: number, digits: number): string {
-  return value.toFixed(digits)
-}

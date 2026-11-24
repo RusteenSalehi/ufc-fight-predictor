@@ -762,7 +762,7 @@ and `calibration_window.json` beside it, which two commands write:
     uv run python -m ufc.models.revision calibration-window
 
 **Trigger.** In upcoming predictions, age was the largest SHAP contribution in bouts where an older,
-higher-rated fighter meets a much younger one (`scripts/explain_bouts.py`). The hypothesis: age-gap bouts
+higher-rated fighter meets a much younger one (`scripts/explain_bouts.py`, since removed; last at commit `5b0acd0`, whose job `uv run python -m ufc.predict show` now does). The hypothesis: age-gap bouts
 are confounded with matchmaking (declining veterans booked against prospects), so the model over-penalises
 age when the older fighter is still elite. The question came from upcoming bouts; none of them is used
 below. The variants and the adoption rule were registered in DECISIONS D54 after step 1 and before any

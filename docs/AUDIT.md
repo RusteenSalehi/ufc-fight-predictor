@@ -170,3 +170,14 @@ If you decline batch 6, do M4 in batch 5 instead and keep everything else as it 
 Not checked: I read the model-analysis, predict, publish and odds modules closely. I skimmed `ingest/`,
 `features/fighter.py`, `matchup.py`, `models/select.py`, `refit.py`, `report.py` and the web pages
 without reading every line. I ran no command that writes data, trains or evaluates.
+
+---
+
+## Status
+
+- **Batch 1 (S1, S2, W1): done.** Removed `scripts/check_env.py`, `scripts/explain_bouts.py`,
+  `formatNumber`, and the `shap`, `beautifulsoup4` and `lxml` dependencies (`uv sync` resolves).
+- **Batch 5: declined.** Not done, including M4 and M6.
+- **Batch 6: declined.** The analysis modules (`revision.py`, `revision_m46.py`, `diagnostics.py`,
+  `scripts/profile_history.py`) and the family 14 and 16 candidate code stay. They are the reproducible
+  evidence behind the numbers in `docs/MODEL_REPORT.md` (hard rule 2).

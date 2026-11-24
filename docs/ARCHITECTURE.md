@@ -233,7 +233,7 @@ The build is static files; the routes above exist only in the browser (D71). The
 |---|---|
 | S3 | Database file, published JSON, frontend build, model artifacts |
 | CloudFront | Serves the frontend and public JSON |
-| Lambda (container image) | Weekly refresh: fetch the dataset snapshot and upcoming cards, predict, validate, publish. Container image because XGBoost and SHAP exceed zip size limits |
+| Lambda (container image) | Weekly refresh: fetch the dataset snapshot and upcoming cards, predict, validate, publish. Container image because XGBoost, LightGBM and the pandas stack exceed zip size limits |
 | EventBridge Scheduler | Triggers the refresh (more often in fight week) |
 | Lambda + function URL or HTTP API | Analyst endpoint |
 | DynamoDB (on-demand) | Analyst rate limits and daily spend counter |
