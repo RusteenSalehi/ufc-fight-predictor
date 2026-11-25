@@ -1,12 +1,88 @@
-"""uv run python -m ufc.odds snapshot   one MMA h2h call, raw response stored in data/odds/raw/."""
+"""uv run python -m ufc.odds snapshot   one MMA h2h call, raw response stored in data/odds/raw/.
+uv run python -m ufc.odds match      read-only: how stored snapshots match our bouts (D72).
+"""
 
 from __future__ import annotations
 
 import argparse
 import sys
+from collections import Counter
 from pathlib import Path
 
 from ufc.odds import capture
+from ufc.odds import match as odds
+
+
+def run_match(args: argparse.Namespace) -> int:
+    """Print matches, partial and ambiguous feed bouts, and each card's closing
+    status. Opens the database read-only and writes nothing."""
+    from ufc.predict.resolve import load_wikipedia_overrides, resolver_from_snapshot
+    from ufc.predict.show import ShowError, connect_readonly
+
+    try:
+        snapshots = odds.load_snapshots(args.dir)
+        conn = connect_readonly(args.db)
+    except (odds.OddsDataError, ShowError) as exc:
+        print(f"Cannot match: {exc}", file=sys.stderr)
+        return 1
+    try:
+        links = dict(
+            conn.execute("SELECT provisional_id, fighter_id FROM provisional_fighters")
+        )
+        names = dict(conn.execute("SELECT event_key, name FROM upcoming_events"))
+        matcher = odds.Matcher(
+            odds.read_our_bouts(conn),
+            resolver_from_snapshot(args.snapshot, load_wikipedia_overrides()),
+            links,
+            odds.load_odds_overrides(),
+        )
+    finally:
+        conn.close()
+    book = odds.OddsBook.build(snapshots, matcher)
+    for m in book.matches:
+        print(
+            f"{m.snapshot.name} (received {m.snapshot.taken_at:%Y-%m-%d %H:%M}Z): "
+            f"{len(m.snapshot.bouts)} feed bouts, {len(m.hits)} matched, "
+            f"{len(m.ambiguous)} ambiguous, {len(m.partial)} partial"
+        )
+    latest = book.matches[-1] if book.matches else None
+    for label, rows in (
+        ("Ambiguous", latest.ambiguous if latest else []),
+        (
+            "Partial (one name matched; an override may be needed)",
+            latest.partial if latest else [],
+        ),
+    ):
+        if rows:
+            print(f"\n{label}, latest snapshot:")
+            for feed, ids in rows:
+                ours = "; ".join(
+                    f"{matcher.bouts[i].a.name} vs {matcher.bouts[i].b.name}"
+                    for i in ids
+                )
+                print(
+                    f"  feed: {feed.home} vs {feed.away} ({feed.commence:%Y-%m-%d})"
+                    f"   ours: {ours}"
+                )
+    print("\nCards (closing line as pre-registered):")
+    for key in sorted({b.event_key for b in matcher.bouts.values()}):
+        start = book.card_start(key)
+        if start is None:
+            continue
+        lines = [
+            book.closing(b) for b, ob in matcher.bouts.items() if ob.event_key == key
+        ]
+        reasons = Counter(
+            x.reason if isinstance(x, odds.Excluded) else "closing line" for x in lines
+        )
+        print(
+            f"  {names.get(key, key)}: starts {start:%Y-%m-%d %H:%M}Z; "
+            + ", ".join(f"{k} {v}" for k, v in sorted(reasons.items()))
+        )
+        details = {x.detail for x in lines if isinstance(x, odds.Excluded)}
+        if len(details) == 1:
+            print(f"    {details.pop()}")
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -17,7 +93,15 @@ def main(argv: list[str] | None = None) -> int:
         "--regions", default="us,eu", help="comma list; each region costs 1 credit"
     )
     snap.add_argument("--out", type=Path, default=capture.DEFAULT_DIR)
+    found = sub.add_parser(
+        "match", help="read-only: match stored snapshots to our bouts"
+    )
+    found.add_argument("--dir", type=Path, default=capture.DEFAULT_DIR)
+    found.add_argument("--db", type=Path, default=Path("data/ufc.db"))
+    found.add_argument("--snapshot", type=Path, default=Path("data/external/greco"))
     args = parser.parse_args(argv)
+    if args.command == "match":
+        return run_match(args)
 
     try:
         key = capture.load_key()
