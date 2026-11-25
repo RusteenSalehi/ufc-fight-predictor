@@ -34,7 +34,10 @@ from pathlib import Path
 from pydantic import BaseModel, ValidationError
 
 from ufc.features.data import load_feature_data
+from ufc.ingest.identity import FighterResolver
 from ufc.models import registry
+from ufc.odds import betting
+from ufc.odds import match as odds
 from ufc.predict import publish as card
 from ufc.publish import artifacts, live, performance
 from ufc.publish.history import History, read_names
@@ -99,6 +102,29 @@ def _model_details(
     return out
 
 
+def odds_book(
+    conn: sqlite3.Connection,
+    odds_dir: Path | None,
+    resolver: FighterResolver | None,
+    links: Mapping[str, str | None],
+) -> tuple[odds.OddsBook | None, str | None]:
+    """Stored odds matched to our bouts, or ``None`` and the reason. A bad
+    snapshot makes the market unavailable; it never stops the publish."""
+    if odds_dir is None or resolver is None:
+        return None, "no odds snapshots were given to this publish"
+    try:
+        snapshots = odds.load_snapshots(odds_dir)
+    except odds.OddsDataError as exc:
+        logger.warning("market: %s", exc)
+        return None, f"stored odds could not be read: {exc}"
+    if not snapshots:
+        return None, "no odds snapshots stored yet"
+    matcher = odds.Matcher(
+        odds.read_our_bouts(conn), resolver, links, odds.load_odds_overrides()
+    )
+    return odds.OddsBook.build(snapshots, matcher), None
+
+
 def build(
     conn: sqlite3.Connection,
     *,
@@ -111,6 +137,8 @@ def build(
     models_root: Path,
     reports_root: Path,
     history: History | None = None,
+    odds_dir: Path | None = None,
+    resolver: FighterResolver | None = None,
 ) -> tuple[Built | None, list[str], list[live.LiveOutcome]]:
     """Every artifact, validated; or ``None`` and the reasons it may not be
     published."""
@@ -143,6 +171,8 @@ def build(
         events, names = read_names(conn)
         history = History.build(load_feature_data(conn).bouts, events, names)
 
+    book, no_odds = odds_book(conn, odds_dir, resolver, links)
+    moment = live.parse_moment(now)
     raw_bouts = {}
     for event in record["events"]:
         for bout in event["bouts"]:
@@ -154,6 +184,11 @@ def build(
                 links,
                 details[bout["model_version"]],
                 now,
+                odds.market_fields(
+                    book.latest(bout["bout_id"], moment), bout["p_fighter_a"]
+                )
+                if book
+                else {"unavailable": no_odds},
             )
     raw_upcoming = artifacts.upcoming_artifact(record)
     raw_performance = performance.performance(
@@ -161,6 +196,11 @@ def build(
         model=model,  # type: ignore[arg-type]  # validate() refuses None
         reports_root=reports_root,
         live=live.live_record(outcomes),
+        model_vs_market=betting.record(
+            outcomes, {o.bout.bout_id: book.closing(o.bout.bout_id) for o in outcomes}
+        )
+        if book
+        else betting.unavailable(no_odds),  # type: ignore[arg-type]
     )
     raw_archive = artifacts.archive_snapshots(raw_upcoming, raw_bouts, stored)
 

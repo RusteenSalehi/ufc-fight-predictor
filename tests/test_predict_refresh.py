@@ -205,6 +205,7 @@ def run(world, now=NOW, models=None, today=TODAY):
             today=today,
             now=now,
             reports_root=world["reports"],
+            odds_dir=world.get("odds"),
         ), conn.execute(
             "SELECT * FROM upcoming_bouts ORDER BY event_key, card_order"
         ).fetchall()

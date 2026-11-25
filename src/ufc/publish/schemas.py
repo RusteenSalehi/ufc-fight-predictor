@@ -212,16 +212,54 @@ class Prediction(Strict):
 
 
 class Market(Strict):
-    """Market odds for the bout. Null until odds are matched to bouts (M12);
-    the fields exist now so that filling them is not a schema change."""
+    """The market's view of the bout from the latest odds snapshot taken
+    before it (M12, D72). Only derived values are published: the vig-free
+    probabilities, their margin-free moneyline and the model's gap to them.
+    The raw American prices stay null (``docs/ODDS_SOURCES.md`` section 3)."""
 
     source: str | None = None
     bookmaker: str | None = None
     captured_at: IsoMoment | None = None
-    fighter_a_american: float | None = None
-    fighter_b_american: float | None = None
+    fighter_a_american: None = None
+    fighter_b_american: None = None
     p_fighter_a_no_vig: Probability | None = None
     p_fighter_b_no_vig: Probability | None = None
+    no_vig_moneyline: Moneyline | None = None
+    model_minus_market_fighter_a: float | None = None
+    model_minus_market_fighter_b: float | None = None
+    unavailable: str | None = None
+
+    @model_validator(mode="after")
+    def _consistent(self) -> Market:
+        p_a, p_b = self.p_fighter_a_no_vig, self.p_fighter_b_no_vig
+        filled = (
+            self.source,
+            self.bookmaker,
+            self.captured_at,
+            p_a,
+            p_b,
+            self.no_vig_moneyline,
+            self.model_minus_market_fighter_a,
+            self.model_minus_market_fighter_b,
+        )
+        if p_a is None:
+            if any(v is not None for v in filled):
+                raise ValueError("market fields are all set or all null")
+            return self
+        if any(v is None for v in filled) or self.unavailable is not None:
+            raise ValueError("market fields are all set or all null")
+        if abs(p_a + p_b - 1.0) > SUM_TOLERANCE:  # type: ignore[operator]
+            raise ValueError("market probabilities do not sum to 1")
+        ml = self.no_vig_moneyline
+        for got, p in ((ml.fighter_a, p_a), (ml.fighter_b, p_b)):  # type: ignore[union-attr]
+            if abs(got - fair_moneyline(p)) > MONEYLINE_TOLERANCE:  # type: ignore[arg-type]
+                raise ValueError("no-vig moneyline does not match the probability")
+        if (
+            abs(self.model_minus_market_fighter_a + self.model_minus_market_fighter_b)
+            > SUM_TOLERANCE
+        ):  # type: ignore[operator]
+            raise ValueError("the two gaps are not opposite")
+        return self
 
 
 class LimitedData(Strict):
@@ -319,6 +357,16 @@ class BoutArtifact(Artifact):
             raise ValueError("the why favours a different fighter from the prediction")
         if (self.why is None) != (self.top_factors is None):
             raise ValueError("the why and the factors come from the same contributions")
+        m = self.market
+        if m.p_fighter_a_no_vig is not None and (
+            abs(
+                self.prediction.p_fighter_a
+                - m.p_fighter_a_no_vig
+                - m.model_minus_market_fighter_a  # type: ignore[operator]
+            )
+            > SUM_TOLERANCE
+        ):
+            raise ValueError("model_minus_market disagrees with the prediction")
         return self
 
 
@@ -553,6 +601,130 @@ class LiveRecord(Strict):
         return self
 
 
+StrategyKey = Literal["market_favourite", "model_pick", "model_edge"]
+Exclusion = Literal[
+    "unmatched",
+    "ambiguous",
+    "no_snapshot_before_start",
+    "stale_snapshot",
+    "no_pinnacle_price",
+]
+
+
+class Bet(Strict):
+    side: Side
+    profit: float
+
+
+class MarketBout(Strict):
+    bout_id: BoutId
+    event_name: str
+    event_date: IsoDate
+    fighter_a: str
+    fighter_b: str
+    closing_snapshot_at: IsoMoment
+    p_model_fighter_a: Probability
+    p_market_fighter_a: Probability
+    outcome: Literal["fighter_a", "fighter_b", "draw", "nc"]
+    bets: dict[StrategyKey, Bet | None]
+    running_profit: dict[StrategyKey, float]
+
+    @model_validator(mode="after")
+    def _settled(self) -> MarketBout:
+        refund = self.outcome in ("draw", "nc")
+        for bet in self.bets.values():
+            if bet is None:
+                continue
+            if refund and bet.profit != 0:
+                raise ValueError("a draw or no contest refunds the stake")
+            if not refund and (bet.profit > 0) != (bet.side == self.outcome):
+                raise ValueError("a bet's profit disagrees with the outcome")
+        return self
+
+
+class ExcludedBout(Strict):
+    bout_id: BoutId
+    event_name: str
+    event_date: IsoDate
+    fighter_a: str
+    fighter_b: str
+    reason: Exclusion
+    detail: str
+
+
+class Strategy(Strict):
+    key: StrategyKey
+    name: str
+    rule: str
+    bets: int = Field(ge=0)
+    wins: int = Field(ge=0)
+    losses: int = Field(ge=0)
+    refunds: int = Field(ge=0)
+    no_bet: int = Field(ge=0)
+    staked: float
+    profit: float
+    roi: float | None
+    roi_low: float | None
+    roi_high: float | None
+    hit_rate: float | None
+
+
+class MarketSample(Strict):
+    settled_live_bouts: int = Field(ge=0)
+    bouts: int = Field(ge=0)
+    scored: int = Field(ge=0)
+    refunded: int = Field(ge=0)
+
+
+class ModelVsMarket(Strict):
+    """The pre-registered betting simulation on live predictions (D62, D72)."""
+
+    label: str
+    disclaimer: str
+    rules: list[str]
+    source: str
+    reference_book: str
+    unavailable: str | None
+    sample: MarketSample
+    exclusions: dict[Exclusion, int]
+    average_overround: float | None
+    metrics: dict[Literal["model", "market"], Metrics | None]
+    strategies: list[Strategy]
+    bouts: list[MarketBout]
+    excluded: list[ExcludedBout]
+
+    @model_validator(mode="after")
+    def _consistent(self) -> ModelVsMarket:
+        s = self.sample
+        if s.bouts != len(self.bouts) or s.scored + s.refunded != s.bouts:
+            raise ValueError("sample counts disagree with the bouts listed")
+        if s.settled_live_bouts != s.bouts + len(self.excluded):
+            raise ValueError("every settled live bout is in the sample or excluded")
+        if sum(self.exclusions.values()) != len(self.excluded):
+            raise ValueError("exclusion counts disagree with the bouts listed")
+        if {b.bout_id for b in self.bouts} & {b.bout_id for b in self.excluded}:
+            raise ValueError("an excluded bout is in the sample")
+        for m in self.metrics.values():
+            if (m.n if m else 0) != s.scored:
+                raise ValueError("metrics do not cover the scored sample bouts")
+        for st in self.strategies:
+            if st.bets + st.refunds + st.no_bet != s.bouts:
+                raise ValueError(
+                    f"{st.key}: bets, refunds and no-bets must cover the sample"
+                )
+            if st.wins + st.losses != st.bets or st.staked != 100.0 * st.bets:
+                raise ValueError(f"{st.key}: counts or stake are inconsistent")
+            total = sum(b.bets[st.key].profit for b in self.bouts if b.bets.get(st.key))
+            if abs(total - st.profit) > 1e-6:
+                raise ValueError(f"{st.key}: profit is not the sum of the bets")
+            if (
+                self.bouts
+                and abs(self.bouts[-1].running_profit[st.key] - st.profit) > 1e-6
+            ):
+                raise ValueError(f"{st.key}: running total does not end at the profit")
+        return self
+
+
 class Performance(Artifact):
     kind: Literal["performance"] = "performance"
     model: ModelInfo
@@ -561,6 +733,7 @@ class Performance(Artifact):
     backtest_unavailable: str | None
     era_shift_caveat: EraShift | None
     live: LiveRecord
+    model_vs_market: ModelVsMarket | None = None
 
     @model_validator(mode="after")
     def _consistent(self) -> Performance:

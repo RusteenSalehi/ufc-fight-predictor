@@ -193,6 +193,7 @@ def bout_artifact(
     links: Mapping[str, str | None],
     model: ModelDetails,
     generated_at: str,
+    market: Mapping | None = None,
 ) -> dict:
     p_a, p_b = bout["p_fighter_a"], bout["p_fighter_b"]
     top = (
@@ -256,7 +257,7 @@ def bout_artifact(
                 dataset_id(bout["fighter_b"]["ref"], links), on
             ),
         },
-        "market": {},
+        "market": dict(market or {}),
         "attribution": ATTRIBUTION,
     }
 

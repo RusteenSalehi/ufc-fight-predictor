@@ -133,6 +133,7 @@ def run_refresh(args: argparse.Namespace) -> int:
             today=moment.date(),
             now=moment.strftime("%Y-%m-%dT%H:%M:%SZ"),
             reports_root=args.reports,
+            odds_dir=args.odds,
         )
     finally:
         conn.close()
@@ -217,6 +218,12 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         default=DEFAULT_REPORTS,
         help="where to find the approved model's evaluation records",
+    )
+    cmd.add_argument(
+        "--odds",
+        type=Path,
+        default=Path("data/odds/raw"),
+        help="stored odds snapshots (ufc.odds snapshot) for the market fields",
     )
     shown = commands.add_parser("show", help="print stored predictions (read-only)")
     shown.add_argument("--db", type=Path, default=Path("data/ufc.db"))

@@ -102,6 +102,7 @@ def refresh(
     today: date,
     now: str,
     reports_root: Path = DEFAULT_REPORTS,
+    odds_dir: Path | None = None,
 ) -> RefreshResult:
     result = RefreshResult(run_at=now)
 
@@ -309,6 +310,8 @@ def refresh(
         models_root=models_root,
         reports_root=reports_root,
         history=History.build(data.bouts, events_by_id, fighter_names),
+        odds_dir=odds_dir,
+        resolver=resolver,
     )
     result.publish_problems = published.problems
     result.archived = published.archived

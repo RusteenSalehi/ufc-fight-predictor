@@ -167,6 +167,7 @@ def performance(
     model: Mapping,
     reports_root: Path,
     live: Mapping,
+    model_vs_market: Mapping | None = None,
 ) -> dict:
     """The whole artifact. ``model`` is the approved model's record (version,
     status, parent)."""
@@ -181,6 +182,7 @@ def performance(
         "backtest_unavailable": None,
         "era_shift_caveat": None,
         "live": dict(live),
+        "model_vs_market": dict(model_vs_market) if model_vs_market else None,
     }
     if reports is None:
         record["backtest_unavailable"] = (

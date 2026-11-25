@@ -54,17 +54,27 @@ export interface LimitedData {
   stale_stats: boolean
 }
 /**
- * Market odds for the bout. Null until odds are matched to bouts (M12);
- * the fields exist now so that filling them is not a schema change.
+ * The market's view of the bout from the latest odds snapshot taken
+ * before it (M12, D72). Only derived values are published: the vig-free
+ * probabilities, their margin-free moneyline and the model's gap to them.
+ * The raw American prices stay null (``docs/ODDS_SOURCES.md`` section 3).
  */
 export interface Market {
   bookmaker: string | null
   captured_at: string | null
-  fighter_a_american: number | null
-  fighter_b_american: number | null
+  fighter_a_american: null
+  fighter_b_american: null
+  model_minus_market_fighter_a: number | null
+  model_minus_market_fighter_b: number | null
+  no_vig_moneyline: Moneyline | null
   p_fighter_a_no_vig: number | null
   p_fighter_b_no_vig: number | null
   source: string | null
+  unavailable: string | null
+}
+export interface Moneyline {
+  fighter_a: number
+  fighter_b: number
 }
 export interface Prediction {
   fair_moneyline: Moneyline
@@ -75,10 +85,6 @@ export interface Prediction {
   predicted_at: string
   predicted_winner: ('fighter_a' | 'fighter_b') | null
   prediction_id: number
-}
-export interface Moneyline {
-  fighter_a: number
-  fighter_b: number
 }
 export interface RecentBouts {
   /**
@@ -166,6 +172,7 @@ export interface Performance {
   kind: 'performance'
   live: LiveRecord
   model: ModelInfo
+  model_vs_market: ModelVsMarket | null
   schema_version: 1
   separation: string
 }
@@ -303,6 +310,90 @@ export interface ModelInfo {
   parent: string | null
   status: string
   version: string
+}
+/**
+ * The pre-registered betting simulation on live predictions (D62, D72).
+ */
+export interface ModelVsMarket {
+  average_overround: number | null
+  bouts: MarketBout[]
+  disclaimer: string
+  excluded: ExcludedBout[]
+  exclusions: {
+    unmatched?: number
+    ambiguous?: number
+    no_snapshot_before_start?: number
+    stale_snapshot?: number
+    no_pinnacle_price?: number
+  }
+  label: string
+  metrics: {
+    model?: Metrics | null
+    market?: Metrics | null
+  }
+  reference_book: string
+  rules: string[]
+  sample: MarketSample
+  source: string
+  strategies: Strategy[]
+  unavailable: string | null
+}
+export interface MarketBout {
+  bets: {
+    market_favourite?: Bet | null
+    model_pick?: Bet | null
+    model_edge?: Bet | null
+  }
+  bout_id: string
+  closing_snapshot_at: string
+  event_date: string
+  event_name: string
+  fighter_a: string
+  fighter_b: string
+  outcome: 'fighter_a' | 'fighter_b' | 'draw' | 'nc'
+  p_market_fighter_a: number
+  p_model_fighter_a: number
+  running_profit: {
+    market_favourite?: number
+    model_pick?: number
+    model_edge?: number
+  }
+}
+export interface Bet {
+  profit: number
+  side: 'fighter_a' | 'fighter_b'
+}
+export interface ExcludedBout {
+  bout_id: string
+  detail: string
+  event_date: string
+  event_name: string
+  fighter_a: string
+  fighter_b: string
+  reason:
+    'unmatched' | 'ambiguous' | 'no_snapshot_before_start' | 'stale_snapshot' | 'no_pinnacle_price'
+}
+export interface MarketSample {
+  bouts: number
+  refunded: number
+  scored: number
+  settled_live_bouts: number
+}
+export interface Strategy {
+  bets: number
+  hit_rate: number | null
+  key: 'market_favourite' | 'model_pick' | 'model_edge'
+  losses: number
+  name: string
+  no_bet: number
+  profit: number
+  refunds: number
+  roi: number | null
+  roi_high: number | null
+  roi_low: number | null
+  rule: string
+  staked: number
+  wins: number
 }
 export interface Upcoming {
   attribution: string

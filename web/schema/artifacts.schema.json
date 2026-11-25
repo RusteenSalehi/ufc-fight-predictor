@@ -44,6 +44,27 @@
       "title": "Backtest",
       "type": "object"
     },
+    "Bet": {
+      "additionalProperties": false,
+      "properties": {
+        "profit": {
+          "type": "number"
+        },
+        "side": {
+          "enum": [
+            "fighter_a",
+            "fighter_b"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "side",
+        "profit"
+      ],
+      "title": "Bet",
+      "type": "object"
+    },
     "BoutArtifact": {
       "additionalProperties": false,
       "properties": {
@@ -350,6 +371,52 @@
         "wikipedia_revision"
       ],
       "title": "EventInfo",
+      "type": "object"
+    },
+    "ExcludedBout": {
+      "additionalProperties": false,
+      "properties": {
+        "bout_id": {
+          "pattern": "^wb[0-9a-f]{16}$",
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "event_date": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "type": "string"
+        },
+        "event_name": {
+          "type": "string"
+        },
+        "fighter_a": {
+          "type": "string"
+        },
+        "fighter_b": {
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "unmatched",
+            "ambiguous",
+            "no_snapshot_before_start",
+            "stale_snapshot",
+            "no_pinnacle_price"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "bout_id",
+        "event_name",
+        "event_date",
+        "fighter_a",
+        "fighter_b",
+        "reason",
+        "detail"
+      ],
+      "title": "ExcludedBout",
       "type": "object"
     },
     "Fighter": {
@@ -818,7 +885,7 @@
     },
     "Market": {
       "additionalProperties": false,
-      "description": "Market odds for the bout. Null until odds are matched to bouts (M12);\nthe fields exist now so that filling them is not a schema change.",
+      "description": "The market's view of the bout from the latest odds snapshot taken\nbefore it (M12, D72). Only derived values are published: the vig-free\nprobabilities, their margin-free moneyline and the model's gap to them.\nThe raw American prices stay null (``docs/ODDS_SOURCES.md`` section 3).",
       "properties": {
         "bookmaker": {
           "anyOf": [
@@ -844,6 +911,14 @@
           "default": null
         },
         "fighter_a_american": {
+          "default": null,
+          "type": "null"
+        },
+        "fighter_b_american": {
+          "default": null,
+          "type": "null"
+        },
+        "model_minus_market_fighter_a": {
           "anyOf": [
             {
               "type": "number"
@@ -854,10 +929,21 @@
           ],
           "default": null
         },
-        "fighter_b_american": {
+        "model_minus_market_fighter_b": {
           "anyOf": [
             {
               "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "no_vig_moneyline": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Moneyline"
             },
             {
               "type": "null"
@@ -901,6 +987,17 @@
             }
           ],
           "default": null
+        },
+        "unavailable": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
@@ -910,9 +1007,135 @@
         "fighter_a_american",
         "fighter_b_american",
         "p_fighter_a_no_vig",
-        "p_fighter_b_no_vig"
+        "p_fighter_b_no_vig",
+        "no_vig_moneyline",
+        "model_minus_market_fighter_a",
+        "model_minus_market_fighter_b",
+        "unavailable"
       ],
       "title": "Market",
+      "type": "object"
+    },
+    "MarketBout": {
+      "additionalProperties": false,
+      "properties": {
+        "bets": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Bet"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "propertyNames": {
+            "enum": [
+              "market_favourite",
+              "model_pick",
+              "model_edge"
+            ]
+          },
+          "type": "object"
+        },
+        "bout_id": {
+          "pattern": "^wb[0-9a-f]{16}$",
+          "type": "string"
+        },
+        "closing_snapshot_at": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+          "type": "string"
+        },
+        "event_date": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "type": "string"
+        },
+        "event_name": {
+          "type": "string"
+        },
+        "fighter_a": {
+          "type": "string"
+        },
+        "fighter_b": {
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "fighter_a",
+            "fighter_b",
+            "draw",
+            "nc"
+          ],
+          "type": "string"
+        },
+        "p_market_fighter_a": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "p_model_fighter_a": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "running_profit": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "propertyNames": {
+            "enum": [
+              "market_favourite",
+              "model_pick",
+              "model_edge"
+            ]
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "bout_id",
+        "event_name",
+        "event_date",
+        "fighter_a",
+        "fighter_b",
+        "closing_snapshot_at",
+        "p_model_fighter_a",
+        "p_market_fighter_a",
+        "outcome",
+        "bets",
+        "running_profit"
+      ],
+      "title": "MarketBout",
+      "type": "object"
+    },
+    "MarketSample": {
+      "additionalProperties": false,
+      "properties": {
+        "bouts": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "refunded": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "scored": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "settled_live_bouts": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "settled_live_bouts",
+        "bouts",
+        "scored",
+        "refunded"
+      ],
+      "title": "MarketSample",
       "type": "object"
     },
     "Metrics": {
@@ -1042,6 +1265,122 @@
         "parent"
       ],
       "title": "ModelInfo",
+      "type": "object"
+    },
+    "ModelVsMarket": {
+      "additionalProperties": false,
+      "description": "The pre-registered betting simulation on live predictions (D62, D72).",
+      "properties": {
+        "average_overround": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bouts": {
+          "items": {
+            "$ref": "#/$defs/MarketBout"
+          },
+          "type": "array"
+        },
+        "disclaimer": {
+          "type": "string"
+        },
+        "excluded": {
+          "items": {
+            "$ref": "#/$defs/ExcludedBout"
+          },
+          "type": "array"
+        },
+        "exclusions": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "propertyNames": {
+            "enum": [
+              "unmatched",
+              "ambiguous",
+              "no_snapshot_before_start",
+              "stale_snapshot",
+              "no_pinnacle_price"
+            ]
+          },
+          "type": "object"
+        },
+        "label": {
+          "type": "string"
+        },
+        "metrics": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Metrics"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "propertyNames": {
+            "enum": [
+              "model",
+              "market"
+            ]
+          },
+          "type": "object"
+        },
+        "reference_book": {
+          "type": "string"
+        },
+        "rules": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sample": {
+          "$ref": "#/$defs/MarketSample"
+        },
+        "source": {
+          "type": "string"
+        },
+        "strategies": {
+          "items": {
+            "$ref": "#/$defs/Strategy"
+          },
+          "type": "array"
+        },
+        "unavailable": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "label",
+        "disclaimer",
+        "rules",
+        "source",
+        "reference_book",
+        "unavailable",
+        "sample",
+        "exclusions",
+        "average_overround",
+        "metrics",
+        "strategies",
+        "bouts",
+        "excluded"
+      ],
+      "title": "ModelVsMarket",
       "type": "object"
     },
     "Moneyline": {
@@ -1206,6 +1545,17 @@
         "model": {
           "$ref": "#/$defs/ModelInfo"
         },
+        "model_vs_market": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ModelVsMarket"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "schema_version": {
           "const": 1,
           "default": 1,
@@ -1224,7 +1574,8 @@
         "backtest",
         "backtest_unavailable",
         "era_shift_caveat",
-        "live"
+        "live",
+        "model_vs_market"
       ],
       "title": "Performance",
       "type": "object"
@@ -1573,6 +1924,109 @@
         "rows"
       ],
       "title": "Stats",
+      "type": "object"
+    },
+    "Strategy": {
+      "additionalProperties": false,
+      "properties": {
+        "bets": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "hit_rate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "key": {
+          "enum": [
+            "market_favourite",
+            "model_pick",
+            "model_edge"
+          ],
+          "type": "string"
+        },
+        "losses": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "no_bet": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "profit": {
+          "type": "number"
+        },
+        "refunds": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "roi": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "roi_high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "roi_low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rule": {
+          "type": "string"
+        },
+        "staked": {
+          "type": "number"
+        },
+        "wins": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "key",
+        "name",
+        "rule",
+        "bets",
+        "wins",
+        "losses",
+        "refunds",
+        "no_bet",
+        "staked",
+        "profit",
+        "roi",
+        "roi_low",
+        "roi_high",
+        "hit_rate"
+      ],
+      "title": "Strategy",
       "type": "object"
     },
     "TopFactors": {

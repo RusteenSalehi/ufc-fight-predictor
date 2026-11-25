@@ -9,7 +9,7 @@ scored once their results reach the dataset.
 import json
 import os
 import stat
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
@@ -488,3 +488,86 @@ def test_live_predictions_are_scored_when_results_reach_the_dataset(world, leagu
     upcoming = read(world, "public", "upcoming.json")
     assert [e["name"] for e in upcoming["events"]] == ["UFC Test 2"]
     assert not (world["publish"] / PUBLIC / "bouts" / f"{pair_1}.json").exists()
+
+
+def test_market_fields_and_the_model_vs_market_record_from_stored_odds(world, league):
+    """Synthetic odds snapshots through a whole refresh (M12, D72)."""
+    from datetime import UTC, datetime
+
+    from tests.test_odds_market import feed, save
+
+    run(world)  # 2026-11-17: predictions for both cards
+    f, n = world["names"]["f"], world["names"]
+    start = datetime(2026, 11, 21, 15, 0, tzinfo=UTC)
+    later = datetime(2026, 12, 5, 19, 0, tzinfo=UTC)
+    world["odds"] = world["publish"].parent / "odds"
+    save(world["odds"], start - timedelta(hours=30), [])  # too old to be the close
+    save(
+        world["odds"],
+        start - timedelta(hours=1),
+        [
+            feed("o1", start, f[2], f[1], (-150, 130)),  # listed the other way round
+            feed("o2", start, n["no_height"], f[4], (-120, 100)),
+            feed("o3", start, f[5], "Newcomer Person", other=(-200, 170)),
+            feed("o4", later, f[9], f[10], (-300, 250)),
+            feed("o5", later, f[11], "Someone Else Entirely", (-110, -110)),
+            feed("o6", start, "Regional Fighter", "Another Regional", (-110, -110)),
+        ],
+    )
+    conn = connect(world["db"])
+    bouts = {
+        (r["name_a"], r["name_b"]): r["bout_id"]
+        for r in conn.execute("SELECT * FROM upcoming_bouts")
+    }
+    conn.close()
+    pair_1 = bouts[(f[1], f[2])]
+    pair_2 = bouts[(n["no_height"], f[4])]
+    newcomer = bouts[(f[5], "Newcomer Person")]
+    add_results(
+        world, {pair_1: ("b", False), pair_2: ("draw", False), newcomer: ("a", False)}
+    )
+    world["resolver"] = FighterResolver(
+        [
+            *[Profile(x.fighter_id, (x.name,), 155) for x in league.dataset.fighters],
+            Profile(NEWCOMER_ID, ("Newcomer Person",), 155),
+        ]
+    )
+    result, _ = run(world, "2026-11-25T12:00:00Z", today=date(2026, 11, 25))
+    assert result.ok, result.publish_problems
+
+    perf = read(world, "public", "performance.json")
+    mvm = Performance.model_validate(perf).model_vs_market
+    assert mvm is not None and mvm.unavailable is None
+    assert {b.bout_id for b in mvm.bouts} == {pair_1, pair_2}
+    assert [(b.bout_id, b.reason) for b in mvm.excluded] == [
+        (newcomer, "no_pinnacle_price")
+    ]
+    assert mvm.sample.scored == 1 and mvm.sample.refunded == 1
+    scored = next(b for b in mvm.bouts if b.bout_id == pair_1)
+    assert scored.outcome == "fighter_b"
+    assert scored.p_market_fighter_a == pytest.approx(
+        (100 / 230) / (100 / 230 + 0.6)
+    )  # our A is the feed's away fighter, priced +130
+    live_p = next(b for b in perf["live"]["bouts"] if b["bout_id"] == pair_1)
+    assert scored.p_model_fighter_a == live_p["p_fighter_a"]
+    assert mvm.metrics["market"].n == mvm.metrics["model"].n == 1
+    assert "fighter_a_american" not in json.dumps(mvm.model_dump())
+
+    upcoming = read(world, "public", "upcoming.json")
+    pages = {
+        (b["fighter_a"]["name"], b["fighter_b"]["name"]): read(
+            world, "public", b["detail"]
+        )
+        for e in upcoming["events"]
+        for b in e["bouts"]
+    }
+    priced = pages[(f[9], f[10])]["market"]
+    assert priced["bookmaker"] == "pinnacle" and priced["fighter_a_american"] is None
+    assert priced["p_fighter_a_no_vig"] == pytest.approx(0.75 / (0.75 + 100 / 350))
+    assert priced["model_minus_market_fighter_a"] == pytest.approx(
+        pages[(f[9], f[10])]["prediction"]["p_fighter_a"] - priced["p_fighter_a_no_vig"]
+    )
+    partial = pages[(f[11], f[12])]["market"]
+    assert partial["p_fighter_a_no_vig"] is None and partial["unavailable"].startswith(
+        "unmatched"
+    )
