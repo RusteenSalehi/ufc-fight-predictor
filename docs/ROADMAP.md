@@ -16,7 +16,7 @@ Each milestone lists the recommended Claude Code model and effort. Milestones ru
 | M9 | AI analyst: pre-generated analysis, grounded chat, caps, eval set | Opus 5.5 | High |
 | M10 | CI with GitHub Actions (tests, lint, leakage and symmetry tests) | Sonnet 5.5 | Medium |
 | M11 | V1.1: style archetypes | Opus 5.5 | High |
-| M12 | V1.1: odds sourcing, market-blended model, betting simulation | Opus 5.5 | High |
+| M12 | V1.1: odds sourcing, market-blended model, betting simulation (live part done) | Opus 5.5 | High |
 | M13 | V1.1: news research in the analyst | Opus 5.5 | High |
 
 M10 can move earlier at any time; it is small.
@@ -84,6 +84,14 @@ M1 was planned as a UFCStats scraper. On the first request UFCStats returned a J
 - Types are generated from the pydantic models through a committed JSON Schema (`uv run python -m ufc.publish schema`, then `npm run types:gen`); pytest and Vitest each fail on drift (D68). Data comes from a configurable base URL; in development Vite serves `data/publish/public/` at `/data/` without copying it (D69). Design choices in D70.
 - Node 24 LTS (nvm) on aarch64; every native package used (rolldown, Tailwind's oxide, lightningcss) ships linux-arm64 builds. TypeScript is 6.0 because typescript-eslint does not support 7 yet.
 - Open for M8: the hosting configuration the routes need (a CloudFront Function rewriting extensionless paths to `/index.html`, real 404s for `/data/*`, cache headers) is in `docs/ARCHITECTURE.md`, "Hosting requirements for M8" (D71). Branding and the site name (`SITE_NAME`, a placeholder) are deferred. `upcoming.json` could carry `fair_moneyline` so the home page reads it instead of converting (D69).
+
+## M12, live part (Opus 5.5): done; historical part open
+
+- No historical odds were bought and no backtest was run. Everything below runs on snapshots captured with `uv run python -m ufc.odds snapshot`.
+- `src/ufc/odds/match.py`: stored snapshots, each checked against its sidecar's hash, matched to upcoming bouts by date window and exact names (overrides, card names, the ingest resolver; no fuzzy matching), and the closing line exactly as pre-registered. `src/ufc/odds/betting.py`: proportional vig removal, flat $100 settlement with refunds, the three strategies and the seeded bootstrap. Interpretations the pre-registration left open are fixed in D72, before any closing price existed.
+- `uv run python -m ufc.predict refresh` fills each bout page's `market` block (vig-free probability, its moneyline, model minus market; never the raw price) and adds `model_vs_market` to `performance.json`; the performance page shows it with the sample size and a disclaimer (D73). `uv run python -m ufc.odds match` reports matches read-only.
+- State on 2026-11-24: two stored snapshots, both from 2026-11-18, more than 24 hours before every card, so the record has no bout yet. The match report found four feed spellings that need overrides (Asu Almabaev, Daniel Hooker, Ian Garry, Sergey Pavlovich); none was added without a person's check.
+- Open: snapshots inside the 24 hours before each card (scheduling is manual); the four overrides; the bout page does not display the market block; the historical purchase, the backtest sample from 2025 and the market-blended model.
 
 ## M2 (Sonnet 5.5, medium effort): done
 

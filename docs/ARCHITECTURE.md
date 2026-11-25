@@ -176,8 +176,8 @@ Written locally under `data/publish/` by the refresh; in production the same tre
 | Path | Contents |
 |---|---|
 | `public/upcoming.json` | scheduled events in date order; each predicted bout's probabilities, winner, model version, limited-data labels and a link to its page; unresolved bouts with the reason; the global staleness status; attribution |
-| `public/bouts/{bout_id}.json` | one predicted bout: fighters, event, weight class, calibrated probabilities and fair moneyline, model version and time, limited-data labels with reasons, the `why`, up to five factors toward each fighter, a display set of as-of stats, each fighter's last five UFC bouts with the M4.6 deserved-win probability as context, null `market` fields for M12 |
-| `public/performance.json` | the backtest (copied from the evaluation record of the approved model's candidate), the era-shift caveat, and the live record, in separate sections |
+| `public/bouts/{bout_id}.json` | one predicted bout: fighters, event, weight class, calibrated probabilities and fair moneyline, model version and time, limited-data labels with reasons, the `why`, up to five factors toward each fighter, a display set of as-of stats, each fighter's last five UFC bouts with the M4.6 deserved-win probability as context, and `market`: Pinnacle's vig-free probabilities, their moneyline and the model's gap to them from the latest pre-bout snapshot, or why there is none (raw prices are never published, D73) |
+| `public/performance.json` | the backtest (copied from the evaluation record of the approved model's candidate), the era-shift caveat, the live record, and `model_vs_market` (the pre-registered betting simulation on live bouts, D72, D73), in separate sections |
 | `archive/predictions/{event}/{timestamp}.json` | what an event's card showed at one publish; written once, read-only, never overwritten, and only when the card's content changed. The evidence for the live record |
 
 Modules: `schemas.py` (every artifact's model, `schema_version`), `artifacts.py` (bout pages, `upcoming.json`, snapshots), `history.py` (recent bouts and the deserved-win probability), `performance.py` (backtest numbers from `data/reports/`), `live.py` (live scoring), `gate.py` (build, validate, write in the order archive, bout pages, `performance.json`, `upcoming.json`), `jsonschema.py` (the public models as one JSON Schema for the frontend's types, `uv run python -m ufc.publish schema`, D68).
@@ -185,6 +185,21 @@ Modules: `schemas.py` (every artifact's model, `schema_version`), `artifacts.py`
 ### Live record (`live.py`, D67)
 
 For each bout with a prediction whose event date has come: the latest prediction created before 10:00 UTC on the day before the event date (the event's date begins at UTC+14 then, so no bout can have started) is the live one. A bout off the card at that cut-off is `cancelled`. Once the dataset reaches the event date, the bout is matched to the completed bout between the same two dataset fighter IDs on that date; a win is scored (log loss, Brier, accuracy, a calibration table by the favourite's probability), a draw or no contest is `no result`, and `pending`, `no_live_prediction`, `not_found` and `unlinked` are counted. The record is recomputed from the database on each publish and never pooled with backtest numbers.
+
+### Odds and the model-vs-market record (`src/ufc/odds/`, M12)
+
+```
+uv run python -m ufc.odds snapshot   # one The Odds API call, raw response to data/odds/raw/ (D62)
+uv run python -m ufc.odds match      # read-only: matches, partial and ambiguous names, closing status
+```
+
+1. **Snapshots** (`match.load_snapshots`): every `data/odds/raw/*.json` with its `.meta.json`; a file that fails its SHA-256 or is malformed makes the market unavailable for that publish rather than being skipped. A snapshot's time is the sidecar's `received_at`.
+2. **Matching** (`match.Matcher`, D72): per snapshot, each feed bout against the upcoming bouts dated within a day of its UTC start; each name must match a different side through `odds_overrides.csv`, the card's name or article title (`name_key`), or the ingest resolver giving the side's dataset ID. Results: matched, ambiguous (not used) or partial (one name; listed for an override).
+3. **Closing line** (`match.OddsBook.closing`): card start is the earliest start among feed bouts naming the card's fighters, each from its latest listing; the closing snapshot is the last received at or before it and at most 24 hours older; its Pinnacle `h2h` price, vig removed proportionally. Otherwise the bout is excluded with the first failing rule: `unmatched`, `ambiguous`, `no_snapshot_before_start`, `stale_snapshot`, `no_pinnacle_price`.
+4. **Record** (`betting.record`): the live record's scored and no-result bouts with a closing line; the market favourite, model pick and model edge (at least 5 points) strategies at a flat $100, draws and no contests refunded, ROI with a 95% percentile bootstrap (10,000 resamples of bouts, seed 0), running totals, and the market's log loss and Brier beside the model's on the same bouts.
+5. **Bout pages** (`match.OddsBook.latest`): the latest snapshot received by the publish, used only if taken before that bout's start.
+
+The refresh reads the snapshot directory given by `--odds` (default `data/odds/raw`); nothing here writes the database or calls the API. Definitions are pre-registered in `ML_REQUIREMENTS.md`, "Betting evaluation".
 
 ## Frontend (`web/`, M7)
 
@@ -203,7 +218,7 @@ npm run types:gen          # after changing ufc.publish.schemas: schema, then Ty
 |---|---|---|
 | `/` | next event and its card (two-sided probability bar, pick, fair moneyline, limited-data and stale-stats labels with reasons), later events below | `upcoming.json` |
 | `/bout/{bout_id}` | probability with model version and time, the "why" and its factor chart, side-by-side as-of stats, each fighter's last five bouts with the deserved-win probability as description | `bouts/{bout_id}.json` |
-| `/performance` | backtest with the era-shift and "already seen" caveats, calibration plot, walk-forward chart, then the live record (empty state until a bout is scored) | `performance.json` |
+| `/performance` | backtest with the era-shift and "already seen" caveats, calibration plot, walk-forward chart, then the live record (empty state until a bout is scored), then model vs market (disclaimer, sample size, strategies, running-totals chart) | `performance.json` |
 | `/methodology` | data sources, leakage prevention, features, models, evaluation, limitations, link to the repository | nothing |
 
 **Types.** `uv run python -m ufc.publish schema` writes `web/schema/artifacts.schema.json` from `ufc.publish.schemas`; `web/scripts/gen-types.mjs` writes `web/src/types/artifacts.ts` from it. Both are committed. `tests/test_publish_jsonschema.py` fails if the schema drifts from the models, and `web/scripts/artifact-types.test.mjs` fails if the TypeScript drifts from the schema.
