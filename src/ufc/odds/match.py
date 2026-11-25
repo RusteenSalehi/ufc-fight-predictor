@@ -330,6 +330,7 @@ class OddsBook:
 
     matches: list[SnapshotMatch]  # oldest first
     bouts: Mapping[str, OurBout]
+    _starts: dict[str, datetime | None] = field(default_factory=dict)
 
     @classmethod
     def build(cls, snapshots: Sequence[Snapshot], matcher: Matcher) -> OddsBook:
@@ -339,6 +340,8 @@ class OddsBook:
         """The earliest start among the card's bouts in the feed, each from
         the latest snapshot that lists it. Partial and ambiguous matches
         count here: an earlier start can only move the close earlier."""
+        if event_key in self._starts:
+            return self._starts[event_key]
         starts = []
         for bout_id, bout in self.bouts.items():
             if bout.event_key != event_key:
@@ -347,7 +350,8 @@ class OddsBook:
                 if times := m.starts(bout_id):
                     starts.append(min(times))
                     break
-        return min(starts, default=None)
+        self._starts[event_key] = min(starts, default=None)
+        return self._starts[event_key]
 
     def closing(self, bout_id: str) -> Price | Excluded:
         bout = self.bouts.get(bout_id)
