@@ -363,8 +363,8 @@
       "Synthetic rule two."
     ],
     "counts": {
-      "scored": 1,
-      "no_result": 0,
+      "scored": 2,
+      "no_result": 1,
       "pending": 1,
       "cancelled": 0,
       "no_live_prediction": 0,
@@ -372,7 +372,7 @@
       "unlinked": 0
     },
     "metrics": {
-      "n": 1,
+      "n": 2,
       "log_loss": 0.6,
       "brier": 0.21,
       "accuracy": 1.0,
@@ -381,7 +381,7 @@
       "log_loss_high": null
     },
     "metrics_without_limited_data": {
-      "n": 1,
+      "n": 2,
       "log_loss": 0.6,
       "brier": 0.21,
       "accuracy": 1.0,
@@ -391,7 +391,7 @@
     },
     "by_model_version": {
       "xgboost-0000aaaa-1111bbbb": {
-        "n": 1,
+        "n": 2,
         "log_loss": 0.6,
         "brier": 0.21,
         "accuracy": 1.0,
@@ -414,7 +414,7 @@
       {
         "low": 0.6,
         "high": 0.7,
-        "n": 1,
+        "n": 2,
         "mean_confidence": 0.6499999999999999,
         "favourite_win_rate": 0.6599999999999999,
         "win_rate_low": 0.5999999999999999,
@@ -483,6 +483,213 @@
         "log_loss": null,
         "brier": null,
         "correct": null
+      },
+      {
+        "bout_id": "wb00000000000000a3",
+        "event_key": "wp:900",
+        "event_name": "Test Fight Night: Past",
+        "event_date": "2098-12-01",
+        "fighter_a": "Ada Reed",
+        "fighter_b": "Mia Cole",
+        "status": "no_result",
+        "detail": null,
+        "prediction_id": 9,
+        "model_version": "xgboost-0000aaaa-1111bbbb",
+        "predicted_at": "2098-11-28T09:00:00Z",
+        "p_fighter_a": 0.52,
+        "limited_data": false,
+        "result_bout_id": "dddddddddddddddd",
+        "outcome": "draw",
+        "log_loss": null,
+        "brier": null,
+        "correct": null
+      },
+      {
+        "bout_id": "wb00000000000000a4",
+        "event_key": "wp:900",
+        "event_name": "Test Fight Night: Past",
+        "event_date": "2098-12-01",
+        "fighter_a": "Kim Ash",
+        "fighter_b": "Joy Vance",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 10,
+        "model_version": "xgboost-0000aaaa-1111bbbb",
+        "predicted_at": "2098-11-28T09:00:00Z",
+        "p_fighter_a": 0.35,
+        "limited_data": false,
+        "result_bout_id": "eeeeeeeeeeeeeeee",
+        "outcome": "fighter_b",
+        "log_loss": 0.4308,
+        "brier": 0.1225,
+        "correct": 1.0
+      }
+    ]
+  },
+  "model_vs_market": {
+    "label": "Live: the model's live predictions against the closing market",
+    "disclaimer": "This is a simulation of fixed rules on past bouts, not betting advice. No money was staked. With a small number of bets the totals are mostly noise: read the interval, not the sign.",
+    "rules": [
+      "Reference price: Pinnacle's moneyline. A bout without one in the closing snapshot is excluded, never priced from another book.",
+      "Closing line: the last odds snapshot taken at or before the card's first bout, and at most 24 hours before it; otherwise the bout is excluded.",
+      "Market probability: each implied probability divided by their sum (proportional vig removal).",
+      "Flat $100 per bet at the closing price. Draws and no contests refund the stake and are counted separately.",
+      "Model probability: the live prediction scored in the live record.",
+      "ROI interval: 95% percentile bootstrap over bouts, 10,000 draws, seed 0.",
+      "These rules were fixed on 2026-11-18, before any odds results existed (DECISIONS D62)."
+    ],
+    "source": "The Odds API",
+    "reference_book": "pinnacle",
+    "unavailable": null,
+    "sample": {
+      "settled_live_bouts": 3,
+      "bouts": 2,
+      "scored": 1,
+      "refunded": 1
+    },
+    "exclusions": {
+      "unmatched": 0,
+      "ambiguous": 0,
+      "no_snapshot_before_start": 0,
+      "stale_snapshot": 1,
+      "no_pinnacle_price": 0
+    },
+    "average_overround": 0.041200828157349934,
+    "metrics": {
+      "model": {
+        "n": 1,
+        "log_loss": 0.5108256237659907,
+        "brier": 0.16000000000000003,
+        "accuracy": 1.0,
+        "ece": 0.4,
+        "log_loss_low": null,
+        "log_loss_high": null
+      },
+      "market": {
+        "n": 1,
+        "log_loss": 0.8671004876833833,
+        "brier": 0.3362050702633994,
+        "accuracy": 0.0,
+        "ece": 0.5798319327731092,
+        "log_loss_low": null,
+        "log_loss_high": null
+      }
+    },
+    "strategies": [
+      {
+        "key": "market_favourite",
+        "name": "Market favourite",
+        "rule": "Bet the fighter with the higher vig-free market probability; no bet on an exact tie.",
+        "bets": 1,
+        "wins": 0,
+        "losses": 1,
+        "refunds": 0,
+        "no_bet": 1,
+        "staked": 100.0,
+        "profit": -100.0,
+        "roi": -1.0,
+        "roi_low": -1.0,
+        "roi_high": -1.0,
+        "hit_rate": 0.0
+      },
+      {
+        "key": "model_pick",
+        "name": "Model pick",
+        "rule": "Bet the fighter the model gives more than 50%, at that fighter's closing price.",
+        "bets": 1,
+        "wins": 1,
+        "losses": 0,
+        "refunds": 1,
+        "no_bet": 0,
+        "staked": 100.0,
+        "profit": 130.0,
+        "roi": 1.3,
+        "roi_low": 1.3,
+        "roi_high": 1.3,
+        "hit_rate": 1.0
+      },
+      {
+        "key": "model_edge",
+        "name": "Model edge",
+        "rule": "Bet a fighter only when the model's probability is at least 5 percentage points above the market's.",
+        "bets": 1,
+        "wins": 1,
+        "losses": 0,
+        "refunds": 0,
+        "no_bet": 1,
+        "staked": 100.0,
+        "profit": 130.0,
+        "roi": 1.3,
+        "roi_low": 1.3,
+        "roi_high": 1.3,
+        "hit_rate": 1.0
+      }
+    ],
+    "bouts": [
+      {
+        "bout_id": "wb00000000000000a1",
+        "event_name": "Test Fight Night: Past",
+        "event_date": "2098-12-01",
+        "fighter_a": "Lena Moss",
+        "fighter_b": "Rita Gale",
+        "closing_snapshot_at": "2098-11-30T18:00:00Z",
+        "p_model_fighter_a": 0.6,
+        "p_market_fighter_a": 0.42016806722689076,
+        "outcome": "fighter_a",
+        "bets": {
+          "market_favourite": {
+            "side": "fighter_b",
+            "profit": -100.0
+          },
+          "model_pick": {
+            "side": "fighter_a",
+            "profit": 130.0
+          },
+          "model_edge": {
+            "side": "fighter_a",
+            "profit": 130.0
+          }
+        },
+        "running_profit": {
+          "market_favourite": -100.0,
+          "model_pick": 130.0,
+          "model_edge": 130.0
+        }
+      },
+      {
+        "bout_id": "wb00000000000000a3",
+        "event_name": "Test Fight Night: Past",
+        "event_date": "2098-12-01",
+        "fighter_a": "Ada Reed",
+        "fighter_b": "Mia Cole",
+        "closing_snapshot_at": "2098-11-30T18:00:00Z",
+        "p_model_fighter_a": 0.52,
+        "p_market_fighter_a": 0.5,
+        "outcome": "draw",
+        "bets": {
+          "market_favourite": null,
+          "model_pick": {
+            "side": "fighter_a",
+            "profit": 0.0
+          },
+          "model_edge": null
+        },
+        "running_profit": {
+          "market_favourite": -100.0,
+          "model_pick": 130.0,
+          "model_edge": 130.0
+        }
+      }
+    ],
+    "excluded": [
+      {
+        "bout_id": "wb00000000000000a4",
+        "event_name": "Test Fight Night: Past",
+        "event_date": "2098-12-01",
+        "fighter_a": "Kim Ash",
+        "fighter_b": "Joy Vance",
+        "reason": "stale_snapshot",
+        "detail": "synthetic: too old"
       }
     ]
   }

@@ -418,5 +418,91 @@
     ],
     "calibration_buckets": "the favoured fighter's probability",
     "bouts": []
+  },
+  "model_vs_market": {
+    "label": "Live: the model's live predictions against the closing market",
+    "disclaimer": "This is a simulation of fixed rules on past bouts, not betting advice. No money was staked. With a small number of bets the totals are mostly noise: read the interval, not the sign.",
+    "rules": [
+      "Reference price: Pinnacle's moneyline. A bout without one in the closing snapshot is excluded, never priced from another book.",
+      "Closing line: the last odds snapshot taken at or before the card's first bout, and at most 24 hours before it; otherwise the bout is excluded.",
+      "Market probability: each implied probability divided by their sum (proportional vig removal).",
+      "Flat $100 per bet at the closing price. Draws and no contests refund the stake and are counted separately.",
+      "Model probability: the live prediction scored in the live record.",
+      "ROI interval: 95% percentile bootstrap over bouts, 10,000 draws, seed 0.",
+      "These rules were fixed on 2026-11-18, before any odds results existed (DECISIONS D62)."
+    ],
+    "source": "The Odds API",
+    "reference_book": "pinnacle",
+    "unavailable": "no odds snapshots stored yet",
+    "sample": {
+      "settled_live_bouts": 0,
+      "bouts": 0,
+      "scored": 0,
+      "refunded": 0
+    },
+    "exclusions": {
+      "unmatched": 0,
+      "ambiguous": 0,
+      "no_snapshot_before_start": 0,
+      "stale_snapshot": 0,
+      "no_pinnacle_price": 0
+    },
+    "average_overround": null,
+    "metrics": {
+      "model": null,
+      "market": null
+    },
+    "strategies": [
+      {
+        "key": "market_favourite",
+        "name": "Market favourite",
+        "rule": "Bet the fighter with the higher vig-free market probability; no bet on an exact tie.",
+        "bets": 0,
+        "wins": 0,
+        "losses": 0,
+        "refunds": 0,
+        "no_bet": 0,
+        "staked": 0.0,
+        "profit": 0.0,
+        "roi": null,
+        "roi_low": null,
+        "roi_high": null,
+        "hit_rate": null
+      },
+      {
+        "key": "model_pick",
+        "name": "Model pick",
+        "rule": "Bet the fighter the model gives more than 50%, at that fighter's closing price.",
+        "bets": 0,
+        "wins": 0,
+        "losses": 0,
+        "refunds": 0,
+        "no_bet": 0,
+        "staked": 0.0,
+        "profit": 0.0,
+        "roi": null,
+        "roi_low": null,
+        "roi_high": null,
+        "hit_rate": null
+      },
+      {
+        "key": "model_edge",
+        "name": "Model edge",
+        "rule": "Bet a fighter only when the model's probability is at least 5 percentage points above the market's.",
+        "bets": 0,
+        "wins": 0,
+        "losses": 0,
+        "refunds": 0,
+        "no_bet": 0,
+        "staked": 0.0,
+        "profit": 0.0,
+        "roi": null,
+        "roi_low": null,
+        "roi_high": null,
+        "hit_rate": null
+      }
+    ],
+    "bouts": [],
+    "excluded": []
   }
 }

@@ -17,4 +17,5 @@ export const MODEL_LABELS: Record<string, string> = {
   model: 'This model',
   logistic: 'Logistic regression (baseline)',
   elo: 'Elo rating (baseline)',
+  market: 'Closing market (Pinnacle, vig removed)',
 }

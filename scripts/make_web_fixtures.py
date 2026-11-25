@@ -398,6 +398,64 @@ STATUSES = [
 ]
 
 
+def unavailable(reason: str) -> dict:
+    from ufc.odds import betting
+
+    return betting.unavailable(reason)
+
+
+def market(live_bouts: list[dict]) -> dict:
+    """The model-vs-market section, built by the publisher's own code from
+    synthetic live bouts and synthetic closing prices."""
+    from datetime import UTC, date, datetime
+
+    from ufc.odds import betting
+    from ufc.publish import live
+
+    taken = datetime(2098, 11, 30, 18, 0, tzinfo=UTC)
+    prices = {"wb00000000000000a1": (130, -150), "wb00000000000000a3": (-110, -110)}
+    outcomes, closing = [], {}
+    for b in live_bouts:
+        if b["status"] not in ("scored", "no_result"):
+            continue
+        day = date.fromisoformat(b["event_date"])
+        card = live.CardBout(
+            b["bout_id"],
+            b["event_key"],
+            b["event_name"],
+            day,
+            b["fighter_a"],
+            b["fighter_b"],
+        )
+        pred = live.PredictionRow(
+            b["prediction_id"],
+            b["bout_id"],
+            MODEL,
+            taken,
+            "x",
+            "y",
+            b["p_fighter_a"],
+            False,
+            None,
+            None,
+        )
+        result = "win" if b["status"] == "scored" else b["outcome"]
+        res = live.Result(b["result_bout_id"], day, "x", "y", result, None)
+        label = {"fighter_a": 1.0, "fighter_b": 0.0}.get(b["outcome"])
+        outcomes.append(live.LiveOutcome(card, b["status"], None, pred, res, label))
+        if b["bout_id"] in prices:
+            a, c = prices[b["bout_id"]]
+            p_a, p_b, over = betting.no_vig(a, c)
+            closing[b["bout_id"]] = betting.Price(
+                "s", taken, taken, a, c, p_a, p_b, over
+            )
+        else:
+            closing[b["bout_id"]] = betting.Excluded(
+                "stale_snapshot", "synthetic: too old"
+            )
+    return betting.record(outcomes, closing)
+
+
 def performance(live_bouts: list[dict]) -> Performance:
     folds = [
         {
@@ -474,6 +532,9 @@ def performance(live_bouts: list[dict]) -> Performance:
             "calibration_buckets": "the favoured fighter's probability",
             "bouts": live_bouts,
         },
+        model_vs_market=market(live_bouts)
+        if live_bouts
+        else unavailable("no odds snapshots stored yet"),
     )
 
 
@@ -538,7 +599,36 @@ def main(out: Path = OUT) -> None:
         p_fighter_a=0.45,
         limited_data=True,
     )
-    write(performance([scored, pending]), out / "performance-live.json")
+    draw = live_bout(
+        "wb00000000000000a3",
+        "no_result",
+        fighter_a="Ada Reed",
+        fighter_b="Mia Cole",
+        prediction_id=9,
+        model_version=MODEL,
+        predicted_at="2098-11-28T09:00:00Z",
+        p_fighter_a=0.52,
+        limited_data=False,
+        result_bout_id="dddddddddddddddd",
+        outcome="draw",
+    )
+    unpriced = live_bout(
+        "wb00000000000000a4",
+        "scored",
+        fighter_a="Kim Ash",
+        fighter_b="Joy Vance",
+        prediction_id=10,
+        model_version=MODEL,
+        predicted_at="2098-11-28T09:00:00Z",
+        p_fighter_a=0.35,
+        limited_data=False,
+        result_bout_id="eeeeeeeeeeeeeeee",
+        outcome="fighter_b",
+        log_loss=0.4308,
+        brier=0.1225,
+        correct=1.0,
+    )
+    write(performance([scored, pending, draw, unpriced]), out / "performance-live.json")
 
 
 if __name__ == "__main__":

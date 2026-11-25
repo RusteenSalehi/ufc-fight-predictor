@@ -4,6 +4,7 @@ import { CalibrationChart } from '../components/CalibrationChart'
 import { usePageTitle } from '../usePageTitle'
 import { LiveRecord } from '../components/LiveRecord'
 import { MetricsTable } from '../components/MetricsTable'
+import { ModelVsMarket } from '../components/ModelVsMarket'
 import { Callout, EmptyState, ErrorState, Loading, Section } from '../components/StatusViews'
 import { WalkForwardChart } from '../components/WalkForwardChart'
 import { formatEventDate, formatTimestamp } from '../format'
@@ -101,6 +102,12 @@ function PerformanceContent({ perf }: { perf: Performance }) {
       <Section title="Live record" id="live">
         <LiveRecord live={perf.live} />
       </Section>
+
+      {perf.model_vs_market && (
+        <Section title="Model vs market" id="market">
+          <ModelVsMarket data={perf.model_vs_market} />
+        </Section>
+      )}
     </div>
   )
 }

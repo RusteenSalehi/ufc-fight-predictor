@@ -302,7 +302,11 @@
     "fighter_a_american": null,
     "fighter_b_american": null,
     "p_fighter_a_no_vig": null,
-    "p_fighter_b_no_vig": null
+    "p_fighter_b_no_vig": null,
+    "no_vig_moneyline": null,
+    "model_minus_market_fighter_a": null,
+    "model_minus_market_fighter_b": null,
+    "unavailable": null
   },
   "attribution": "Synthetic test data. No real fighters, events or results."
 }

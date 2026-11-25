@@ -4,6 +4,7 @@ import { performanceEmpty, performanceLive } from '../test/fixtures'
 import { groupReasons } from '../labels'
 import { DataLabels } from './DataLabels'
 import { LiveRecord } from './LiveRecord'
+import { ModelVsMarket } from './ModelVsMarket'
 import { ProbabilityBar } from './ProbabilityBar'
 
 describe('ProbabilityBar', () => {
@@ -72,5 +73,30 @@ describe('LiveRecord', () => {
     const table = screen.getByRole('table', { name: 'Live predictions and their results' })
     expect(within(table).getByText('Lena Moss won')).toBeInTheDocument()
     expect(within(table).getByText('Waiting for results')).toBeInTheDocument()
+  })
+})
+
+describe('ModelVsMarket', () => {
+  test('shows the disclaimer, the sample size, every strategy and the exclusions', () => {
+    const data = performanceLive.model_vs_market!
+    render(<ModelVsMarket data={data} />)
+    expect(screen.getByText('A simulation, not betting advice')).toBeInTheDocument()
+    expect(screen.getByText(/not betting advice\. No money was staked/)).toBeInTheDocument()
+    const sample = screen.getByTestId('market-sample')
+    expect(within(sample).getByText('Bouts in the sample').nextSibling).toHaveTextContent(String(data.sample.bouts))
+    const table = screen.getByRole('table', { name: 'Simulated results by strategy' })
+    for (const s of data.strategies) expect(within(table).getByText(s.name)).toBeInTheDocument()
+    expect(within(table).getAllByText('+$130')).toHaveLength(2) // model pick and model edge
+    expect(screen.getByTestId('market-exclusions')).toHaveTextContent(
+      '1 excluded: last snapshot more than 24 hours before the start',
+    )
+    expect(screen.getByText('Closing market (Pinnacle, vig removed)')).toBeInTheDocument()
+  })
+
+  test('says why when there is no market comparison', () => {
+    render(<ModelVsMarket data={performanceEmpty.model_vs_market!} />)
+    expect(screen.getByText('Market comparison not available')).toBeInTheDocument()
+    expect(screen.getByText('A simulation, not betting advice')).toBeInTheDocument()
+    expect(screen.queryByRole('table')).not.toBeInTheDocument()
   })
 })
