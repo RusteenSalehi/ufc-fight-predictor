@@ -96,26 +96,26 @@ weight, so the weight-class rule remains the one to distrust first if a result l
 
 ## Snapshot
 
-- Upstream: `Greco1899/scrape_ufc_stats` at commit `96adace863c0a793579cc06d27d468797545607f` (committed 2026-11-15T18:03:06Z)
-- Report run on: 2026-11-16
+- Upstream: `Greco1899/scrape_ufc_stats` at commit `35c0f2295ca3988d81a88d09fb6a0946b1b3e5f1` (committed 2026-11-22T18:02:59Z)
+- Report run on: 2026-11-30
 
 | table | rows |
 |---|---:|
-| events | 797 |
-| fighters | 4,629 |
-| bouts | 9,000 |
-| bout_round_stats | 42,256 |
-| bout_fighter_stats | 17,954 |
-| ingest_issues | 75 |
+| events | 798 |
+| fighters | 4,630 |
+| bouts | 9,012 |
+| bout_round_stats | 42,320 |
+| bout_fighter_stats | 17,978 |
+| ingest_issues | 76 |
 
 ## Freshness
 
-- Most recent event in the database: 2026-11-14
-- Today: 2026-11-16
-- Days from most recent event to today: 2
-- Snapshot commit date: 2026-11-15T18:03:06Z
+- Most recent event in the database: 2026-11-21
+- Today: 2026-11-30
+- Days from most recent event to today: 9
+- Snapshot commit date: 2026-11-22T18:02:59Z
 - Events dated after the snapshot commit date: 0
-- Median gap between consecutive event dates, events since 2024-11-16: 7 days (n=85; 792 distinct event dates in all)
+- Median gap between consecutive event dates, events since 2024-11-30: 7 days (n=84; 793 distinct event dates in all)
 
 ## Fighter attributes
 
@@ -123,13 +123,13 @@ Missing means NULL in `fighters`. That includes the attributes left empty on pur
 
 | group | fighters | no height | share | no reach | share | no stance | share | no date of birth | share |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| all profiles | 4,629 | 519 | 11.2% | 2,140 | 46.2% | 1,024 | 22.1% | 783 | 16.9% |
-| profiles with no loaded bout | 1,850 | 408 | 22.1% | 1,394 | 75.4% | 869 | 47.0% | 619 | 33.5% |
-| profiles with at least one loaded bout | 2,779 | 111 | 4.0% | 746 | 26.8% | 155 | 5.6% | 164 | 5.9% |
-| active: a bout since 2024-11-16 (730 days before the report date) | 812 | 90 | 11.1% | 91 | 11.2% | 78 | 9.6% | 8 | 1.0% |
-| active: a bout since 2024-01-01 | 917 | 90 | 9.8% | 91 | 9.9% | 78 | 8.5% | 8 | 0.9% |
+| all profiles | 4,630 | 520 | 11.2% | 2,141 | 46.2% | 1,024 | 22.1% | 784 | 16.9% |
+| profiles with no loaded bout | 1,848 | 407 | 22.0% | 1,393 | 75.4% | 868 | 47.0% | 619 | 33.5% |
+| profiles with at least one loaded bout | 2,782 | 113 | 4.1% | 748 | 26.9% | 156 | 5.6% | 165 | 5.9% |
+| active: a bout since 2024-11-30 (730 days before the report date) | 803 | 92 | 11.5% | 93 | 11.6% | 79 | 9.8% | 9 | 1.1% |
+| active: a bout since 2024-01-01 | 920 | 92 | 10.0% | 93 | 10.1% | 79 | 8.6% | 9 | 1.0% |
 | active since 2024-01-01, debut before 2025-11-22 | 769 | 4 | 0.5% | 4 | 0.5% | 3 | 0.4% | 0 | 0.0% |
-| active since 2024-01-01, debut on or after 2025-11-22 | 148 | 86 | 58.1% | 87 | 58.8% | 75 | 50.7% | 8 | 5.4% |
+| active since 2024-01-01, debut on or after 2025-11-22 | 151 | 88 | 58.3% | 89 | 58.9% | 76 | 50.3% | 9 | 6.0% |
 
 ### Share missing by debut year (first loaded bout), 2015 on
 
@@ -146,7 +146,7 @@ Missing means NULL in `fighters`. That includes the attributes left empty on pur
 | 2023 | 127 | 0.0% | 0.0% | 0.0% | 0.0% |
 | 2024 | 102 | 0.0% | 0.0% | 0.0% | 0.0% |
 | 2025 | 95 | 14.7% | 14.7% | 13.7% | 2.1% |
-| 2026 | 134 | 56.7% | 57.5% | 48.5% | 4.5% |
+| 2026 | 137 | 56.9% | 57.7% | 48.2% | 5.1% |
 
 ### Share missing by debut quarter, 2024 on
 
@@ -163,7 +163,7 @@ Missing means NULL in `fighters`. That includes the attributes left empty on pur
 | 2026-Q1 | 29 | 20.7% | 20.7% | 6.9% | 2026-01-24 | 2026-03-28 |
 | 2026-Q2 | 35 | 51.4% | 51.4% | 2.9% | 2026-04-04 | 2026-06-27 |
 | 2026-Q3 | 52 | 76.9% | 78.8% | 3.8% | 2026-07-11 | 2026-09-26 |
-| 2026-Q4 | 18 | 66.7% | 66.7% | 5.6% | 2026-10-03 | 2026-11-14 |
+| 2026-Q4 | 21 | 66.7% | 66.7% | 9.5% | 2026-10-03 | 2026-11-21 |
 
 ### Debuts per event date, from 120 days before 2025-11-22
 
@@ -223,6 +223,7 @@ Counts of fighters missing each attribute, by the date of their first loaded bou
 | 2026-10-31 | 2 | 2 | 2 | 0 |
 | 2026-11-07 | 3 | 2 | 2 | 0 |
 | 2026-11-14 | 1 | 0 | 0 | 0 |
+| 2026-11-21 | 3 | 2 | 2 | 1 |
 
 ## Events and bouts per year
 
@@ -260,22 +261,22 @@ Counts of fighters missing each attribute, by the date of their first loaded bou
 | 2023 | 43 | 520 | 504 | 6 | 10 |
 | 2024 | 42 | 517 | 513 | 0 | 4 |
 | 2025 | 42 | 520 | 513 | 4 | 3 |
-| 2026 | 40 | 506 | 500 | 5 | 1 |
+| 2026 | 41 | 518 | 512 | 5 | 1 |
 
 ## Results and methods
 
 | result | bouts | share |
 |---|---:|---:|
-| win | 8,843 | 98.3% |
+| win | 8,855 | 98.3% |
 | nc | 90 | 1.0% |
 | draw | 67 | 0.7% |
 
 | method | bouts | share |
 |---|---:|---:|
-| Decision - Unanimous | 3,226 | 35.8% |
-| KO/TKO | 2,876 | 32.0% |
-| Submission | 1,738 | 19.3% |
-| Decision - Split | 837 | 9.3% |
+| Decision - Unanimous | 3,233 | 35.9% |
+| KO/TKO | 2,879 | 31.9% |
+| Submission | 1,739 | 19.3% |
+| Decision - Split | 838 | 9.3% |
 | Decision - Majority | 106 | 1.2% |
 | TKO - Doctor's Stoppage | 100 | 1.1% |
 | Overturned | 58 | 0.6% |
@@ -321,8 +322,8 @@ A round row is one fighter in one round; control time is missing when the source
 | 2023 | 520 | 0 | 0.0% | 2,496 | 0 | 0.0% |
 | 2024 | 517 | 0 | 0.0% | 2,652 | 0 | 0.0% |
 | 2025 | 520 | 0 | 0.0% | 2,486 | 0 | 0.0% |
-| 2026 | 506 | 0 | 0.0% | 2,338 | 0 | 0.0% |
-| all | 9,000 | 23 | 0.3% | 42,256 | 428 | 1.0% |
+| 2026 | 518 | 0 | 0.0% | 2,402 | 0 | 0.0% |
+| all | 9,012 | 23 | 0.3% | 42,320 | 428 | 1.0% |
 
 ## Duplicate checks
 
@@ -354,7 +355,7 @@ Dates with more than one event:
 | orphan_event | error | 2 |
 | unresolved_fighter | error | 1 |
 | ambiguous_stats | warning | 2 |
-| profile_name_conflict | warning | 4 |
+| profile_name_conflict | warning | 5 |
 | date_range | info | 1 |
 | duplicate_fight_rows | info | 1 |
 | fighter_resolution | info | 56 |
@@ -377,6 +378,7 @@ Dates with more than one event:
 - **warning** `profile_name_conflict` [fighter 4e30f2761b6bd3b5]: listed as 'Henrique Da Silva Lopes' but attributes were recorded under 'Jose Montanha'; height, reach, stance and date of birth left empty
 - **warning** `profile_name_conflict` [fighter a1a91dbf41a029c4]: listed as 'Tina Black' but attributes were recorded under 'Valesca Machado'; height, reach, stance and date of birth left empty
 - **warning** `profile_name_conflict` [fighter bc7f4b2d4c2724a2]: listed as 'Tyrell Fortune' but attributes were recorded under 'Regina Malpica'; height, reach, stance and date of birth left empty
+- **warning** `profile_name_conflict` [fighter ccf25f81fcdaecb4]: listed as 'John Mitchell' but attributes were recorded under 'Alexander Trujillo'; height, reach, stance and date of birth left empty
 
 ### Fighter name resolutions by rule
 
@@ -470,6 +472,6 @@ Event `UFC - Road to UFC 4.6` is named by 2 dropped bouts (`abf5f4d6f777cf7b`, `
 | 2023 | 43 | 7 | 28 |
 | 2024 | 42 | 7 | 28 |
 | 2025 | 42 | 7 | 28 |
-| 2026 | 40 | 7 | 42 |
+| 2026 | 41 | 7 | 42 |
 
 <!-- END GENERATED -->

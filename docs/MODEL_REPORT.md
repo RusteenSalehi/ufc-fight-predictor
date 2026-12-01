@@ -109,7 +109,7 @@ Draws and no contests have no winner; they are not trained on and not scored.
 
 ## Features and fitted parameters
 
-133 difference features in 13 families: activity 2, cardio 9, debut 1, durability 13, grappling 24, opponent_adjusted 20, opponent_quality 4, physical 6, rating 1, record 15, striking 30, style_matchup 5, weight_change 3.
+133 features in 13 families: activity 2, cardio 9, debut 1, durability 13, grappling 24, opponent_adjusted 20, opponent_quality 4, physical 6, rating 1, record 15, striking 30, style_matchup 5, weight_change 3.
 
 Elo parameters, fit on the training period only: K = 56, finish multiplier 1.15, early-career multiplier 1.5 for the first 3 rated bouts (training log loss 0.6791 over 6,813 bouts).
 
@@ -355,7 +355,7 @@ Paired differences in log loss, calibrated model minus the other (negative: the 
 
 Symmetry test on all 1,026 test-period bouts: P(A) + P(B) is exactly 1 for every bout: yes. Presenting every bout with the fighters swapped swaps the two probabilities exactly: yes.
 
-Test-period evaluations recorded in the registry ledger: 1, of 1 version(s): `xgboost-71fab189-44ddd3f0`.
+Test-period evaluations recorded in the registry ledger: 2, of 2 version(s): `xgboost-71fab189-44ddd3f0`, `xgboost-ed7a4d35-852c380d`.
 
 **By year**
 
