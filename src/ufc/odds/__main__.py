@@ -1,5 +1,6 @@
 """uv run python -m ufc.odds snapshot   one MMA h2h call, raw response stored in data/odds/raw/.
 uv run python -m ufc.odds match      read-only: how stored snapshots match our bouts (D72).
+uv run python -m ufc.odds explore    read-only, exploratory: one card against one book's early line.
 """
 
 from __future__ import annotations
@@ -85,6 +86,45 @@ def run_match(args: argparse.Namespace) -> int:
     return 0
 
 
+def run_explore(args: argparse.Namespace) -> int:
+    """Exploratory report; opens the database read-only and writes nothing."""
+    from datetime import date
+
+    from ufc.odds import explore
+    from ufc.predict.resolve import load_wikipedia_overrides, resolver_from_snapshot
+    from ufc.predict.show import ShowError, connect_readonly
+    from ufc.predict.staleness import dataset_last_event
+    from ufc.publish import live
+
+    try:
+        snapshots = odds.load_snapshots(args.dir)
+        conn = connect_readonly(args.db)
+    except (odds.OddsDataError, ShowError) as exc:
+        print(f"Cannot explore: {exc}", file=sys.stderr)
+        return 1
+    try:
+        bouts, predictions, results, links = live.read_live_inputs(conn)
+        last = dataset_last_event(conn)
+        matcher = odds.Matcher(
+            odds.read_our_bouts(conn),
+            resolver_from_snapshot(args.snapshot, load_wikipedia_overrides()),
+            dict(
+                conn.execute(
+                    "SELECT provisional_id, fighter_id FROM provisional_fighters"
+                )
+            ),
+            odds.load_odds_overrides(),
+        )
+    finally:
+        conn.close()
+    day = date.fromisoformat(args.event_date)
+    outcomes = live.score_live(bouts, predictions, results, links, last, date.today())
+    book = odds.OddsBook.build(snapshots, matcher)
+    for line in explore.labelled(explore.report(outcomes, book, day, args.book)):
+        print(line)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="ufc.odds")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -99,9 +139,27 @@ def main(argv: list[str] | None = None) -> int:
     found.add_argument("--dir", type=Path, default=capture.DEFAULT_DIR)
     found.add_argument("--db", type=Path, default=Path("data/ufc.db"))
     found.add_argument("--snapshot", type=Path, default=Path("data/external/greco"))
+    ex = sub.add_parser(
+        "explore", help="read-only, EXPLORATORY: one card against one book's early line"
+    )
+    ex.add_argument("--event-date", required=True, help="YYYY-MM-DD")
+    ex.add_argument(
+        "--book", default="pinnacle", help="one bookmaker key, never best-of"
+    )
+    ex.add_argument(
+        "--snapshot-choice",
+        dest="choice",
+        default="latest-before-card",
+        choices=["latest-before-card"],
+    )
+    ex.add_argument("--dir", type=Path, default=capture.DEFAULT_DIR)
+    ex.add_argument("--db", type=Path, default=Path("data/ufc.db"))
+    ex.add_argument("--snapshot", type=Path, default=Path("data/external/greco"))
     args = parser.parse_args(argv)
     if args.command == "match":
         return run_match(args)
+    if args.command == "explore":
+        return run_explore(args)
 
     try:
         key = capture.load_key()
