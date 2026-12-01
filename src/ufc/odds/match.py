@@ -75,6 +75,7 @@ class FeedBout:
     home: str
     away: str
     pinnacle: dict[str, float] | None  # American price by outcome name
+    books: Mapping[str, dict[str, float]] = field(default_factory=dict)  # every book
 
 
 @dataclass(frozen=True, slots=True)
@@ -93,11 +94,13 @@ def _valid_american(value) -> bool:
     )
 
 
-def _pinnacle(event: Mapping, home: str, away: str) -> dict[str, float] | None:
-    """Pinnacle's h2h prices if they name exactly the two fighters with valid
-    American prices; otherwise ``None`` (the bout then has no reference price)."""
+def _book_prices(
+    event: Mapping, key: str, home: str, away: str
+) -> dict[str, float] | None:
+    """One book's h2h prices if they name exactly the two fighters with valid
+    American prices; otherwise ``None`` (the bout then has no price there)."""
     for book in event.get("bookmakers") or ():
-        if book.get("key") != REFERENCE_BOOK:
+        if book.get("key") != key:
             continue
         for market in book.get("markets") or ():
             if market.get("key") != "h2h":
@@ -126,13 +129,20 @@ def parse_snapshot(name: str, body: bytes, meta: Mapping) -> Snapshot:
             home, away = ev["home_team"], ev["away_team"]
             if not (isinstance(home, str) and isinstance(away, str)) or home == away:
                 raise TypeError(f"event {ev.get('id')!r} has bad team names")
+            keys = {b.get("key") for b in ev.get("bookmakers") or ()}
+            books = {
+                k: p
+                for k in sorted(x for x in keys if isinstance(x, str))
+                if (p := _book_prices(ev, k, home, away))
+            }
             bouts.append(
                 FeedBout(
                     str(ev["id"]),
                     parse_moment(ev["commence_time"]),
                     home,
                     away,
-                    _pinnacle(ev, home, away),
+                    _book_prices(ev, REFERENCE_BOOK, home, away),
+                    books,
                 )
             )
     except (KeyError, TypeError, ValueError, AttributeError) as exc:
@@ -302,7 +312,11 @@ class Matcher:
 # --- prices --------------------------------------------------------------------------
 
 
-def price_in(m: SnapshotMatch, bout_id: str) -> Price | Excluded:
+def price_in(
+    m: SnapshotMatch, bout_id: str, book: str = REFERENCE_BOOK
+) -> Price | Excluded:
+    """The bout's price at ``book`` in one snapshot. Only the exploratory report
+    passes another book than Pinnacle; the pre-registered paths never do."""
     hits = m.hits.get(bout_id, [])
     name = m.snapshot.name
     if len(hits) > 1 or any(bout_id in ids for _, ids in m.ambiguous):
@@ -310,14 +324,17 @@ def price_in(m: SnapshotMatch, bout_id: str) -> Price | Excluded:
     if not hits:
         return Excluded("unmatched", f"no feed bout matched in {name}")
     hit = hits[0]
-    if hit.feed.pinnacle is None:
-        return Excluded("no_pinnacle_price", f"no Pinnacle moneyline in {name}")
+    prices = hit.feed.pinnacle if book == REFERENCE_BOOK else hit.feed.books.get(book)
+    if prices is None:
+        reason = "no_pinnacle_price" if book == REFERENCE_BOOK else "no_book_price"
+        label = "Pinnacle" if book == REFERENCE_BOOK else book
+        return Excluded(reason, f"no {label} moneyline in {name}")
     a_name, b_name = (
         (hit.feed.away, hit.feed.home)
         if hit.swapped
         else (hit.feed.home, hit.feed.away)
     )
-    ml_a, ml_b = hit.feed.pinnacle[a_name], hit.feed.pinnacle[b_name]
+    ml_a, ml_b = prices[a_name], prices[b_name]
     p_a, p_b, overround = no_vig(ml_a, ml_b)
     return Price(
         name, m.snapshot.taken_at, hit.feed.commence, ml_a, ml_b, p_a, p_b, overround
