@@ -29,7 +29,7 @@ from ufc.models.refit import (
     symmetry_check,
     years_before,
 )
-from ufc.models.splits import SPLIT_DATES, Splits, attribute_gap, fit_rows, labelled
+from ufc.models.splits import SPLIT_DATES, Splits, attribute_gap, fit_rows, labeled
 
 RECIPE = Recipe(FAST["xgboost"], 8.0, FeatureSpec(FEATURE_NAMES, LEVEL_NAMES), PLATT)
 CONFIG = FeatureConfig(shrink_minutes=15.0)
@@ -86,7 +86,7 @@ def test_calibrator_is_fitted_out_of_time_by_a_model_fitted_through_2024(data, r
         data, FeatureConfig(train_end=CALIBRATION_END, shrink_minutes=15)
     ).frame
     train = fit_rows(frame[frame["date"] <= np.datetime64("2024-12-31")])
-    later = labelled(frame[frame["date"] > np.datetime64("2024-12-31")])
+    later = labeled(frame[frame["date"] > np.datetime64("2024-12-31")])
     later = later[~attribute_gap(later)]
     assert cal["n_bouts"] == len(later) > 0
     model = fit_fixed(RECIPE, train, cal["model_n_trees"], CALIBRATION_END)
@@ -104,7 +104,7 @@ def test_calibration_models_tree_count_is_the_candidates_own_schedule(data, resu
     candidate, _ = fit_recipe(
         RECIPE,
         fit_rows(splits.train()),
-        labelled(splits.valid()),
+        labeled(splits.valid()),
         SPLIT_DATES.train_end,
     )
     trees = result.trees["calibration_model"]
@@ -184,17 +184,17 @@ def test_rolling_window_adds_two_years_predicted_by_the_model_through_2022(
     m2022, _ = fit_recipe(
         RECIPE,
         fit_rows(splits.train()),
-        labelled(splits.valid()),
+        labeled(splits.valid()),
         SPLIT_DATES.train_end,
     )
-    rows22 = labelled(splits.valid())
+    rows22 = labeled(splits.valid())
     rows22 = rows22[~attribute_gap(rows22)]
     p22 = m2022.predict(rows22, calibrated=False)
     t2024 = build_features(
         data, FeatureConfig(train_end=CALIBRATION_END, shrink_minutes=15)
     ).frame
     train24 = fit_rows(t2024[t2024["date"] <= np.datetime64("2024-12-31")])
-    rows24 = labelled(t2024[t2024["date"] > np.datetime64("2024-12-31")])
+    rows24 = labeled(t2024[t2024["date"] > np.datetime64("2024-12-31")])
     rows24 = rows24[~attribute_gap(rows24)]
     m2024 = fit_fixed(RECIPE, train24, cal["model_n_trees"], CALIBRATION_END)
     p24 = Candidate(RECIPE, m2024, IDENTITY_CALIBRATOR).predict(

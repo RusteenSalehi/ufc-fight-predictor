@@ -35,9 +35,9 @@ describe('Home', () => {
   })
 
   test('refuses data in a schema version it does not read', async () => {
-    stubData({ 'upcoming.json': { ...upcoming, schema_version: 2 } })
+    stubData({ 'upcoming.json': { ...upcoming, schema_version: 3 } })
     renderAt('/')
-    expect(await screen.findByRole('alert')).toHaveTextContent('schema version 2')
+    expect(await screen.findByRole('alert')).toHaveTextContent('schema version 3')
   })
 })
 
@@ -48,7 +48,7 @@ describe('Matchup', () => {
     expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('Avery Stone')
     expect(screen.getByText(/xgboost-0000aaaa-1111bbbb/)).toBeInTheDocument()
     expect(screen.getByText(/predicted 2 Jan 2099, 11:30 UTC/)).toBeInTheDocument()
-    expect(screen.getByText('The model favours Bruno Vale (70%). Synthetic summary.')).toBeInTheDocument()
+    expect(screen.getByText('The model favors Bruno Vale (70%). Synthetic summary.')).toBeInTheDocument()
     expect(screen.getAllByTestId('factor-fighter_a')).toHaveLength(2)
     expect(screen.getAllByTestId('factor-fighter_b')).toHaveLength(3)
     expect(screen.getByText(/not causes of a result/)).toBeInTheDocument()

@@ -46,23 +46,23 @@ def test_metrics_do_not_depend_on_which_fighter_is_called_a():
         assert metric(p, y) == pytest.approx(metric(1 - p, 1 - y), abs=1e-12)
     one_way, other_way = reliability_table(p, y), reliability_table(1 - p, 1 - y)
     assert [r["n"] for r in one_way] == [r["n"] for r in other_way]
-    assert [r["favourite_win_rate"] for r in one_way] == pytest.approx(
-        [r["favourite_win_rate"] for r in other_way]
+    assert [r["favorite_win_rate"] for r in one_way] == pytest.approx(
+        [r["favorite_win_rate"] for r in other_way]
     )
 
 
 def test_reliability_bins_are_on_the_favoured_fighter():
-    # Favourite at 52% twice (one win), at 77% four times (three wins).
+    # Favorite at 52% twice (one win), at 77% four times (three wins).
     p = np.array([0.52, 0.48, 0.77, 0.77, 0.23, 0.23])
     y = np.array([1.0, 1.0, 1.0, 0.0, 0.0, 0.0])
     rows = reliability_table(p, y)
     assert len(rows) == 10
     assert [r["n"] for r in rows] == [2, 0, 0, 0, 0, 4, 0, 0, 0, 0]
     assert rows[0]["mean_confidence"] == pytest.approx(0.52)
-    assert rows[0]["favourite_win_rate"] == pytest.approx(0.5)
+    assert rows[0]["favorite_win_rate"] == pytest.approx(0.5)
     assert rows[5]["mean_confidence"] == pytest.approx(0.77)
-    assert rows[5]["favourite_win_rate"] == pytest.approx(0.75)
-    assert rows[1]["favourite_win_rate"] is None
+    assert rows[5]["favorite_win_rate"] == pytest.approx(0.75)
+    assert rows[1]["favorite_win_rate"] is None
     # ECE: (2 * |0.5 - 0.52| + 4 * |0.75 - 0.77|) / 6
     assert expected_calibration_error(p, y) == pytest.approx((2 * 0.02 + 4 * 0.02) / 6)
 

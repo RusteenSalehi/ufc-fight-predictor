@@ -67,7 +67,7 @@ def is_missing(text: str) -> bool:
 
 
 def name_key(name: str) -> str:
-    """Normalise a fighter name for matching: ASCII, lower case, no punctuation.
+    """Normalize a fighter name for matching: ASCII, lower case, no punctuation.
 
     ``"Jiří Procházka"`` and ``"Jiri Prochazka"`` share a key, as do
     ``"Waldo Cortes-Acosta"`` and ``"Waldo Cortes Acosta"``.

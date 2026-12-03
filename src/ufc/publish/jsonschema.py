@@ -24,7 +24,7 @@ DEFAULT_OUT = Path("web/schema/artifacts.schema.json")
 
 
 class _NoFieldTitles(GenerateJsonSchema):
-    """Field titles ("Favoured Name") would become stray named types in the
+    """Field titles ("Favored Name") would become stray named types in the
     generated TypeScript; model titles are kept."""
 
     def field_title_should_be_set(self, schema: Any) -> bool:

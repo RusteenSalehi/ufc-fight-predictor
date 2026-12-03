@@ -1,5 +1,5 @@
 /** "Limited data" and "Stale stats" labels with their reasons (SPEC 1, D9,
- * D52). Each label has an icon and words, never colour alone. */
+ * D52). Each label has an icon and words, never color alone. */
 import { groupReasons } from '../labels'
 
 function sentence(reason: string): string {

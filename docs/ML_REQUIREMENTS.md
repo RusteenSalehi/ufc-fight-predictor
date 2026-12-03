@@ -98,7 +98,7 @@ Predictions published before an event are "live" and stored as immutable snapsho
 
 This section is fixed. Nothing below may change after odds results are seen. A change needs a new DECISIONS entry that says what was seen first, and the original definition's results are still reported. Odds are used for evaluation only; the headline model stays stats-only (D7). This is a simulation of a rule, not betting advice (SPEC).
 
-**Reference price.** Pinnacle's `h2h` moneyline (`bookmaker.key == "pinnacle"` in The Odds API data). A bout with no Pinnacle price in its closing snapshot is excluded and counted, never replaced by another book. Other books and a consensus may be reported as separate, labelled sensitivity checks.
+**Reference price.** Pinnacle's `h2h` moneyline (`bookmaker.key == "pinnacle"` in The Odds API data). A bout with no Pinnacle price in its closing snapshot is excluded and counted, never replaced by another book. Other books and a consensus may be reported as separate, labeled sensitivity checks.
 
 **Card start.** The earliest `commence_time` among the card's bouts in the odds feed (the feed's start time is per bout, `docs/ODDS_SOURCES.md` section 2a).
 
@@ -112,11 +112,11 @@ This section is fixed. Nothing below may change after odds results are seen. A c
 
 **Strategies.** Each places a flat $100 and uses the closing price above. Each is reported on the same sample.
 
-1. **Market favourite:** bet on the fighter with the higher market probability, on every bout in the sample. A bout whose two market probabilities are exactly equal is not bet and is counted.
+1. **Market favorite:** bet on the fighter with the higher market probability, on every bout in the sample. A bout whose two market probabilities are exactly equal is not bet and is counted.
 2. **Model pick:** bet on the fighter the model gives more than 50%, on every bout in the sample, at that fighter's closing price.
 3. **Model edge:** bet on a fighter only when `model probability - market probability >= 0.05` (five percentage points, inclusive), at that fighter's closing price. Both fighters cannot qualify. A bout with no qualifying fighter gets no bet.
 
-**Reported for each strategy:** number of bets, total staked, total profit, ROI (`profit / staked`), hit rate, and a 95% percentile bootstrap interval of the ROI, resampling bouts with 10,000 draws and seed 0. Also reported, for the sample: the exclusion counts above, the market's own log loss and Brier score next to the model's, and the average vig removed. The threshold, stake, reference book, bootstrap settings and the headline sample are not tuned. A sweep of other thresholds or books may be shown only as a table labelled exploratory, after the headline. Results are published whatever their sign.
+**Reported for each strategy:** number of bets, total staked, total profit, ROI (`profit / staked`), hit rate, and a 95% percentile bootstrap interval of the ROI, resampling bouts with 10,000 draws and seed 0. Also reported, for the sample: the exclusion counts above, the market's own log loss and Brier score next to the model's, and the average vig removed. The threshold, stake, reference book, bootstrap settings and the headline sample are not tuned. A sweep of other thresholds or books may be shown only as a table labeled exploratory, after the headline. Results are published whatever their sign.
 
 ## V1.1: style archetypes
 

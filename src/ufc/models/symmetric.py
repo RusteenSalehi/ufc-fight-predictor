@@ -11,9 +11,9 @@ floating point by never computing the two sides separately:
 1. ``m = u - v``. Swapping the fighters gives ``v - u``, which is exactly
    ``-m``, so ``|m|`` is identical in both orientations.
 2. ``q = 0.5 + |m| / 2`` is the average of ``u`` and ``1 - v`` for whichever
-   fighter the model favours. It is the same number in both orientations.
+   fighter the model favors. It is the same number in both orientations.
 3. A calibrator, if any, maps ``q`` to ``c``; still one number per bout.
-4. The favoured fighter gets ``c`` and the other gets ``1 - c``. For any
+4. The favored fighter gets ``c`` and the other gets ``1 - c``. For any
    ``c`` in [0, 1] the floating-point sum ``c + (1 - c)`` is exactly 1.
 
 So the pair of outputs is the same two numbers whichever way the bout is
@@ -39,7 +39,7 @@ def symmetric_pair(
 ) -> tuple[np.ndarray, np.ndarray]:
     """(P(A wins), P(B wins)) from ``u = f(A, B)`` and ``v = f(B, A)``.
 
-    ``calibrate`` maps the favoured fighter's averaged probability, a value
+    ``calibrate`` maps the favored fighter's averaged probability, a value
     in [0.5, 1], to a calibrated probability.
     """
     u = np.asarray(u, dtype=np.float64)
@@ -49,14 +49,14 @@ def symmetric_pair(
     if not (np.isfinite(u).all() and np.isfinite(v).all()):
         raise ValueError("model outputs must be finite")
     margin = u - v
-    favoured = 0.5 + np.abs(margin) / 2.0
+    favored = 0.5 + np.abs(margin) / 2.0
     if calibrate is not None:
-        favoured = np.asarray(calibrate(favoured), dtype=np.float64)
-    favoured = np.clip(favoured, EPS, 1.0 - EPS)
-    other = 1.0 - favoured
+        favored = np.asarray(calibrate(favored), dtype=np.float64)
+    favored = np.clip(favored, EPS, 1.0 - EPS)
+    other = 1.0 - favored
     a_favoured, b_favoured = margin > 0, margin < 0
-    p_a = np.where(a_favoured, favoured, np.where(b_favoured, other, 0.5))
-    p_b = np.where(a_favoured, other, np.where(b_favoured, favoured, 0.5))
+    p_a = np.where(a_favoured, favored, np.where(b_favoured, other, 0.5))
+    p_b = np.where(a_favoured, other, np.where(b_favoured, favored, 0.5))
     return p_a, p_b
 
 
@@ -67,7 +67,7 @@ def symmetric_probability(
     return symmetric_pair(u, v, calibrate)[0]
 
 
-def favoured_probability(p_a: np.ndarray) -> np.ndarray:
-    """The probability given to whichever fighter is favoured: max(p, 1 - p)."""
+def favored_probability(p_a: np.ndarray) -> np.ndarray:
+    """The probability given to whichever fighter is favored: max(p, 1 - p)."""
     p_a = np.asarray(p_a, dtype=np.float64)
     return np.maximum(p_a, 1.0 - p_a)

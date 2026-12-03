@@ -44,7 +44,7 @@ from ufc.models import registry
 from ufc.models.metrics import bootstrap_mean_interval, bout_log_loss, summary
 from ufc.models.recipe import Recipe, fit_recipe
 from ufc.models.select import baseline_predictions
-from ufc.models.splits import SPLIT_DATES, Splits, fit_rows, labelled
+from ufc.models.splits import SPLIT_DATES, Splits, fit_rows, labeled
 from ufc.models.walkforward import FIRST_YEAR, fold_dates
 
 logger = logging.getLogger(__name__)
@@ -173,7 +173,7 @@ def single_feature_rules(
     scored with a rule that did not see them. ``fit_only`` restricts scoring
     to bouts without an attribute gap.
     """
-    rows = labelled(frame)
+    rows = labeled(frame)
     if fit_only:
         rows = rows[~(rows["a_attr_gap"] | rows["b_attr_gap"])]
     y = rows["label"].to_numpy(dtype=np.float64)
@@ -193,8 +193,8 @@ def single_feature_rules(
     return out
 
 
-def favoured(p: np.ndarray) -> np.ndarray:
-    """The favoured fighter's probability."""
+def favored(p: np.ndarray) -> np.ndarray:
+    """The favored fighter's probability."""
     p = np.asarray(p, dtype=np.float64)
     return np.maximum(p, 1.0 - p)
 
@@ -213,7 +213,7 @@ def difficulty(bouts: pd.DataFrame, elo_scale: float = 400.0) -> dict:
     age = bouts["d_age"].abs().to_numpy(dtype=np.float64)
     p = bouts["p_full"].to_numpy(dtype=np.float64)
     raw = bouts["p_full_uncalibrated"].to_numpy(dtype=np.float64)
-    conf, picked_right = favoured(p), np.where(p > 0.5, y, 1 - y)
+    conf, picked_right = favored(p), np.where(p > 0.5, y, 1 - y)
     picked_right = np.where(p == 0.5, 0.5, picked_right)
     debut = (bouts["a_debut"] | bouts["b_debut"]).to_numpy()
     one_gap = (bouts["a_attr_gap"] | bouts["b_attr_gap"]).to_numpy()
@@ -239,7 +239,7 @@ def difficulty(bouts: pd.DataFrame, elo_scale: float = 400.0) -> dict:
             "confidence_mean": float(conf[mask].mean()),
             "confidence_median": float(np.median(conf[mask])),
             "confidence_70_share": float((conf[mask] >= 0.70).mean()),
-            "confidence_mean_uncalibrated": float(favoured(raw[mask]).mean()),
+            "confidence_mean_uncalibrated": float(favored(raw[mask]).mean()),
             "pick_won": float(picked_right[mask].mean()),
             "expected_log_loss": float(entropy(p[mask]).mean()),
             "log_loss": float(bout_log_loss(p[mask], y[mask]).mean()),
@@ -369,7 +369,7 @@ def profile_capture(bouts: pd.DataFrame, debuts: Mapping[str, date]) -> dict:
 
 def one_sided_gaps(frame: pd.DataFrame) -> dict:
     """How often the fighter with the complete profile won, by era."""
-    rows = labelled(frame)
+    rows = labeled(frame)
     rows = rows[rows["a_attr_gap"] != rows["b_attr_gap"]]
     won = np.where(rows["a_attr_gap"], 1.0 - rows["label"], rows["label"])
     years = rows["date"].dt.year.to_numpy()
@@ -449,8 +449,8 @@ def run_fold(
     build = build_features(data, replace(feature_config, train_end=dates.train_end))
     splits = Splits(build.frame, dates, test_dates=SPLIT_DATES)
     splits.unlock_test(reason)
-    train, valid = fit_rows(splits.train()), labelled(splits.valid())
-    scored = labelled(
+    train, valid = fit_rows(splits.train()), labeled(splits.valid())
+    scored = labeled(
         splits.between(date(year, 1, 1), date(year, 12, 31), f"diagnostic {year}")
     )
     out = scored[CONTEXT].copy()
@@ -475,7 +475,7 @@ def run_fold(
             out[f"p_{model}"] = p
         # Everything dated after this fold's validation period, by year: a
         # model that never changes, scored on later and later bouts.
-        after = labelled(splits.between(date(year, 1, 1), None, "later years"))
+        after = labeled(splits.between(date(year, 1, 1), None, "later years"))
         p_after = candidate.predict(after)
         y_after = after["label"].to_numpy(dtype=np.float64)
         years_after = after["date"].dt.year.to_numpy()

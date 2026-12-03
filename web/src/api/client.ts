@@ -6,7 +6,7 @@
 import { DATA_BASE_URL } from '../config'
 import type { BoutArtifact, Performance, Upcoming } from '../types/artifacts'
 
-export const SUPPORTED_SCHEMA_VERSION = 1
+export const SUPPORTED_SCHEMA_VERSION = 2
 
 export class DataError extends Error {
   readonly status: number | null

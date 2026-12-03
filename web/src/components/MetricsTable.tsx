@@ -57,7 +57,7 @@ export function MetricsTable({ metrics, caption }: { metrics: Record<string, Met
         </tbody>
       </table>
       <p className="border-t border-line bg-surface px-3 py-2 text-xs text-muted">
-        Lower is better for log loss, Brier score and calibration error (favourite-side, ten bins).
+        Lower is better for log loss, Brier score and calibration error (favorite-side, ten bins).
         {withInterval && ' Under the log loss: 95% bootstrap interval.'} n = {rows[0]?.[1].n.toLocaleString('en-US')} bouts
         with a winner.
       </p>

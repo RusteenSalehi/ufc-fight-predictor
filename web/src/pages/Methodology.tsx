@@ -24,7 +24,7 @@ const SECTIONS = [
 
 function Block({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-20 border-t border-line pt-8">
+    <section id={id} aria-labeledby={`${id}-h`} className="scroll-mt-20 border-t border-line pt-8">
       <h2 id={`${id}-h`} className="font-display text-2xl font-semibold tracking-wide uppercase">
         {title}
       </h2>
@@ -121,7 +121,7 @@ export function Methodology() {
             One leak was found and removed before the test period was opened. Fighter profiles are as they stand
             today, and an incomplete profile mostly belongs to someone whose UFC career turned out short. In training
             bouts where only one fighter’s profile lacked an attribute, the fighter with the complete profile won
-            91.5% of 895. No model is fitted on such bouts now, and they are labelled “limited data” on the site
+            91.5% of 895. No model is fitted on such bouts now, and they are labeled “limited data” on the site
             (D44; <code>uv run python -m ufc.models report</code>).
           </p>
         </Block>
@@ -170,7 +170,7 @@ export function Methodology() {
           <ul>
             <li>Chronological splits: training through 2022, validation 2023 to 2024, test from 2025. The test period sits behind a lock in code, and every time it is opened is logged.</li>
             <li>Log loss is the primary metric because it rewards honest probabilities. Brier score, accuracy and calibration are reported too, with draws and no contests counted as no result.</li>
-            <li>A walk-forward backtest refits the recipe for each year from 2013 and scores the year after. Years before the test period are a backtest, not a held-out result, and are labelled that way.</li>
+            <li>A walk-forward backtest refits the recipe for each year from 2013 and scores the year after. Years before the test period are a backtest, not a held-out result, and are labeled that way.</li>
             <li>
               The live record scores only predictions published before an event’s first bout could have started, and is
               never pooled with backtest numbers.
@@ -192,7 +192,7 @@ export function Methodology() {
               real measurement.
             </li>
             <li>
-              Debutants and fighters with incomplete profiles are predicted but labelled “limited data”. The model
+              Debutants and fighters with incomplete profiles are predicted but labeled “limited data”. The model
               knows little about them, and it has done poorly on bouts with an incomplete profile.
             </li>
             <li>
@@ -205,7 +205,7 @@ export function Methodology() {
             </li>
             <li>
               Cards can change late, and Wikipedia can be wrong or behind. When the dataset has not caught up with a
-              recent event, affected bouts are labelled “stale stats”.
+              recent event, affected bouts are labeled “stale stats”.
             </li>
             <li>The data depends on one volunteer-run feed. If it stops, the site freezes rather than breaks.</li>
             <li>These are statistical estimates, not betting advice. The fair moneyline is a conversion of the model’s probability, not a price.</li>

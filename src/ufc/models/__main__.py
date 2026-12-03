@@ -72,7 +72,7 @@ from ufc.models.splits import (
     Splits,
     development_only,
     fit_rows,
-    labelled,
+    labeled,
 )
 from ufc.models.tune import SEARCH_SPACE
 from ufc.models.walkforward import FIRST_YEAR, walk_forward
@@ -221,7 +221,7 @@ def _save_selection(
 
     kept.assert_test_locked("saving the candidate")
     spec = selection.recipe.spec
-    train, valid = fit_rows(kept.train()), labelled(kept.valid())
+    train, valid = fit_rows(kept.train()), labeled(kept.valid())
     recipe = selection.recipe.to_dict()
     config = {
         "recipe": {k: recipe[k] for k in ("gbm", "half_life_years", "calibration")},
@@ -360,7 +360,7 @@ def run_evaluate(args: argparse.Namespace) -> int:
     # From here on the test period is open, for this saved version only.
     splits.unlock_test(version)
     test = splits.test()
-    scored = labelled(test)
+    scored = labeled(test)
     predictions = {
         "model": candidate.predict(scored),
         "model_uncalibrated": candidate.predict(scored, calibrated=False),

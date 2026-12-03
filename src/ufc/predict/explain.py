@@ -17,7 +17,7 @@ No language model is involved.
    with its opponent-adjusted version across every window. Otherwise inputs
    are grouped by stat or family. Reasons are ranked by their summed
    contribution.
-3. **Text.** The favoured fighter (higher calibrated probability), the three
+3. **Text.** The favored fighter (higher calibrated probability), the three
    reasons the model weighs most toward them, and the one it weighs most
    toward the other fighter. Each reason is written from the side of the
    fighter it points toward, with both fighters' values, and shows only the
@@ -64,7 +64,7 @@ STATS: dict[str, Stat] = {
     "slpm": Stat("significant strikes landed per minute", "rate"),
     "sapm": Stat("significant strikes absorbed per minute", "rate"),
     "sig_acc": Stat("significant-strike accuracy", "pct"),
-    "sig_def": Stat("significant-strike defence", "pct"),
+    "sig_def": Stat("significant-strike defense", "pct"),
     "sig_att_pm": Stat("significant strikes attempted per minute", "rate"),
     "kd_per15": Stat("knockdowns scored per 15 minutes", "rate"),
     "head_share": Stat("share of strikes landed to the head", "pct"),
@@ -76,7 +76,7 @@ STATS: dict[str, Stat] = {
     # Grappling
     "td_per15": Stat("takedowns per 15 minutes", "rate"),
     "td_acc": Stat("takedown accuracy", "pct"),
-    "td_def": Stat("takedown defence", "pct"),
+    "td_def": Stat("takedown defense", "pct"),
     "sub_att_per15": Stat("submission attempts per 15 minutes", "rate"),
     "ctrl_share": Stat("share of cage time in control", "pct"),
     "ctrl_against_share": Stat("share of cage time controlled by opponents", "pct"),
@@ -129,7 +129,7 @@ STATS: dict[str, Stat] = {
         "late-round strikes absorbed per minute vs round 1", "ratio"
     ),
     "cardio_sig_acc_delta": Stat("late-round change in striking accuracy", "pp"),
-    "cardio_sig_def_delta": Stat("late-round change in striking defence", "pp"),
+    "cardio_sig_def_delta": Stat("late-round change in striking defense", "pp"),
     "cardio_fights": Stat("fights that went past round 2", "count"),
     # Inputs of pair features only
     "sub_loss_rate": Stat("submission losses per fight", "pct"),
@@ -571,7 +571,7 @@ def explain_values(
     p_a: float,
     p_b: float,
 ) -> dict:
-    """The "why" for one bout, as JSON: the favoured side, up to three
+    """The "why" for one bout, as JSON: the favored side, up to three
     reasons toward them, the strongest reason toward the other fighter, and
     a summary sentence. ``a_vals`` and ``b_vals`` are the fighters' as-of
     values (``Matchup.a`` and ``Matchup.b``, or the copies stored with a
@@ -583,10 +583,10 @@ def explain_values(
 
     if p_a == p_b:
         return {
-            "favoured": None,
+            "favored": None,
             "for": [],
             "against": None,
-            "summary": "The model rates this bout even; no side is favoured.",
+            "summary": "The model rates this bout even; no side is favored.",
             "method": METHOD,
         }
     a_fav = p_a > p_b
@@ -613,7 +613,7 @@ def explain_values(
     reason_against = reason(against[0], False) if against else None
 
     p_fav = max(p_a, p_b)
-    text = f"The model favours {fav_name} ({100 * p_fav:.0f}%)."
+    text = f"The model favors {fav_name} ({100 * p_fav:.0f}%)."
     if reasons_for:
         text += (
             f" What it weighs most toward {fav_name}: "
@@ -635,8 +635,8 @@ def explain_values(
     else:
         text += f" Nothing the model weighs points toward {other_name}."
     return {
-        "favoured": fav_side,
-        "favoured_name": fav_name,
+        "favored": fav_side,
+        "favored_name": fav_name,
         "for": reasons_for,
         "against": reason_against,
         "summary": text,

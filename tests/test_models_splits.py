@@ -15,7 +15,7 @@ from ufc.models.splits import (
     attribute_gap,
     development_only,
     fit_rows,
-    labelled,
+    labeled,
     recency_weights,
 )
 
@@ -93,7 +93,7 @@ def test_development_only_removes_every_test_period_row(frame):
 
 
 def test_labelled_drops_draws_and_no_contests(frame):
-    kept = labelled(frame)
+    kept = labeled(frame)
     assert set(frame["result"]) == {"win", "draw", "nc"}
     assert set(kept["result"]) == {"win"} and kept["label"].notna().all()
     assert len(kept) < len(frame)
@@ -101,7 +101,7 @@ def test_labelled_drops_draws_and_no_contests(frame):
 
 def test_fit_rows_leave_out_bouts_with_an_attribute_gap(frame):
     kept = fit_rows(frame)
-    scored = labelled(frame)
+    scored = labeled(frame)
     gap = attribute_gap(scored)
     assert gap.any() and (scored["a_attr_gap"] & ~scored["b_attr_gap"]).any()
     assert len(kept) == len(scored) - gap.sum()

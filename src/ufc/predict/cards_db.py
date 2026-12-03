@@ -11,7 +11,7 @@ A refresh never trusts a card it cannot read or that looks broken
   pairings still listed are refreshed (``last_seen_at``), and pairings no
   longer listed are cancelled, with their current predictions superseded.
 
-A bout's ID comes from the event's page ID and the two fighters' normalised
+A bout's ID comes from the event's page ID and the two fighters' normalized
 names, sorted, so it is stable across refreshes and page renames, does not
 depend on corner, and a replacement opponent is a new bout.
 """

@@ -6,7 +6,7 @@ import pytest
 from ufc.models.calibrate import Calibrator, fit_calibrator
 from ufc.models.symmetric import (
     EPS,
-    favoured_probability,
+    favored_probability,
     symmetric_pair,
     symmetric_probability,
 )
@@ -17,7 +17,7 @@ def outputs(seed: int = 0, n: int = 20_000) -> tuple[np.ndarray, np.ndarray]:
     extremes, and float32 values as XGBoost returns them."""
     rng = np.random.default_rng(seed)
     u, v = rng.uniform(0, 1, n), rng.uniform(0, 1, n)
-    u[:100] = v[:100]  # no favourite
+    u[:100] = v[:100]  # no favorite
     u[100:200] = v[100:200] + 1e-17  # rounds to a tie
     u[200:300] = np.nextafter(v[200:300], 1.0)  # the smallest possible edge
     u[300:320], v[300:320] = 1.0, 0.0
@@ -30,7 +30,7 @@ CALIBRATORS = {
     "none": None,
     "platt": Calibrator("platt", slope=0.73),
     "steep": Calibrator("platt", slope=3.1),
-    "backwards": Calibrator("platt", slope=-0.4),  # maps favourites below 50%
+    "backwards": Calibrator("platt", slope=-0.4),  # maps favorites below 50%
     "isotonic": Calibrator(
         "isotonic", x=(0.0, 0.31, 0.5, 0.69, 1.0), y=(0.02, 0.33, 0.47, 0.71, 0.96)
     ),
@@ -67,7 +67,7 @@ def test_it_is_the_average_of_one_orientation_and_one_minus_the_other():
     assert symmetric_probability(np.array([0.7]), np.array([0.2]))[0] == pytest.approx(
         0.75
     )
-    # No favourite: exactly one half each.
+    # No favorite: exactly one half each.
     p_a, p_b = symmetric_pair(np.array([0.4, 0.4 + 1e-17]), np.array([0.4, 0.4]))
     np.testing.assert_array_equal(p_a, [0.5, 0.5])
     np.testing.assert_array_equal(p_b, [0.5, 0.5])
@@ -82,8 +82,8 @@ def test_probabilities_are_never_certain():
 def test_favoured_probability_is_the_same_from_either_side():
     u, v = outputs(seed=3)
     p_a, p_b = symmetric_pair(u, v, CALIBRATORS["platt"])
-    np.testing.assert_array_equal(favoured_probability(p_a), favoured_probability(p_b))
-    assert np.all(favoured_probability(p_a) >= 0.5)
+    np.testing.assert_array_equal(favored_probability(p_a), favored_probability(p_b))
+    assert np.all(favored_probability(p_a) >= 0.5)
 
 
 def test_calibrator_applied_to_a_probability_stays_symmetric():

@@ -15,13 +15,13 @@ from ufc.models.baselines import (
 from ufc.models.design import FeatureSpec, labels, matrix, predict, swapped
 from ufc.models.metrics import accuracy, log_loss
 from ufc.models.select import baseline_predictions, tune_logistic
-from ufc.models.splits import Splits, labelled
+from ufc.models.splits import Splits, labeled
 
 
 @pytest.fixture(scope="module")
 def rows():
     splits = Splits(synthetic_frame())
-    return labelled(splits.train()), labelled(splits.valid())
+    return labeled(splits.train()), labeled(splits.valid())
 
 
 def test_elo_baseline_is_the_rating_formula_on_the_stored_difference(rows):

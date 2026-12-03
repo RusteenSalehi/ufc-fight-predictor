@@ -6,7 +6,7 @@ Reliability labels: **verified** means the text was read on the page. **Unverifi
 
 ## What M12 needs
 
-- Source of the market baseline in `ML_REQUIREMENTS.md` (normalised implied probability, vig removed) and of a blended model and a betting simulation (D7).
+- Source of the market baseline in `ML_REQUIREMENTS.md` (normalized implied probability, vig removed) and of a blended model and a betting simulation (D7).
 - **Historical:** pre-fight moneylines for past bouts, covering at least the evaluation years: validation 2023 to 2024, test 2025 onward, and the yearly walk-forward folds. A source that starts in mid-2020 covers every fold after 2020.
 - **Timing matters.** A betting simulation is only honest if the price was available before the bout. "Closing" must mean a price at or just before the event start, and the file must say when it was taken.
 - **Bout identity:** odds must join to `fights`/`upcoming_bouts` by event date and fighter names. Names will not match exactly; D17 bans fuzzy matching, so odds sources need the same override-with-evidence mechanism as Wikipedia (`src/ufc/predict/wikipedia_overrides.csv`).
@@ -40,9 +40,9 @@ Read: docs, README, CHANGELOG, `pyproject.toml`, `bfo_scraper.py`, `base.py`, `u
 | Dataset | What was verified | Verdict |
 |---|---|---|
 | Kaggle `mdabbert/ufc-fights-2010-2020-with-betting-odds` and `mdabbert/ultimate-ufc-dataset` | Only the page titles loaded (JavaScript shell). The title says 2010 to 2020. Columns, odds type, bookmaker, licence, collection method: **unverified**. | Ends 2020, so it cannot cover validation or test years. Not useful for M12 even if verified. |
-| GitHub `jansen88/ufc-data` | README: odds from Nov 2014, decimal odds, favourite and underdog, from betmma.tips (not BFO); no opening/closing distinction; scrape timestamps only; its own README warns odds names do not always match so some rows are NaN; no licence shown; its scraper also targets ufcstats.com. | Unlicensed, undated odds, scraped. Not recommended. |
+| GitHub `jansen88/ufc-data` | README: odds from Nov 2014, decimal odds, favorite and underdog, from betmma.tips (not BFO); no opening/closing distinction; scrape timestamps only; its own README warns odds names do not always match so some rows are NaN; no licence shown; its scraper also targets ufcstats.com. | Unlicensed, undated odds, scraped. Not recommended. |
 | Hugging Face `oliviersportsdata/UFC-Multi-Market-Opening-Closing-Odds` | Tagged "single-commercial-user" licence and under 1K rows (viewer shows a preview). Columns suggest opening and per-book prices. Date range, collection method, update date: **unverified**. | Licence is restrictive and non-standard; size looks too small; origin unknown. Not recommended without reading its full licence. |
-| GitHub `michaelcassetti1/ufc-betting` | A modelling project with a Data folder. Odds source and licence unverified. | Not a documented dataset. |
+| GitHub `michaelcassetti1/ufc-betting` | A modeling project with a Data folder. Odds source and licence unverified. | Not a documented dataset. |
 
 No dataset collected from BestFightOdds was found on GitHub or Hugging Face. Kaggle search pages could not be read, so Kaggle may hold others.
 

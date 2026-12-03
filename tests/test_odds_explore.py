@@ -1,4 +1,4 @@
-"""The exploratory odds report: labelled on every line, one book, and it
+"""The exploratory odds report: labeled on every line, one book, and it
 writes nothing (not the database, not data/publish/)."""
 
 # ruff: noqa: F811, F401

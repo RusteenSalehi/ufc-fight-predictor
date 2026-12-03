@@ -55,7 +55,7 @@ from ufc.models.revision import (
     seed_mean_loss,
 )
 from ufc.models.select import ablate
-from ufc.models.splits import SPLIT_DATES, Splits, labelled
+from ufc.models.splits import SPLIT_DATES, Splits, labeled
 from ufc.models.tune import SEEDS
 from ufc.models.walkforward import FIRST_YEAR
 
@@ -197,7 +197,7 @@ def run(args: argparse.Namespace) -> int:
         data, candidate.recipe, config, list(VARIANTS), args.seeds, args.jobs
     )
     registered = candidate.predict(
-        labelled(Splits(build_features(data, config).frame).valid()),
+        labeled(Splits(build_features(data, config).frame).valid()),
         calibrated=False,
     )
     record["validation_reproduces_candidate"] = (

@@ -53,7 +53,7 @@ from ufc.models.splits import (
     Splits,
     attribute_gap,
     fit_rows,
-    labelled,
+    labeled,
     recency_weights,
 )
 
@@ -141,7 +141,7 @@ def tree_count(
     frame = _build(data, config, inner_end).frame
     splits = _splits(frame, inner_end, reason)
     train = fit_rows(splits.train())
-    stop = labelled(
+    stop = labeled(
         splits.between(
             inner_end + timedelta(days=1),
             window_end,
@@ -187,7 +187,7 @@ class Refit:
 
 
 def _mean_abs_logit(model: GbmModel, frame: pd.DataFrame, recipe: Recipe) -> float:
-    """Mean |logit| of the favoured fighter's uncalibrated probability."""
+    """Mean |logit| of the favored fighter's uncalibrated probability."""
     p = Candidate(recipe, model, IDENTITY_CALIBRATOR).predict(frame, calibrated=False)
     q = np.clip(np.maximum(p, 1 - p), 1e-12, 1 - 1e-12)
     return float(np.mean(np.log(q) - np.log1p(-q)))
@@ -220,7 +220,7 @@ def refit(
     cal_splits = _splits(cal_build.frame, calibration_end, reason)
     cal_train = fit_rows(cal_splits.train())
     cal_model = fit_fixed(recipe, cal_train, cal_count.n_trees, calibration_end)
-    later = labelled(cal_splits.valid())  # every labelled bout after the window
+    later = labeled(cal_splits.valid())  # every labeled bout after the window
     p_later = Candidate(recipe, cal_model, IDENTITY_CALIBRATOR).predict(
         later, calibrated=False
     )

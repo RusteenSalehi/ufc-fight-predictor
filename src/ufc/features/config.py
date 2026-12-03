@@ -46,7 +46,7 @@ class FeatureConfig:
     ``catch_weight_adjacent``: in "fights at this weight" and the
     weight-change features, count a catch-weight bout as the division of the
     fighter's adjacent bouts (``resolve_catch_weights``) instead of as a
-    class of its own. Off by default, which is the M4 behaviour; the M4.5
+    class of its own. Off by default, which is the M4 behavior; the M4.5
     revision tests it as a variant (docs/DECISIONS.md, D54, D55).
     """
 
@@ -110,7 +110,7 @@ def resolve_catch_weights(
     bout with a known division, or failing that the nearest later one in the
     list. A catch-weight bout being predicted takes the class of the
     fighter's nearest earlier bout with a known division. A catch weight with
-    no such neighbour stays a catch weight.
+    no such neighbor stays a catch weight.
     """
     resolved = list(classes)
     for i, value in enumerate(classes):

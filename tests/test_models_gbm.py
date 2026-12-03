@@ -18,13 +18,13 @@ from ufc.models.design import FeatureSpec, both_orientations, labels, matrix, sw
 from ufc.models.gbm import LIBRARIES, MODEL_FILES, GbmConfig, GbmModel, fit_gbm
 from ufc.models.metrics import log_loss
 from ufc.models.recipe import Recipe, fit_data, fit_early_stopped, fit_recipe
-from ufc.models.splits import SPLIT_DATES, Splits, labelled
+from ufc.models.splits import SPLIT_DATES, Splits, labeled
 
 
 @pytest.fixture(scope="module")
 def rows():
     splits = Splits(synthetic_frame())
-    return labelled(splits.train()), labelled(splits.valid())
+    return labeled(splits.train()), labeled(splits.valid())
 
 
 @pytest.fixture(scope="module")

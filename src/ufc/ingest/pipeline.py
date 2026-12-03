@@ -47,7 +47,7 @@ class LoadResult:
     stale_bouts: list[str] = field(default_factory=list)
 
 
-def normalise_timestamp(text: str) -> str:
+def normalize_timestamp(text: str) -> str:
     """Any ISO-8601 instant -> ``YYYY-MM-DDTHH:MM:SSZ`` in UTC, so text order is time order."""
     moment = datetime.fromisoformat(text.strip())
     if moment.tzinfo is None:
@@ -70,7 +70,7 @@ def prepare(
             f"{source_dir} has no {source.SOURCE_INFO_FILE}; fetch the snapshot with "
             "'python -m ufc.ingest fetch' or pass --as-of"
         )
-    snapshot_at = normalise_timestamp(as_of if as_of is not None else info.commit_date)
+    snapshot_at = normalize_timestamp(as_of if as_of is not None else info.commit_date)
 
     dataset = build_dataset(raw, load_overrides(overrides_path))
     snapshot_date = datetime.fromisoformat(snapshot_at).date()

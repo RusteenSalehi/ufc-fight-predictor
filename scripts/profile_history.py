@@ -61,7 +61,7 @@ from ufc.ingest.parsing import (
 from ufc.models import registry
 from ufc.models.diagnostics import group_summaries
 from ufc.models.metrics import bootstrap_mean_interval, bout_log_loss, summary
-from ufc.models.splits import Splits, attribute_gap, labelled
+from ufc.models.splits import Splits, attribute_gap, labeled
 
 logger = logging.getLogger(__name__)
 
@@ -255,7 +255,7 @@ def as_available(
     for label, fighters in (("profiles_today", data.fighters), ("profiles_then", then)):
         splits = Splits(build_features(replace(data, fighters=fighters), config).frame)
         splits.unlock_test(reason)
-        rows = labelled(splits.between(start, end - timedelta(days=1), "as available"))
+        rows = labeled(splits.between(start, end - timedelta(days=1), "as available"))
         y = rows["label"].to_numpy(dtype=np.float64)
         gap = attribute_gap(rows).to_numpy()
         p = candidate.predict(rows)

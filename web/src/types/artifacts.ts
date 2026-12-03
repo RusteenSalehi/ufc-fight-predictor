@@ -6,7 +6,7 @@
  */
 
 /**
- * The JSON files the site reads, generated from ufc.publish.schemas (schema_version 1). Do not edit; run `uv run python -m ufc.publish schema`.
+ * The JSON files the site reads, generated from ufc.publish.schemas (schema_version 2). Do not edit; run `uv run python -m ufc.publish schema`.
  */
 export interface PublicArtifacts {
   bout: BoutArtifact
@@ -26,7 +26,7 @@ export interface BoutArtifact {
   order: number
   prediction: Prediction
   recent_bouts: RecentBouts
-  schema_version: 1
+  schema_version: 2
   segment: string | null
   stats: Stats
   title_bout: boolean
@@ -155,8 +155,8 @@ export interface Reason {
 }
 export interface Why {
   against: Reason | null
-  favoured: ('fighter_a' | 'fighter_b') | null
-  favoured_name: string | null
+  favored: ('fighter_a' | 'fighter_b') | null
+  favored_name: string | null
   /**
    * @maxItems 3
    */
@@ -173,7 +173,7 @@ export interface Performance {
   live: LiveRecord
   model: ModelInfo
   model_vs_market: ModelVsMarket | null
-  schema_version: 1
+  schema_version: 2
   separation: string
 }
 export interface Backtest {
@@ -201,7 +201,7 @@ export interface HeldOutPeriod {
   n_scored: number
 }
 export interface CalibrationRow {
-  favourite_win_rate: number | null
+  favorite_win_rate: number | null
   high: number
   log_loss: number | null
   low: number
@@ -405,7 +405,7 @@ export interface Upcoming {
   generated_at: string
   kind: 'upcoming'
   model: ModelInfo
-  schema_version: 1
+  schema_version: 2
   staleness: Staleness
 }
 export interface Dataset {

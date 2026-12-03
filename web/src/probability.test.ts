@@ -7,7 +7,7 @@ describe('splitProbability', () => {
     expect(s.widthA).toBeCloseTo(25.2907683019031, 10)
     expect(s.widthB).toBeCloseTo(74.7092316980969, 10)
     expect(s.widthA + s.widthB).toBeCloseTo(100, 12)
-    expect(s.favourite).toBe('fighter_b')
+    expect(s.favorite).toBe('fighter_b')
   })
 
   test('labels are whole percents that add up to 100', () => {
@@ -29,7 +29,7 @@ describe('splitProbability', () => {
   })
 
   test('an even bout and the extremes', () => {
-    expect(splitProbability(0.5, 0.5)).toMatchObject({ labelA: '50%', labelB: '50%', favourite: null })
+    expect(splitProbability(0.5, 0.5)).toMatchObject({ labelA: '50%', labelB: '50%', favorite: null })
     expect(splitProbability(0.997, 0.003)).toMatchObject({ labelA: '>99%', labelB: '<1%' })
     expect(splitProbability(0.003, 0.997)).toMatchObject({ labelA: '<1%', labelB: '>99%' })
   })

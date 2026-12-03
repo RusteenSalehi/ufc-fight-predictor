@@ -58,7 +58,7 @@ def test_show_prints_the_next_card_and_changes_nothing(refreshed):
     text = "\n".join(lines)
     assert "UFC Test 1, 2026-11-21" in text
     assert "UFC Test 2" not in text
-    assert "Why: The model favours" in text
+    assert "Why: The model favors" in text
     assert "UNPREDICTED" in text and "placeholder" in text
     assert "limited data: debut: Newcomer Person" in text
     assert [line for line in lines if len(line) > 60] == []

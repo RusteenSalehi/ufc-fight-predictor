@@ -20,7 +20,7 @@ from ufc.models.metrics import (
     reliability_table,
     summary,
 )
-from ufc.models.splits import attribute_gap, labelled
+from ufc.models.splits import attribute_gap, labeled
 
 MIN_GROUP = 100
 """A weight class is reported on its own only with at least this many scored
@@ -55,7 +55,7 @@ def evaluate_period(
     ``predictions`` is P(A wins) for the bouts with a winner, in frame order.
     ``primary`` names the model that the paired comparisons are made for.
     """
-    scored = labelled(frame)
+    scored = labeled(frame)
     y = scored["label"].to_numpy(dtype=np.float64)
     for name, p in predictions.items():
         if len(p) != len(scored):

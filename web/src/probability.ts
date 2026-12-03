@@ -1,5 +1,5 @@
 /** Display arithmetic for a bout's two probabilities. Nothing here changes a
- * probability; it decides how the published pair is drawn and labelled. */
+ * probability; it decides how the published pair is drawn and labeled. */
 
 export type Side = 'fighter_a' | 'fighter_b'
 
@@ -8,10 +8,10 @@ export interface ProbabilitySplit {
   widthA: number
   widthB: number
   /** Whole-percent labels that add up to 100 and swap when the fighters
-   * swap: the favourite's share is rounded, the other is the remainder. */
+   * swap: the favorite's share is rounded, the other is the remainder. */
   labelA: string
   labelB: string
-  favourite: Side | null
+  favorite: Side | null
 }
 
 function clamp01(p: number): number {
@@ -19,7 +19,7 @@ function clamp01(p: number): number {
   return Math.min(1, Math.max(0, p))
 }
 
-export function favouriteOf(pA: number, pB: number): Side | null {
+export function favoriteOf(pA: number, pB: number): Side | null {
   if (pA > pB) return 'fighter_a'
   if (pB > pA) return 'fighter_b'
   return null
@@ -28,11 +28,11 @@ export function favouriteOf(pA: number, pB: number): Side | null {
 export function splitProbability(pA: number, pB: number): ProbabilitySplit {
   const a = clamp01(pA)
   const b = clamp01(pB)
-  const favourite = favouriteOf(a, b)
+  const favorite = favoriteOf(a, b)
   const top = Math.round(Math.max(a, b) * 100)
   let favLabel: string
   let otherLabel: string
-  if (favourite === null) {
+  if (favorite === null) {
     favLabel = otherLabel = '50%'
   } else if (top >= 100) {
     favLabel = '>99%'
@@ -44,14 +44,14 @@ export function splitProbability(pA: number, pB: number): ProbabilitySplit {
   return {
     widthA: a * 100,
     widthB: b * 100,
-    labelA: favourite === 'fighter_b' ? otherLabel : favLabel,
-    labelB: favourite === 'fighter_b' ? favLabel : otherLabel,
-    favourite,
+    labelA: favorite === 'fighter_b' ? otherLabel : favLabel,
+    labelB: favorite === 'fighter_b' ? favLabel : otherLabel,
+    favorite,
   }
 }
 
 /** American odds with no bookmaker margin for a win probability, the same
- * formula as `ufc.publish.schemas.fair_moneyline`: negative for a favourite,
+ * formula as `ufc.publish.schemas.fair_moneyline`: negative for a favorite,
  * positive otherwise, +100 at exactly 50%. Rounded to cents. */
 export function fairMoneyline(p: number): number {
   if (!(p > 0 && p < 1)) throw new Error(`no finite moneyline for probability ${p}`)

@@ -17,7 +17,7 @@ import { Callout, EmptyState } from './StatusViews'
 
 type Key = Strategy['key']
 
-// The model's own rules carry the accent; the market favourite is the reference, dashed.
+// The model's own rules carry the accent; the market favorite is the reference, dashed.
 const SERIES: { key: Key; color: string; width: number; dash?: string }[] = [
   { key: 'model_edge', color: CHART.model, width: 2.5 },
   { key: 'model_pick', color: CHART.logistic, width: 2 },

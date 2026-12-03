@@ -166,7 +166,7 @@ CREATE TABLE IF NOT EXISTS upcoming_events (
 );
 
 -- One row per pairing on an event. bout_id is derived from the event's page
--- ID and the two fighters' normalised names, sorted, so it is the same on
+-- ID and the two fighters' normalized names, sorted, so it is the same on
 -- every refresh and a new opponent makes a new bout. fighter_*_ref is a
 -- UFCStats fighter ID or a provisional_id; both are NULL when the bout is
 -- unresolved, and unresolved_reason says why.
@@ -199,7 +199,7 @@ CREATE INDEX IF NOT EXISTS idx_upcoming_bouts_event ON upcoming_bouts (event_key
 
 -- A fighter on a card whose name matches no profile in the dataset: almost
 -- always a debutant. Keyed by Wikipedia page title ('wp:<title>'), or by the
--- normalised name for a fighter without an article ('wpname:<name>').
+-- normalized name for a fighter without an article ('wpname:<name>').
 -- fighter_id is set once the name resolves to a UFCStats profile.
 CREATE TABLE IF NOT EXISTS provisional_fighters (
     provisional_id TEXT PRIMARY KEY CHECK (provisional_id GLOB 'wp:*' OR provisional_id GLOB 'wpname:*'),

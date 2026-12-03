@@ -119,5 +119,5 @@ def report(
     return lines
 
 
-def labelled(lines: Sequence[str]) -> list[str]:
+def labeled(lines: Sequence[str]) -> list[str]:
     return [f"{LABEL} {line}" for line in lines]

@@ -108,7 +108,7 @@ class CardBout:
     order: int  # position on the page, 0 = first listed
     segment: str | None  # "Main card", "Preliminary card", ...
     weight_class_raw: str
-    weight_class: str | None  # the dataset's label, or None if not recognised
+    weight_class: str | None  # the dataset's label, or None if not recognized
     fighter_a: CardFighter
     fighter_b: CardFighter
     connector: str  # "vs." (not yet fought, draw or no contest) or "def."
@@ -164,7 +164,7 @@ def parse_event_list(wikitext: str) -> EventList:
     return EventList(scheduled=tuple(upcoming), past=tuple(done))
 
 
-def normalise_weight_class(raw: str) -> str | None:
+def normalize_weight_class(raw: str) -> str | None:
     """Wikipedia's class name -> the dataset's label ("Catchweight (160.2
     lb)" -> "Catch Weight"). Anything unrecognised -> None."""
     text = plain(raw)
@@ -238,7 +238,7 @@ def parse_card(wikitext: str) -> Card:
                 order=len(bouts),
                 segment=segment,
                 weight_class_raw=plain(weight_raw),
-                weight_class=normalise_weight_class(weight_raw),
+                weight_class=normalize_weight_class(weight_raw),
                 fighter_a=parse_fighter(a_cell),
                 fighter_b=parse_fighter(b_cell),
                 connector="def." if connector.startswith("def") else "vs.",

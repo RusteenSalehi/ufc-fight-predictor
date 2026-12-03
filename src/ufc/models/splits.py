@@ -68,7 +68,7 @@ assert SPLIT_DATES.valid_start == date(2023, 1, 1)
 assert SPLIT_DATES.test_start == date(2025, 1, 1)
 
 
-def labelled(frame: pd.DataFrame) -> pd.DataFrame:
+def labeled(frame: pd.DataFrame) -> pd.DataFrame:
     """Bouts with a winner. Draws and no contests have no label and are
     excluded from training and from every metric."""
     return frame[frame["label"].notna()]

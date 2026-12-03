@@ -253,7 +253,7 @@ Families whose removal did not raise validation log loss: durability, grappling,
 
 ## Validation period
 
-1,037 bouts from 2023-01-14 to 2024-12-14: 1,017 with a winner, 20 no result (6 draw, 14 nc). These bouts were used for every choice above, so these numbers are optimistic. The calibrated row uses calibrators fitted by cross-validation inside validation; the final calibrator is fitted on all of it.
+1,037 bouts from 2023-01-14 to 2024-12-14: 1,017 with a winner, 20 no result (6 draw, 14 nc). These bouts were used for every choice above, so these numbers are optimiztic. The calibrated row uses calibrators fitted by cross-validation inside validation; the final calibrator is fitted on all of it.
 
 |  | bouts | log loss | 95% interval | Brier | accuracy | ECE |
 |---|---:|---:|---:|---:|---:|---:|
@@ -262,7 +262,7 @@ Families whose removal did not raise validation log loss: durability, grappling,
 | Logistic regression | 1,017 | 0.6380 | 0.6198 to 0.6561 | 0.2237 | 63.4% | 0.0273 |
 | Elo | 1,017 | 0.6780 | 0.6662 to 0.6900 | 0.2428 | 55.4% | 0.0306 |
 
-Accuracy counts a bout where a model gives exactly 50% as half right. Elo's accuracy is the higher-rated-fighter baseline; 31 of these bouts have equal ratings. ECE is over ten equal-width bins of the favoured fighter's probability.
+Accuracy counts a bout where a model gives exactly 50% as half right. Elo's accuracy is the higher-rated-fighter baseline; 31 of these bouts have equal ratings. ECE is over ten equal-width bins of the favored fighter's probability.
 
 Paired differences in log loss, calibrated model minus the other (negative: the model is better):
 
@@ -281,7 +281,7 @@ Paired differences in log loss, calibrated model minus the other (negative: the 
 
 **By confidence of the calibrated model**
 
-| favoured fighter's probability | bouts | mean probability | pick won | 95% interval |
+| favored fighter's probability | bouts | mean probability | pick won | 95% interval |
 |---|---:|---:|---:|---:|
 | 50.0% to 55.0% | 206 | 52.2% | 50.5% | 43.7% to 57.2% |
 | 55.0% to 60.0% | 201 | 57.6% | 59.7% | 52.8% to 66.2% |
@@ -290,7 +290,7 @@ Paired differences in log loss, calibrated model minus the other (negative: the 
 | 70.0% to 80.0% | 210 | 74.0% | 75.2% | 69.0% to 80.6% |
 | 80.0% to 100.0% | 59 | 83.6% | 81.4% | 69.6% to 89.3% |
 
-**Reliability, before and after calibration** (favoured fighter's probability, ten bins; bins with no bouts omitted)
+**Reliability, before and after calibration** (favored fighter's probability, ten bins; bins with no bouts omitted)
 
 | bin | before: bouts | mean probability | pick won | after: bouts | mean probability | pick won |
 |---|---:|---:|---:|---:|---:|---:|
@@ -343,7 +343,7 @@ Not shown, too few bouts: Catch Weight (15), Flyweight (80), Heavyweight (67), L
 | Logistic regression | 1,013 | 0.6259 | 0.6070 to 0.6454 | 0.2178 | 66.3% | 0.0418 |
 | Elo | 1,013 | 0.6788 | 0.6662 to 0.6916 | 0.2429 | 56.2% | 0.0376 |
 
-Accuracy counts a bout where a model gives exactly 50% as half right. Elo's accuracy is the higher-rated-fighter baseline; 31 of these bouts have equal ratings. ECE is over ten equal-width bins of the favoured fighter's probability.
+Accuracy counts a bout where a model gives exactly 50% as half right. Elo's accuracy is the higher-rated-fighter baseline; 31 of these bouts have equal ratings. ECE is over ten equal-width bins of the favored fighter's probability.
 
 Paired differences in log loss, calibrated model minus the other (negative: the model is better):
 
@@ -366,7 +366,7 @@ Test-period evaluations recorded in the registry ledger: 2, of 2 version(s): `xg
 
 **By confidence of the calibrated model**
 
-| favoured fighter's probability | bouts | mean probability | pick won | 95% interval |
+| favored fighter's probability | bouts | mean probability | pick won | 95% interval |
 |---|---:|---:|---:|---:|
 | 50.0% to 55.0% | 223 | 52.6% | 50.9% | 44.4% to 57.4% |
 | 55.0% to 60.0% | 200 | 57.6% | 63.0% | 56.1% to 69.4% |
@@ -375,7 +375,7 @@ Test-period evaluations recorded in the registry ledger: 2, of 2 version(s): `xg
 | 70.0% to 80.0% | 211 | 74.4% | 76.3% | 70.1% to 81.5% |
 | 80.0% to 100.0% | 68 | 83.8% | 82.4% | 71.6% to 89.6% |
 
-**Reliability, before and after calibration** (favoured fighter's probability, ten bins; bins with no bouts omitted)
+**Reliability, before and after calibration** (favored fighter's probability, ten bins; bins with no bouts omitted)
 
 | bin | before: bouts | mean probability | pick won | after: bouts | mean probability | pick won |
 |---|---:|---:|---:|---:|---:|---:|
@@ -523,7 +523,7 @@ evidence, not any one cell.
 
 ### 2. Matchup difficulty by year: not more lopsided by rating; more lopsided as the model sees them
 
-| bouts dated | bouts | median Elo gap | 90th percentile | Elo favourite, mean | mean age gap (years) | mean age | mean UFC fights | model favourite, mean | before calibration | given 70% or more | pick won | log loss the model expects | log loss |
+| bouts dated | bouts | median Elo gap | 90th percentile | Elo favorite, mean | mean age gap (years) | mean age | mean UFC fights | model favorite, mean | before calibration | given 70% or more | pick won | log loss the model expects | log loss |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 2013 to 2018 | 2,732 | 48.1 | 122.7 | 58.0% | 4.16 | 30.2 | 5.4 | 59.5% | 59.6% | 11.1% | 59.0% | 0.6627 | 0.6685 |
 | 2019 to 2022 | 1,953 | 46.8 | 120.2 | 57.9% | 4.21 | 31.0 | 6.6 | 60.5% | 60.1% | 14.8% | 59.4% | 0.6568 | 0.6643 |
@@ -538,8 +538,8 @@ evidence, not any one cell.
 exactly calibrated.
 
 By rating the cards have not changed: the median Elo gap is 47.9 before and 47.1 in the test period, and
-Elo's favourite averages 57.9% and 58.1%. So "recent cards are more lopsided" is false in the sense of
-rating mismatches. The model, though, is more confident on recent bouts (its favourite averages 65.0%
+Elo's favorite averages 57.9% and 58.1%. So "recent cards are more lopsided" is false in the sense of
+rating mismatches. The model, though, is more confident on recent bouts (its favorite averages 65.0%
 against 60.2%; it gives 70% or more in 30.9% of bouts against 13.1%) and it is right about that: its picks
 won 65.9%, and the log loss it expected of itself (0.6225) is what it got (0.6188). Rosters are older and
 more experienced than they were (mean age 31.9 against 30.7, mean UFC fights 7.4 against 6.1) and age gaps
@@ -701,7 +701,7 @@ through 2022; what upstream held in those years is not known from this history.
 
 ### Not checked
 
-- **Closing odds.** If bookmakers' favourites also won more often from 2024, the change is in the sport;
+- **Closing odds.** If bookmakers' favorites also won more often from 2024, the change is in the sport;
   if not, it is in this data. Historical odds are not sourced yet (baseline 3 in ML_REQUIREMENTS). This is
   the check most likely to settle the question.
 - **Profile history before December 2024.** Whether earlier refreshes happened, and so whether the
@@ -743,7 +743,7 @@ nothing had been approved; the user later approved this refit by hand.)
   training cut-off, and the feature table's columns and types are identical to the candidate's.
 - **Against the candidate, on the 506 bouts of 2026:** correlation of P(A wins) 0.941, mean absolute
   difference 0.061 (median 0.053, 90th percentile 0.127, largest 0.219), and the two pick different
-  winners in 52. The refit is more confident: its favourite averages 67.9% against the candidate's
+  winners in 52. The refit is more confident: its favorite averages 67.9% against the candidate's
   64.3%. The refit was fitted on these bouts, so their outcomes say nothing about which model is better,
   and no log loss is reported for it.
 
@@ -886,9 +886,9 @@ The refit's Platt slope (D47) is fitted on out-of-time predictions for 2025 to 2
 2026 instead cannot be scored on validation (there is no held-out period left for a refit), so only the
 slopes and what they do to confidence are reported. All fits leave out attribute-gap bouts, as D47 does.
 Spread is measured on the production booster's 500 bouts of 2026 with a winner; it was fitted on them, so
-these are confidence levels, not scores. Uncalibrated, its favourite averages 63.7%.
+these are confidence levels, not scores. Uncalibrated, its favorite averages 63.7%.
 
-| slope fitted on | bouts | slope | mean favourite | median | 90th percentile | at 70% or more |
+| slope fitted on | bouts | slope | mean favorite | median | 90th percentile | at 70% or more |
 |---|---:|---:|---:|---:|---:|---:|
 | 2025 to 2026, model fitted through 2024 (current) | 911 | 1.393 | 68.0% | 67.2% | 83.8% | 41.2% |
 | 2023 to 2026, model fitted through 2022 | 1,928 | 1.333 | 67.4% | 66.5% | 82.8% | 40.2% |
@@ -896,7 +896,7 @@ these are confidence levels, not scores. Uncalibrated, its favourite averages 63
 | 2023 to 2024 only, model fitted through 2022 (the candidate's own) | 1,017 | 1.216 | 66.1% | 65.2% | 80.8% | 35.6% |
 
 The two slopes reproduce the recorded ones (1.393 in "Production refit", 1.216 for the candidate). Widening
-the window lowers the slope by 0.06 to 0.09 and the average favourite by 0.6 to 0.9 points. Every window
+the window lowers the slope by 0.06 to 0.09 and the average favorite by 0.6 to 0.9 points. Every window
 gives a slope above 1, so the model is underconfident before calibration in every period; the question is
 only by how much, and 2025 to 2026 says most. The rolling window keeps every prediction out of time for the
 model that made it and halves the weight of the two years the era-shift diagnostic could not explain.
@@ -981,14 +981,14 @@ schedule as M4: 2013 to 2024 pooled 0.6608 (M4 recipe 0.6619); the 2025 to 2026 
   cut-off, and the feature table's columns and types are identical to the candidate's.
 - **Against the live model `xgboost-ffc3ca8c-ee729619`, on the 506 bouts of 2026:** correlation 0.994, mean
   absolute difference 0.021 (median 0.017, 90th percentile 0.044, largest 0.090); the two pick different
-  winners in 16. The new model is a little less confident: its favourite averages 66.6% against 67.9%.
+  winners in 16. The new model is a little less confident: its favorite averages 66.6% against 67.9%.
   Both were fitted on these bouts, so their outcomes cannot say which is better, and no log loss is
   reported.
 - **Against its own candidate, same bouts:** correlation 0.952, mean absolute difference 0.050, different
-  picks in 54; favourite 66.6% against 64.2%.
+  picks in 54; favorite 66.6% against 64.2%.
 
 **What changes for the site.** Little: on 2026 cards one bout in about 32 changes its pick, the average
-probability moves by about two points, and the average favourite is 1.3 points less confident. As with the current refit, the
+probability moves by about two points, and the average favorite is 1.3 points less confident. As with the current refit, the
 only out-of-sample evidence from here on is predictions published before events.
 
 
@@ -1028,7 +1028,7 @@ decisions with a winner (through 2022-12-31; 3,087 with control time), both orie
 not tuned (D63). Inputs are per 5 minutes with the fight counted as at least 5 minutes, plus per-round
 dominance. Weights per unit of each input (full fit, with control time):
 
-| input | weight per unit | standardised coefficient |
+| input | weight per unit | standardized coefficient |
 |---|---:|---:|
 | significant strikes landed, per 5 min | 0.188 | 1.863 |
 | knockdowns, per 5 min | 2.094 | 0.378 |

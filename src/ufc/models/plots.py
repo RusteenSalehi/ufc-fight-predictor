@@ -4,9 +4,9 @@ Every plot is drawn from a record that ``evaluate.py``, ``select.py`` or
 ``walkforward.py`` produced, never from raw predictions, so a number on a
 plot is a number in the metrics JSON.
 
-Conventions: one colour per model everywhere (never by rank), thin marks,
+Conventions: one color per model everywhere (never by rank), thin marks,
 hairline grid, a legend whenever there are two or more series, text in ink
-colours and never in a series colour, and one y-scale per panel: two measures
+colors and never in a series color, and one y-scale per panel: two measures
 get two panels, not two axes.
 """
 
@@ -36,8 +36,8 @@ COLORS: dict[str, str] = {
     "elo": "#1baf7a",
     "model_uncalibrated": MUTED,
 }
-"""Fixed colour per model. The three hues were checked for separation under
-colour-vision deficiency; the uncalibrated model is a de-emphasised gray."""
+"""Fixed color per model. The three hues were checked for separation under
+color-vision deficiency; the uncalibrated model is a de-emphasized gray."""
 
 LABELS: dict[str, str] = {
     "model": "Model (calibrated)",
@@ -132,7 +132,7 @@ def _reliability_panel(
     for name in names:
         rows = [r for r in tables[name] if r["n"]]
         x = [r["mean_confidence"] for r in rows]
-        y = [r["favourite_win_rate"] for r in rows]
+        y = [r["favorite_win_rate"] for r in rows]
         ax.vlines(
             x,
             [r["win_rate_low"] for r in rows],
@@ -145,8 +145,8 @@ def _reliability_panel(
         _points(ax, x, y, name, zorder=3)
     ax.set_xlim(0.48, 1.0)
     ax.set_ylim(0.3, 1.02)
-    ax.set_xlabel("Probability given to the favoured fighter")
-    ax.set_ylabel("How often the favoured fighter won")
+    ax.set_xlabel("Probability given to the favored fighter")
+    ax.set_ylabel("How often the favored fighter won")
     _style(ax, grid="both")
     _legend(ax, loc="upper left")
 
@@ -169,19 +169,19 @@ def reliability(record: Mapping, path: Path, period: str) -> Path:
     _title(top_right, "Baselines")
 
     rows = tables["model"]
-    centres = [(r["low"] + r["high"]) / 2 for r in rows]
+    centers = [(r["low"] + r["high"]) / 2 for r in rows]
     bottom.bar(
-        centres,
+        centers,
         [r["n"] for r in rows],
         width=0.008,
         color=COLORS["model"],
         linewidth=0,
     )
-    for centre, row in zip(centres, rows, strict=True):
+    for center, row in zip(centers, rows, strict=True):
         if row["n"]:
             bottom.annotate(
                 f"{row['n']}",
-                xy=(centre, row["n"]),
+                xy=(center, row["n"]),
                 xytext=(0, 2),
                 textcoords="offset points",
                 ha="center",
@@ -189,7 +189,7 @@ def reliability(record: Mapping, path: Path, period: str) -> Path:
                 fontsize=8,
             )
     bottom.set_xlim(0.48, 1.0)
-    bottom.set_xlabel("Probability given to the favoured fighter (calibrated model)")
+    bottom.set_xlabel("Probability given to the favored fighter (calibrated model)")
     bottom.set_ylabel("Bouts")
     bottom.margins(y=0.25)
     _style(bottom)
@@ -292,7 +292,7 @@ def by_confidence(record: Mapping, path: Path, period: str) -> Path:
     positions = range(len(rows))
     ax.bar(
         positions,
-        [r["favourite_win_rate"] for r in rows],
+        [r["favorite_win_rate"] for r in rows],
         width=0.14,
         color=COLORS["model"],
         linewidth=0,
@@ -322,7 +322,7 @@ def by_confidence(record: Mapping, path: Path, period: str) -> Path:
         color=INK_SECONDARY,
     )
     ax.set_ylim(0.3, 1.02)
-    ax.set_xlabel("Probability given to the favoured fighter")
+    ax.set_xlabel("Probability given to the favored fighter")
     ax.set_ylabel("Share")
     _style(ax)
     _title(ax, "Accuracy by confidence")

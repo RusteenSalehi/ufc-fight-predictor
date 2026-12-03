@@ -700,8 +700,8 @@ def _infer_womens_bouts(bouts: list[Bout], issues: list[Issue]) -> list[Bout]:
     """Mark catch-weight bouts between women as women's bouts.
 
     The source says "Women's" only as part of a weight class name, so a
-    women's catch-weight bout is not labelled. A fighter who appears in any
-    labelled women's bout is taken to be a woman. The same reasoning flags a
+    women's catch-weight bout is not labeled. A fighter who appears in any
+    labeled women's bout is taken to be a woman. The same reasoning flags a
     fighter who appears in both a women's and a men's weight class, which
     would mean a name was resolved to the wrong person.
     """

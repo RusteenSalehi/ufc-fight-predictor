@@ -109,8 +109,8 @@
           "$ref": "#/$defs/RecentBouts"
         },
         "schema_version": {
-          "const": 1,
-          "default": 1,
+          "const": 2,
+          "default": 2,
           "type": "integer"
         },
         "segment": {
@@ -180,7 +180,7 @@
     "CalibrationRow": {
       "additionalProperties": false,
       "properties": {
-        "favourite_win_rate": {
+        "favorite_win_rate": {
           "anyOf": [
             {
               "type": "number"
@@ -246,7 +246,7 @@
         "high",
         "n",
         "mean_confidence",
-        "favourite_win_rate",
+        "favorite_win_rate",
         "win_rate_low",
         "win_rate_high",
         "log_loss"
@@ -1557,8 +1557,8 @@
           "default": null
         },
         "schema_version": {
-          "const": 1,
-          "default": 1,
+          "const": 2,
+          "default": 2,
           "type": "integer"
         },
         "separation": {
@@ -2142,8 +2142,8 @@
           "$ref": "#/$defs/ModelInfo"
         },
         "schema_version": {
-          "const": 1,
-          "default": 1,
+          "const": 2,
+          "default": 2,
           "type": "integer"
         },
         "staleness": {
@@ -2381,7 +2381,7 @@
             }
           ]
         },
-        "favoured": {
+        "favored": {
           "anyOf": [
             {
               "enum": [
@@ -2395,7 +2395,7 @@
             }
           ]
         },
-        "favoured_name": {
+        "favored_name": {
           "anyOf": [
             {
               "type": "string"
@@ -2421,8 +2421,8 @@
         }
       },
       "required": [
-        "favoured",
-        "favoured_name",
+        "favored",
+        "favored_name",
         "for",
         "against",
         "summary",
@@ -2433,7 +2433,7 @@
     }
   },
   "additionalProperties": false,
-  "description": "The JSON files the site reads, generated from ufc.publish.schemas (schema_version 1). Do not edit; run `uv run python -m ufc.publish schema`.",
+  "description": "The JSON files the site reads, generated from ufc.publish.schemas (schema_version 2). Do not edit; run `uv run python -m ufc.publish schema`.",
   "properties": {
     "bout": {
       "$ref": "#/$defs/BoutArtifact"

@@ -13,7 +13,7 @@ from tests.wiki_helpers import (
 from ufc.predict import wikipedia as wp
 from ufc.predict.cards import (
     CardParseError,
-    normalise_weight_class,
+    normalize_weight_class,
     parse_card,
     parse_event_list,
 )
@@ -115,7 +115,7 @@ def test_transport_retries_rate_limits_and_maxlag_then_succeeds():
     assert len(session.calls) == 3
     assert all(timeout == wp.TIMEOUT_S for _, _, timeout in session.calls)
     assert session.headers["User-Agent"] == wp.user_agent()
-    assert 7.0 in sleeps  # Retry-After is honoured
+    assert 7.0 in sleeps  # Retry-After is honored
 
 
 def test_transport_does_not_retry_a_client_error():
@@ -202,10 +202,10 @@ def test_completed_card_has_results_titles_and_catchweights():
 
 
 def test_weight_classes_map_to_the_datasets_labels():
-    assert normalise_weight_class("Women's Strawweight") == "Women's Strawweight"
-    assert normalise_weight_class("[[Light heavyweight]]") == "Light Heavyweight"
-    assert normalise_weight_class("Catchweight (150 lb)") == "Catch Weight"
-    assert normalise_weight_class("Super Heavyweight") is None
+    assert normalize_weight_class("Women's Strawweight") == "Women's Strawweight"
+    assert normalize_weight_class("[[Light heavyweight]]") == "Light Heavyweight"
+    assert normalize_weight_class("Catchweight (150 lb)") == "Catch Weight"
+    assert normalize_weight_class("Super Heavyweight") is None
 
 
 def test_a_bout_template_of_unexpected_shape_is_an_error():

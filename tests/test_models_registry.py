@@ -12,7 +12,7 @@ from ufc.models.design import FeatureSpec
 from ufc.models.gbm import LIBRARIES, MODEL_FILES
 from ufc.models.recipe import Recipe, fit_recipe
 from ufc.models.registry import RegistryError
-from ufc.models.splits import SPLIT_DATES, Splits, labelled
+from ufc.models.splits import SPLIT_DATES, Splits, labeled
 
 GIT = {"commit": "0123abc", "dirty": False}
 CREATED = "2026-11-17T00:00:00+00:00"
@@ -26,7 +26,7 @@ def frame():
 @pytest.fixture(scope="module")
 def rows(frame):
     splits = Splits(frame)
-    return labelled(splits.train()), labelled(splits.valid())
+    return labeled(splits.train()), labeled(splits.valid())
 
 
 def fitted(rows, library="xgboost", calibration=PLATT, half_life=4.0):

@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "generated_at": "2099-01-02T12:00:00Z",
   "kind": "performance",
   "model": {
@@ -60,7 +60,7 @@
           "high": 0.6,
           "n": 60,
           "mean_confidence": 0.55,
-          "favourite_win_rate": 0.56,
+          "favorite_win_rate": 0.56,
           "win_rate_low": 0.5,
           "win_rate_high": 0.6100000000000001,
           "log_loss": 0.6
@@ -70,7 +70,7 @@
           "high": 0.7,
           "n": 60,
           "mean_confidence": 0.6499999999999999,
-          "favourite_win_rate": 0.6599999999999999,
+          "favorite_win_rate": 0.6599999999999999,
           "win_rate_low": 0.5999999999999999,
           "win_rate_high": 0.71,
           "log_loss": 0.6
@@ -80,7 +80,7 @@
           "high": 0.8,
           "n": 50,
           "mean_confidence": 0.75,
-          "favourite_win_rate": 0.76,
+          "favorite_win_rate": 0.76,
           "win_rate_low": 0.7,
           "win_rate_high": 0.81,
           "log_loss": 0.6
@@ -90,13 +90,13 @@
           "high": 1.0,
           "n": 30,
           "mean_confidence": 0.9,
-          "favourite_win_rate": 0.91,
+          "favorite_win_rate": 0.91,
           "win_rate_low": 0.85,
           "win_rate_high": 0.96,
           "log_loss": 0.6
         }
       ],
-      "calibration_buckets": "the favoured fighter's probability"
+      "calibration_buckets": "the favored fighter's probability"
     },
     "walk_forward": {
       "schedule": "synthetic schedule",
@@ -380,7 +380,7 @@
         "high": 0.6,
         "n": 0,
         "mean_confidence": null,
-        "favourite_win_rate": null,
+        "favorite_win_rate": null,
         "win_rate_low": null,
         "win_rate_high": null,
         "log_loss": null
@@ -390,7 +390,7 @@
         "high": 0.7,
         "n": 0,
         "mean_confidence": null,
-        "favourite_win_rate": null,
+        "favorite_win_rate": null,
         "win_rate_low": null,
         "win_rate_high": null,
         "log_loss": null
@@ -400,7 +400,7 @@
         "high": 0.8,
         "n": 0,
         "mean_confidence": null,
-        "favourite_win_rate": null,
+        "favorite_win_rate": null,
         "win_rate_low": null,
         "win_rate_high": null,
         "log_loss": null
@@ -410,13 +410,13 @@
         "high": 1.0,
         "n": 0,
         "mean_confidence": null,
-        "favourite_win_rate": null,
+        "favorite_win_rate": null,
         "win_rate_low": null,
         "win_rate_high": null,
         "log_loss": null
       }
     ],
-    "calibration_buckets": "the favoured fighter's probability",
+    "calibration_buckets": "the favored fighter's probability",
     "bouts": []
   },
   "model_vs_market": {
@@ -455,7 +455,7 @@
     "strategies": [
       {
         "key": "market_favourite",
-        "name": "Market favourite",
+        "name": "Market favorite",
         "rule": "Bet the fighter with the higher vig-free market probability; no bet on an exact tie.",
         "bets": 0,
         "wins": 0,

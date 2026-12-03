@@ -17,7 +17,7 @@ Regenerate (the output is deterministic):
 
 The fights mirror the edge cases ingestion has to handle: draws, no contests,
 a disqualification, a doctor's stoppage, tournament finals, a superfight with
-overtime, catch-weight and women's bouts (one women's bout not labelled as
+overtime, catch-weight and women's bouts (one women's bout not labeled as
 such), early events without stats or control time, fights listed twice under a
 renamed event, a fight whose event is missing, the same pairing twice on one
 card, fighters sharing a name (settled by weight class, by override, or not at

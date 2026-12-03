@@ -2,7 +2,7 @@
 
 Every metric here gives the same value whichever fighter is called A,
 provided the probabilities are symmetric (P(B) = 1 - P(A)), which the
-inference path guarantees. Calibration metrics are computed on the favoured
+inference path guarantees. Calibration metrics are computed on the favored
 fighter: "when the model gives its pick 65%, how often does the pick win?"
 """
 
@@ -15,7 +15,7 @@ import numpy as np
 
 CLIP = 1e-15
 ECE_BINS = 10
-"""Equal-width bins over the favoured fighter's probability, 0.50 to 1.00."""
+"""Equal-width bins over the favored fighter's probability, 0.50 to 1.00."""
 
 CONFIDENCE_EDGES: tuple[float, ...] = (0.5, 0.55, 0.6, 0.65, 0.7, 0.8, 1.0)
 """Buckets for the "by confidence" breakdown; the last is closed on the right."""
@@ -46,8 +46,8 @@ def bout_brier(p: np.ndarray, y: np.ndarray) -> np.ndarray:
 
 
 def bout_correct(p: np.ndarray, y: np.ndarray) -> np.ndarray:
-    """1 if the favoured fighter won, 0 if not, 0.5 where the model has no
-    favourite (exactly 0.5): a coin flip is right half the time."""
+    """1 if the favored fighter won, 0 if not, 0.5 where the model has no
+    favorite (exactly 0.5): a coin flip is right half the time."""
     p, y = _arrays(p, y)
     return np.where(p == 0.5, 0.5, ((p > 0.5) == (y == 1.0)).astype(np.float64))
 
@@ -69,10 +69,10 @@ def wilson_interval(successes: float, n: int, z: float = 1.96) -> tuple[float, f
     if n == 0:
         return (math.nan, math.nan)
     share = successes / n
-    centre = share + z * z / (2 * n)
+    center = share + z * z / (2 * n)
     half = z * math.sqrt(share * (1 - share) / n + z * z / (4 * n * n))
     scale = 1 + z * z / n
-    return ((centre - half) / scale, (centre + half) / scale)
+    return ((center - half) / scale, (center + half) / scale)
 
 
 def _binned(p: np.ndarray, y: np.ndarray, edges: Sequence[float]) -> list[dict]:
@@ -96,7 +96,7 @@ def _binned(p: np.ndarray, y: np.ndarray, edges: Sequence[float]) -> list[dict]:
                 "high": float(edges[i + 1]),
                 "n": n,
                 "mean_confidence": float(confidence[members].mean()) if n else None,
-                "favourite_win_rate": wins / n if n else None,
+                "favorite_win_rate": wins / n if n else None,
                 "win_rate_low": low if n else None,
                 "win_rate_high": high if n else None,
                 "log_loss": float(losses[members].mean()) if n else None,
@@ -108,8 +108,8 @@ def _binned(p: np.ndarray, y: np.ndarray, edges: Sequence[float]) -> list[dict]:
 def reliability_table(
     p: np.ndarray, y: np.ndarray, n_bins: int = ECE_BINS
 ) -> list[dict]:
-    """Per bin of the favoured fighter's probability: how many bouts, the mean
-    probability given, and how often the favourite actually won."""
+    """Per bin of the favored fighter's probability: how many bouts, the mean
+    probability given, and how often the favorite actually won."""
     return _binned(p, y, np.linspace(0.5, 1.0, n_bins + 1).tolist())
 
 
@@ -120,14 +120,14 @@ def confidence_table(p: np.ndarray, y: np.ndarray) -> list[dict]:
 def expected_calibration_error(
     p: np.ndarray, y: np.ndarray, n_bins: int = ECE_BINS
 ) -> float:
-    """Average gap between the favourite's probability and the favourite's
+    """Average gap between the favorite's probability and the favorite's
     win rate, weighted by how many bouts fall in each bin."""
     if not len(p):
         return math.nan
     rows = [r for r in reliability_table(p, y, n_bins) if r["n"]]
     total = sum(r["n"] for r in rows)
     return float(
-        sum(r["n"] * abs(r["favourite_win_rate"] - r["mean_confidence"]) for r in rows)
+        sum(r["n"] * abs(r["favorite_win_rate"] - r["mean_confidence"]) for r in rows)
         / total
     )
 

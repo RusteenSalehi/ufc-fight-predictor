@@ -416,7 +416,7 @@ def test_settlement_refunds_and_exclusions_in_the_record():
         ),  # model likes the market underdog A
         outcome(
             fav_lost, "scored", 0.70, label=0.0
-        ),  # model and market favour A, B wins
+        ),  # model and market favor A, B wins
         outcome(draw, "no_result", 0.55, result="draw"),
         outcome(
             excluded, "scored", 0.90, label=1.0
@@ -445,7 +445,7 @@ def test_settlement_refunds_and_exclusions_in_the_record():
     assert [b["bout_id"] for b in rec["excluded"]] == [excluded]
     assert excluded not in {b["bout_id"] for b in rec["bouts"]}
     s = {x["key"]: x for x in rec["strategies"]}
-    # Market favourite: B in bout 1 (loses), A in bout 2 (loses), A in the draw (refund).
+    # Market favorite: B in bout 1 (loses), A in bout 2 (loses), A in the draw (refund).
     assert (s["market_favourite"]["bets"], s["market_favourite"]["refunds"]) == (2, 1)
     assert (
         s["market_favourite"]["profit"] == -200

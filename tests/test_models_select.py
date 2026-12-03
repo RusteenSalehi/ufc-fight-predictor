@@ -39,7 +39,7 @@ from ufc.models.splits import (
     attribute_gap,
     development_only,
     fit_rows,
-    labelled,
+    labeled,
 )
 from ufc.models.tune import (
     N_TRIALS,
@@ -89,8 +89,8 @@ def test_search_space_always_includes_the_reference_and_is_reproducible():
 def test_scores_are_seed_means_and_do_not_depend_on_parallelism(splits_for):
     splits = splits_for(0.0)
     data = fit_data(
-        labelled(splits.train()),
-        labelled(splits.valid()),
+        labeled(splits.train()),
+        labeled(splits.valid()),
         SPEC,
         None,
         SPLIT_DATES.train_end,
@@ -257,7 +257,7 @@ def test_calibration_is_chosen_by_cross_validation_and_fitted_on_validation(
     assert "predictions" not in stage
 
     valid = splits_for(selection.shrink_minutes).valid()
-    scored = labelled(valid)
+    scored = labeled(valid)
     record = selection.report["validation"]
     assert record["n_scored"] == len(scored) == stage["n_bouts"]
     raw = selection.candidate.predict(scored, calibrated=False)
@@ -317,7 +317,7 @@ def test_attribute_gap_bouts_are_measured_but_never_fitted_on():
     frame = leaky_frame()
     splits = Splits(frame)
     record = attribute_gap_record(splits)
-    scored = labelled(splits.train())
+    scored = labeled(splits.train())
     assert record["n_train_scored"] == len(scored)
     assert (
         record["n_train_gap"]
@@ -342,12 +342,12 @@ def test_a_model_fitted_without_gap_bouts_cannot_use_the_gap():
     fits, it has never seen a gap go with an outcome and stays unsure."""
     frame = leaky_frame()
     splits = Splits(frame)
-    valid = labelled(splits.valid())
+    valid = labeled(splits.valid())
     gap_bouts = valid[attribute_gap(valid)]
     recipe = Recipe(FAST["xgboost"], None, SPEC, PLATT)
     confidence = {}
     for name, train in (
-        ("every bout", labelled(splits.train())),
+        ("every bout", labeled(splits.train())),
         ("pipeline", fit_rows(splits.train())),
     ):
         candidate, _ = fit_recipe(recipe, train, valid, SPLIT_DATES.train_end)
@@ -403,7 +403,7 @@ def test_selection_is_the_same_with_the_test_rows_removed(selection, frames):
 
 def test_evaluate_period_counts_no_results_and_breaks_down(frames):
     frame = Splits(frames[0.0]).valid()
-    scored = labelled(frame)
+    scored = labeled(frame)
     rng = np.random.default_rng(0)
     predictions = {
         "model": rng.uniform(0.2, 0.8, len(scored)),

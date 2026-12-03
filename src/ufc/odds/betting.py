@@ -9,7 +9,7 @@ reported.
 - A $100 stake on American price ``o`` wins ``o`` if ``o > 0`` and
   ``10000 / |o|`` if ``o < 0``; a loss costs $100; a draw or no contest is a
   refund (zero profit), counted apart and not part of the amount staked.
-- Strategies: the market favourite; the model's pick (more than 50%); and
+- Strategies: the market favorite; the model's pick (more than 50%); and
   the model's edge (model minus market at least 0.05, inclusive).
 - ROI interval: 95% percentile bootstrap over the sample's bouts, 10,000
   draws, seed 0.
@@ -49,7 +49,7 @@ BOOTSTRAP_SEED = 0
 
 STRATEGIES = {
     "market_favourite": (
-        "Market favourite",
+        "Market favorite",
         "Bet the fighter with the higher vig-free market probability; no bet on an exact tie.",
     ),
     "model_pick": (

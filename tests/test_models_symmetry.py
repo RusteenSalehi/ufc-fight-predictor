@@ -15,7 +15,7 @@ from ufc.models.calibrate import IDENTITY, ISOTONIC, PLATT
 from ufc.models.design import FeatureSpec, labels, matrix, predict_pair
 from ufc.models.gbm import LIBRARIES
 from ufc.models.recipe import Recipe, fit_recipe
-from ufc.models.splits import SPLIT_DATES, Splits, labelled
+from ufc.models.splits import SPLIT_DATES, Splits, labeled
 
 
 @pytest.fixture(scope="module")
@@ -26,7 +26,7 @@ def frame():
 @pytest.fixture(scope="module")
 def rows(frame):
     splits = Splits(frame)
-    return labelled(splits.train()), labelled(splits.valid())
+    return labeled(splits.train()), labeled(splits.valid())
 
 
 def assert_symmetric(pair_of, frame):
@@ -73,7 +73,7 @@ def test_candidate_models_are_symmetric(frame, rows, library, with_levels, calib
 @pytest.mark.parametrize("library", LIBRARIES)
 def test_level_features_change_predictions_but_not_symmetry(frame, rows, library):
     """A model that uses the level columns really does read them, and is
-    still symmetric: they cannot favour a side."""
+    still symmetric: they cannot favor a side."""
     spec = FeatureSpec(FEATURES, LEVELS)
     candidate, _ = fit_recipe(
         Recipe(FAST[library], None, spec, PLATT), *rows, SPLIT_DATES.train_end

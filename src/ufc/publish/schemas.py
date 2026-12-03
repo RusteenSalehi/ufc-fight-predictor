@@ -21,7 +21,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 Probability = Annotated[float, Field(ge=0.0, le=1.0)]
 Side = Literal["fighter_a", "fighter_b"]
@@ -36,7 +36,7 @@ MONEYLINE_TOLERANCE = 0.01
 
 def fair_moneyline(p: float) -> float:
     """American odds with no margin for a win probability ``p``: negative
-    for a favourite (stake to win 100), positive otherwise (win on a stake
+    for a favorite (stake to win 100), positive otherwise (win on a stake
     of 100); exactly 0.5 is +100. Rounded to cents."""
     if not 0.0 < p < 1.0:
         raise ValueError(f"no finite moneyline for probability {p}")
@@ -65,7 +65,7 @@ class Strict(BaseModel):
 
 
 class Artifact(Strict):
-    schema_version: Literal[1] = SCHEMA_VERSION
+    schema_version: Literal[2] = SCHEMA_VERSION
     generated_at: IsoMoment
 
 
@@ -145,8 +145,8 @@ class Reason(Strict):
 
 
 class Why(Strict):
-    favoured: Side | None
-    favoured_name: str | None = None
+    favored: Side | None
+    favored_name: str | None = None
     for_: list[Reason] = Field(alias="for", max_length=3)
     against: Reason | None
     summary: str
@@ -154,12 +154,12 @@ class Why(Strict):
 
     @model_validator(mode="after")
     def _sides(self) -> Why:
-        if self.favoured is None and (self.for_ or self.against):
+        if self.favored is None and (self.for_ or self.against):
             raise ValueError("an even bout has no reasons")
-        if any(r.toward != self.favoured for r in self.for_):
-            raise ValueError("a reason for the favourite points the other way")
-        if self.against is not None and self.against.toward == self.favoured:
-            raise ValueError("the reason against points toward the favourite")
+        if any(r.toward != self.favored for r in self.for_):
+            raise ValueError("a reason for the favorite points the other way")
+        if self.against is not None and self.against.toward == self.favored:
+            raise ValueError("the reason against points toward the favorite")
         return self
 
 
@@ -352,9 +352,9 @@ class BoutArtifact(Artifact):
             raise ValueError("a predicted bout has both fighters resolved")
         if (
             self.why is not None
-            and self.why.favoured != self.prediction.predicted_winner
+            and self.why.favored != self.prediction.predicted_winner
         ):
-            raise ValueError("the why favours a different fighter from the prediction")
+            raise ValueError("the why favors a different fighter from the prediction")
         if (self.why is None) != (self.top_factors is None):
             raise ValueError("the why and the factors come from the same contributions")
         m = self.market
@@ -463,7 +463,7 @@ class CalibrationRow(Strict):
     high: float
     n: int = Field(ge=0)
     mean_confidence: float | None
-    favourite_win_rate: float | None
+    favorite_win_rate: float | None
     win_rate_low: float | None
     win_rate_high: float | None
     log_loss: float | None
@@ -771,7 +771,7 @@ class ArchiveSnapshot(Strict):
     """The predictions published for one event at one moment. Written once,
     never overwritten; the evidence for the live track record."""
 
-    schema_version: Literal[1] = SCHEMA_VERSION
+    schema_version: Literal[2] = SCHEMA_VERSION
     kind: Literal["prediction_archive"] = "prediction_archive"
     published_at: IsoMoment
     event: EventInfo

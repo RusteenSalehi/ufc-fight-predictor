@@ -120,7 +120,7 @@ def run_explore(args: argparse.Namespace) -> int:
     day = date.fromisoformat(args.event_date)
     outcomes = live.score_live(bouts, predictions, results, links, last, date.today())
     book = odds.OddsBook.build(snapshots, matcher)
-    for line in explore.labelled(explore.report(outcomes, book, day, args.book)):
+    for line in explore.labeled(explore.report(outcomes, book, day, args.book)):
         print(line)
     return 0
 

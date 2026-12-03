@@ -39,7 +39,7 @@ from ufc.models.evaluate import evaluate_period
 from ufc.models.gbm import LIBRARIES, GbmConfig
 from ufc.models.metrics import bout_log_loss, log_loss
 from ufc.models.recipe import Candidate, Recipe, fit_data, fit_recipe
-from ufc.models.splits import Splits, attribute_gap, fit_rows, labelled
+from ufc.models.splits import Splits, attribute_gap, fit_rows, labeled
 from ufc.models.tune import (
     HALF_LIVES,
     N_TRIALS,
@@ -76,14 +76,14 @@ def _rows(splits: Splits, stage: str) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Bouts to fit on (a winner, no attribute gap) and validation bouts to
     score on (a winner)."""
     splits.assert_test_locked(stage)
-    return fit_rows(splits.train()), labelled(splits.valid())
+    return fit_rows(splits.train()), labeled(splits.valid())
 
 
 def attribute_gap_record(splits: Splits) -> dict:
     """How often the fighter with the complete profile won, in training bouts
     where only one profile has a gap. This is why they are not fitted on."""
     splits.assert_test_locked("attribute-gap summary")
-    train, valid = labelled(splits.train()), labelled(splits.valid())
+    train, valid = labeled(splits.train()), labeled(splits.valid())
     one_sided = train[train["a_attr_gap"] != train["b_attr_gap"]]
     complete_won = np.where(
         one_sided["a_attr_gap"], 1.0 - one_sided["label"], one_sided["label"]

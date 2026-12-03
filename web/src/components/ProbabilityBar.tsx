@@ -19,7 +19,7 @@ export function ProbabilityBar({
   const split = splitProbability(pA, pB)
   const height = size === 'lg' ? 'h-4' : 'h-2.5'
   const text = size === 'lg' ? 'text-3xl sm:text-4xl' : 'text-xl'
-  const fav = split.favourite
+  const fav = split.favorite
   return (
     <div>
       <div className="flex items-end justify-between gap-3">

@@ -29,7 +29,7 @@ from ufc.models.calibrate import PLATT
 from ufc.models.design import FeatureSpec, matrix, swapped
 from ufc.models.gbm import LIGHTGBM, XGBOOST
 from ufc.models.recipe import Recipe, fit_recipe
-from ufc.models.splits import fit_rows, labelled
+from ufc.models.splits import fit_rows, labeled
 from ufc.predict.explain import (
     COMPONENTS,
     STATS,
@@ -70,7 +70,7 @@ def _fit(build, library):
     frame = build.frame
     recipe = Recipe(FAST[library], 8.0, SPEC, PLATT)
     train = fit_rows(frame[frame["date"] <= np.datetime64("2020-12-31")])
-    valid = labelled(frame[frame["date"] > np.datetime64("2020-12-31")])
+    valid = labeled(frame[frame["date"] > np.datetime64("2020-12-31")])
     candidate, _ = fit_recipe(recipe, train, valid, date(2020, 12, 31))
     return candidate
 
@@ -194,7 +194,7 @@ def test_swapping_the_fighters_gives_the_mirrored_summary(candidate, build, leag
         x, y = ab["why"], ba["why"]
         # The same words about the same people, with the sides swapped.
         assert x["summary"] == y["summary"]
-        assert x["favoured"] == flipped[y["favoured"]]
+        assert x["favored"] == flipped[y["favored"]]
         assert len(x["for"]) == len(y["for"])
         for r, s in zip(x["for"], y["for"], strict=True):
             assert r["toward"] == flipped[s["toward"]]
@@ -207,7 +207,7 @@ def test_swapping_the_fighters_gives_the_mirrored_summary(candidate, build, leag
             assert x["against"]["toward"] == flipped[y["against"]["toward"]]
             assert x["against"]["detail"] == y["against"]["detail"]
             assert x["against"]["log_odds"] == y["against"]["log_odds"]
-        seen_favourite += x["favoured"] is not None
+        seen_favourite += x["favored"] is not None
     assert seen_favourite > 0
 
 
@@ -216,18 +216,18 @@ def test_reasons_are_ranked_and_point_the_right_way(candidate, build, league):
     for a, b in pairs(league):
         out, _, _ = _explained(candidate, store, a, b, ("Ann Alpha", "Bea Beta"))
         why = out["why"]
-        if why["favoured"] is None:
+        if why["favored"] is None:
             continue
-        sign = 1.0 if why["favoured"] == "fighter_a" else -1.0
+        sign = 1.0 if why["favored"] == "fighter_a" else -1.0
         totals = group_totals(out["log_odds_toward_a"])
         toward = sorted(
             (sign * t for t in totals.values() if sign * t > 0), reverse=True
         )
         assert [r["log_odds"] for r in why["for"]] == toward[:3]
-        assert all(r["toward"] == why["favoured"] for r in why["for"])
+        assert all(r["toward"] == why["favored"] for r in why["for"])
         if why["against"] is not None:
             assert why["against"]["log_odds"] == max(-sign * t for t in totals.values())
-            assert why["against"]["toward"] != why["favoured"]
+            assert why["against"]["toward"] != why["favored"]
         assert len({r["reason"] for r in why["for"]}) == len(why["for"])
 
 
@@ -244,7 +244,7 @@ def test_template_values_are_written_from_the_favoured_side():
     b["slpm_career"], a["slpm_career"] = 4.61, 3.1
     toward_a = {"d_age": 0.40, "d_n_fights": 0.10, "d_elo": 0.30, "d_slpm_career": -0.2}
     why = explain(toward_a, _matchup(a, b), ("Ann Alpha", "Bea Beta"), 0.71, 0.29)
-    assert why["favoured"] == "fighter_a"
+    assert why["favored"] == "fighter_a"
     first, second = why["for"]
     assert first["reason"] == "age_experience" and first["component"] == "age"
     assert first["title"] == "the age gap"
@@ -255,7 +255,7 @@ def test_template_values_are_written_from_the_favoured_side():
     assert why["against"]["toward"] == "fighter_b"
     assert why["against"]["detail"] == "career: 4.61 vs 3.10"
     assert why["summary"] == (
-        "The model favours Ann Alpha (71%). What it weighs most toward Ann Alpha: "
+        "The model favors Ann Alpha (71%). What it weighs most toward Ann Alpha: "
         "(1) the age gap, 12.4 years younger (27.6 vs 40.0); (2) the rating gap, a "
         "157-point rating edge (1,642 vs 1,485). What it weighs most toward Bea "
         "Beta: significant strikes landed per minute, career: 4.61 vs 3.10."
@@ -348,7 +348,7 @@ def test_missing_values_say_so_and_an_even_bout_favours_nobody():
     }
     assert explain_values(toward_a, stored, b, ("A", "B"), 0.6, 0.4) == why
     even = explain({"d_age": 0.0}, _matchup(a, b), ("A", "B"), 0.5, 0.5)
-    assert even["favoured"] is None and even["for"] == [] and even["against"] is None
+    assert even["favored"] is None and even["for"] == [] and even["against"] is None
 
 
 def test_factors_list_each_sides_reasons_in_the_why_wording():
@@ -376,8 +376,8 @@ def test_wording_describes_what_the_model_weighs_never_causes(candidate, build, 
         text = why["summary"]
         assert not CAUSAL.search(text), text
         assert "nan" not in text.lower().split()
-        if why["favoured"] is not None:
-            assert text.startswith("The model favours ")
+        if why["favored"] is not None:
+            assert text.startswith("The model favors ")
             assert "What it weighs most toward" in text
         assert "not what causes a result" in why["method"]
 
@@ -385,7 +385,7 @@ def test_wording_describes_what_the_model_weighs_never_causes(candidate, build, 
 def test_a_favourite_with_no_reason_toward_them_is_said_plainly():
     a, b = {"age": 30.0, "n_fights": 5.0}, {"age": 33.0, "n_fights": 9.0}
     why = explain({"d_age": 0.3}, _matchup(a, b), ("A", "B"), 0.4, 0.6)
-    assert why["favoured"] == "fighter_b" and why["for"] == []
+    assert why["favored"] == "fighter_b" and why["for"] == []
     assert "No reason the model weighs points toward B on its own." in why["summary"]
     assert why["against"]["toward"] == "fighter_a"
 

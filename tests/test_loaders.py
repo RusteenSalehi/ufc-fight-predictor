@@ -1,4 +1,4 @@
-"""Database loaders: idempotency, upsert behaviour, constraints, atomicity."""
+"""Database loaders: idempotency, upsert behavior, constraints, atomicity."""
 
 import sqlite3
 from dataclasses import replace

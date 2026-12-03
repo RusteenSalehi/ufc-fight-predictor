@@ -488,7 +488,7 @@ def _period(record: Mapping, title: str, note: str) -> list[str]:
             "Accuracy counts a bout where a model gives exactly 50% as half right. Elo's "
             "accuracy is the higher-rated-fighter baseline; "
             f"{record['equal_elo']} of these bouts have equal ratings. ECE is over "
-            "ten equal-width bins of the favoured fighter's probability."
+            "ten equal-width bins of the favored fighter's probability."
         ),
         "",
         (
@@ -518,7 +518,7 @@ def _breakdowns(record: Mapping) -> list[str]:
         "",
         table(
             [
-                "favoured fighter's probability",
+                "favored fighter's probability",
                 "bouts",
                 "mean probability",
                 "pick won",
@@ -529,7 +529,7 @@ def _breakdowns(record: Mapping) -> list[str]:
                     f"{pct(r['low'])} to {pct(r['high'])}",
                     r["n"],
                     pct(r["mean_confidence"]),
-                    pct(r["favourite_win_rate"]),
+                    pct(r["favorite_win_rate"]),
                     f"{pct(r['win_rate_low'])} to {pct(r['win_rate_high'])}"
                     if r["n"]
                     else "n/a",
@@ -539,7 +539,7 @@ def _breakdowns(record: Mapping) -> list[str]:
         ),
         "",
         (
-            "**Reliability, before and after calibration** (favoured fighter's probability, "
+            "**Reliability, before and after calibration** (favored fighter's probability, "
             "ten bins; bins with no bouts omitted)"
         ),
         "",
@@ -558,10 +558,10 @@ def _breakdowns(record: Mapping) -> list[str]:
                 f"{pct(key[0])} to {pct(key[1])}",
                 b["n"],
                 pct(b["mean_confidence"]),
-                pct(b["favourite_win_rate"]),
+                pct(b["favorite_win_rate"]),
                 a["n"],
                 pct(a["mean_confidence"]),
-                pct(a["favourite_win_rate"]),
+                pct(a["favorite_win_rate"]),
             ]
         )
     lines += [
@@ -763,7 +763,7 @@ def generated_block(
     lines += _period(
         selection["validation"],
         "## Validation period",
-        "These bouts were used for every choice above, so these numbers are optimistic. "
+        "These bouts were used for every choice above, so these numbers are optimiztic. "
         "The calibrated row uses calibrators fitted by cross-validation inside "
         "validation; the final calibrator is fitted on all of it.",
     )

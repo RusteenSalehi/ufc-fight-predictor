@@ -72,7 +72,7 @@ def test_a_refresh_publishes_every_artifact_and_each_validates(world):
     result, _ = run(world)
     assert result.ok and result.published == world["publish"] / PUBLIC / "upcoming.json"
     upcoming = Upcoming.model_validate(read(world, "public", "upcoming.json"))
-    assert upcoming.schema_version == 1 and upcoming.staleness.status == "behind"
+    assert upcoming.schema_version == 2 and upcoming.staleness.status == "behind"
     predicted = [b for e in upcoming.events for b in e.bouts]
     assert len(predicted) == 6
     pages = sorted((world["publish"] / PUBLIC / "bouts").glob("*.json"))
@@ -152,7 +152,7 @@ def write_reports(directory: Path, version: str) -> None:
             "high": hi,
             "n": n,
             "mean_confidence": (lo + hi) / 2 if n else None,
-            "favourite_win_rate": 0.6 if n else None,
+            "favorite_win_rate": 0.6 if n else None,
             "win_rate_low": 0.5 if n else None,
             "win_rate_high": 0.7 if n else None,
             "log_loss": 0.6 if n else None,

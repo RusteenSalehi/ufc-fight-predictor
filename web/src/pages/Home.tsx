@@ -22,7 +22,7 @@ function StalenessNote({ staleness }: { staleness: Staleness }) {
       {staleness.dataset_last_event ? formatEventDate(staleness.dataset_last_event, false) : 'an unknown date'}{' '}
       and does not yet include:{' '}
       {staleness.missing_events.map((e) => `${e.name} (${formatEventDate(e.date, false)})`).join('; ')}. Bouts
-      with a fighter who fought there are labelled “stale stats”.
+      with a fighter who fought there are labeled “stale stats”.
     </Callout>
   )
 }
@@ -80,7 +80,7 @@ function HomeContent({ upcoming }: { upcoming: Upcoming }) {
       </div>
 
       {later.length > 0 && (
-        <section aria-labelledby="later" className="mt-14">
+        <section aria-labeledby="later" className="mt-14">
           <h2 id="later" className="font-display text-2xl font-semibold tracking-wide uppercase">
             Later events
           </h2>

@@ -147,7 +147,7 @@ def test_snapshot_without_provenance_needs_an_explicit_as_of(fixture_dir, tmp_pa
     ],
 )
 def test_normalise_timestamp(text, expected):
-    assert pipeline.normalise_timestamp(text) == expected
+    assert pipeline.normalize_timestamp(text) == expected
 
 
 def test_overrides_file_can_be_replaced(fixture_dir, tmp_path):

@@ -3,7 +3,7 @@
 @import '@fontsource/barlow-condensed/700.css';
 @import 'tailwindcss';
 
-/* Dark-first theme (DECISIONS D70). Fighter colours are blue and orange,
+/* Dark-first theme (DECISIONS D70). Fighter colors are blue and orange,
    never the red/blue of corners: corner is not a feature (D5), and fighter A
    is only the first name on the Wikipedia card. Pair checked with the
    data-viz palette validator against the surface below (CVD dE 26.8). */

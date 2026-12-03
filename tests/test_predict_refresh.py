@@ -1,7 +1,7 @@
 """The refresh end to end on an invented league and invented Wikipedia pages.
 
 The league's winners are random, so nothing here checks that predictions are
-good; it checks what is stored, labelled, superseded and published, and that
+good; it checks what is stored, labeled, superseded and published, and that
 a failed or broken read changes nothing.
 """
 
@@ -25,7 +25,7 @@ from ufc.models import registry
 from ufc.models.calibrate import PLATT
 from ufc.models.design import FeatureSpec
 from ufc.models.recipe import Recipe, fit_recipe
-from ufc.models.splits import fit_rows, labelled
+from ufc.models.splits import fit_rows, labeled
 from ufc.predict.backfill import backfill, merged_attributes
 from ufc.predict.predict import feature_store, model_inputs
 from ufc.predict.refresh import refresh
@@ -52,7 +52,7 @@ def model_root(league, tmp_path_factory):
     spec = FeatureSpec(FEATURE_NAMES, LEVEL_NAMES)
     recipe = Recipe(FAST["xgboost"], 8.0, spec, PLATT)
     train = fit_rows(frame[frame["date"] <= np.datetime64("2020-12-31")])
-    valid = labelled(frame[frame["date"] > np.datetime64("2020-12-31")])
+    valid = labeled(frame[frame["date"] > np.datetime64("2020-12-31")])
     candidate, _ = fit_recipe(recipe, train, valid, date(2020, 12, 31))
     saved = registry.save_candidate(
         root,
@@ -268,17 +268,17 @@ def test_first_refresh_stores_predicts_labels_and_publishes(world):
     assert record["model"]["version"] == result.model_version
     assert "Wikipedia" in record["attribution"]
     # Every predicted bout's page carries its plain-language "why", rendered
-    # from what is stored with the prediction, for the favoured fighter.
+    # from what is stored with the prediction, for the favored fighter.
     for event in record["events"]:
         for bout in event["bouts"]:
             why = bout_page(world, bout)["why"]
-            favoured = bout["predicted_winner"]
-            assert why is not None and why["favoured"] == favoured
-            if favoured is None:
+            favored = bout["predicted_winner"]
+            assert why is not None and why["favored"] == favored
+            if favored is None:
                 assert why["summary"].startswith("The model rates this bout even")
                 continue
-            assert why["summary"].startswith("The model favours")
-            assert bout[favoured]["name"] in why["summary"]
+            assert why["summary"].startswith("The model favors")
+            assert bout[favored]["name"] in why["summary"]
             assert len(why["for"]) <= 3
     stored = query(world, "SELECT shap_json FROM predictions")
     assert all(json.loads(r["shap_json"])["log_odds_toward_a"] for r in stored)

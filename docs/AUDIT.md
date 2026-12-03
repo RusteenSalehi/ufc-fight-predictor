@@ -14,7 +14,7 @@ definitions. The real complexity is in three places:
    `scripts/explain_bouts.py` is the draft that `ufc.predict.explain` and `predict show` replaced.
 2. **Small helpers copied 3 to 5 times** in the model-analysis modules: JSON writing, parsing the
    feature config, and appending to the test-look ledger.
-3. **Finished analyses that stay in the main code path.** The M4.5 and M4.6 revisions are done: D56 and
+3. **Finished analyzes that stay in the main code path.** The M4.5 and M4.6 revisions are done: D56 and
    D64 rejected `schedule` (family 14) and the family-16 features. Their candidate columns and the
    performance Elo are still built on every feature build, and about 2,600 lines of analysis modules
    remain. Removing them is the largest saving, but it is a decision for you (batch 6), not a cleanup.
@@ -76,8 +76,8 @@ costs credits), so it is not a copy of the Wikipedia transport.
 | M1 | `_write_json` appears three times with identical code: `__main__.py:92`, `diagnostics.py:509` and `revision.py:785`. Keep one, in `registry.py` next to `_dump`, which already uses the same JSON format. | -10 | low |
 | M2 | The test-look ledger (`test_diagnostics.jsonl`) is appended in four places: `revision._log_test_look`, inline in `diagnostics.py:548`, `revision_m46` (through the revision import), and inline in `scripts/profile_history.py:246`. The profile_history copy leaves out the `git_*` fields that the other copies record. Make one `registry.log_test_look(models, what)` and call it from all four. This keeps the safety mechanism and makes its entries consistent. | -15 | low |
 | M5 | `report.py:100` `_header` takes an unused `config` argument; two `lines = ...; return lines` patterns (ruff RET504). | -3 | low |
-| M4 | Three `run_fold`s (`walkforward.py:55`, `revision.py:403`, `diagnostics.py:437`) repeat the same steps: build the features at the fold's `train_end`, create `Splits` and unlock it if asked, then take the train, validation and scored rows. Move these steps into one `fold_rows(...)` in `walkforward.py`. Worth doing only if batch 6 is declined, because two of the three callers are frozen analyses. | -30 | medium (on the test-period lock's call path) |
-| M6 | `symmetric.favoured_probability` is used by one test only. Inline `np.maximum(p, 1 - p)` into that test. Optional. | -4 | low |
+| M4 | Three `run_fold`s (`walkforward.py:55`, `revision.py:403`, `diagnostics.py:437`) repeat the same steps: build the features at the fold's `train_end`, create `Splits` and unlock it if asked, then take the train, validation and scored rows. Move these steps into one `fold_rows(...)` in `walkforward.py`. Worth doing only if batch 6 is declined, because two of the three callers are frozen analyzes. | -30 | medium (on the test-period lock's call path) |
+| M6 | `symmetric.favored_probability` is used by one test only. Inline `np.maximum(p, 1 - p)` into that test. Optional. | -4 | low |
 | | `revision.validation_summary` and `backtest_summary` look like copies of the same functions in `revision_m46`, but they write differently shaped records (`data/reports/m45`, `m46`). Merging them would change saved record formats. **Leave them.** | 0 | |
 | | `baselines.logistic_from_dict` is used only by a test. It is the loader for a field the registry saves, so keep it. | 0 | |
 | | `plots.py` (matplotlib): its PNGs go to gitignored `data/reports/` for local review, and the site draws its own charts. You could drop it (-466 lines, -1 dependency), but that removes a review aid. That is your call, so it is not in the batches. | (0) | |
@@ -148,7 +148,7 @@ lines. Check: `evaluate` must not be rerun to verify this (CLAUDE.md). Use the e
 tests, plus `diagnostics.reproduces` / `revision.reproduces_backtest`, which check that a refactored fold
 repeats the saved backtest exactly.
 
-**Batch 6: retire the finished analyses (needs your decision; high risk).** Tag the current commit
+**Batch 6: retire the finished analyzes (needs your decision; high risk).** Tag the current commit
 (for example `analysis-m45-m46`). Then remove `models/revision.py` (954), `models/revision_m46.py`
 (606), `models/diagnostics.py` (633) and `scripts/profile_history.py` (426), plus F2 (about 250 in
 `features/`). That is about -2,900 lines. What to weigh:

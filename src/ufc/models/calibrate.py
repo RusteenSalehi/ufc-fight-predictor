@@ -9,7 +9,7 @@ Two methods are compared by cross-validation inside validation
 - **Isotonic regression**: a non-decreasing step function fitted to both
   orientations of every bout, which makes it symmetric about 0.5.
 
-A calibrator is applied to the favoured fighter's probability only
+A calibrator is applied to the favored fighter's probability only
 (``symmetric.py``), so a calibrated prediction is exactly as symmetric as an
 uncalibrated one. Calibrators are stored as plain numbers in JSON.
 """
@@ -40,7 +40,7 @@ def _logit(p: np.ndarray) -> np.ndarray:
 
 @dataclass(frozen=True, slots=True)
 class Calibrator:
-    """``kind`` and its numbers. ``__call__`` maps the favoured fighter's
+    """``kind`` and its numbers. ``__call__`` maps the favored fighter's
     probability (0.5 to 1) to a calibrated probability."""
 
     kind: str
@@ -48,14 +48,14 @@ class Calibrator:
     x: tuple[float, ...] = ()
     y: tuple[float, ...] = ()
 
-    def __call__(self, favoured: np.ndarray) -> np.ndarray:
-        favoured = np.asarray(favoured, dtype=np.float64)
+    def __call__(self, favored: np.ndarray) -> np.ndarray:
+        favored = np.asarray(favored, dtype=np.float64)
         if self.kind == IDENTITY:
-            return favoured
+            return favored
         if self.kind == PLATT:
-            return 1.0 / (1.0 + np.exp(-self.slope * _logit(favoured)))
+            return 1.0 / (1.0 + np.exp(-self.slope * _logit(favored)))
         if self.kind == ISOTONIC:
-            return np.interp(favoured, self.x, self.y)
+            return np.interp(favored, self.x, self.y)
         raise ValueError(f"unknown calibrator {self.kind!r}")
 
     def apply(self, p_a: np.ndarray) -> np.ndarray:
@@ -63,8 +63,8 @@ class Calibrator:
         p_a = np.asarray(p_a, dtype=np.float64)
         if self.kind == IDENTITY:
             return p_a
-        favoured = np.clip(self(np.maximum(p_a, 1.0 - p_a)), EPS, 1.0 - EPS)
-        return np.where(p_a > 0.5, favoured, np.where(p_a < 0.5, 1.0 - favoured, 0.5))
+        favored = np.clip(self(np.maximum(p_a, 1.0 - p_a)), EPS, 1.0 - EPS)
+        return np.where(p_a > 0.5, favored, np.where(p_a < 0.5, 1.0 - favored, 0.5))
 
     def to_dict(self) -> dict:
         return {
@@ -83,7 +83,7 @@ IDENTITY_CALIBRATOR = Calibrator(IDENTITY)
 
 
 def _fit_platt(p_a: np.ndarray, y: np.ndarray) -> Calibrator:
-    """The slope that minimises log loss of ``sigmoid(a * logit(p))``.
+    """The slope that minimizes log loss of ``sigmoid(a * logit(p))``.
 
     The loss is convex in ``a``; Newton's method from a = 1 converges in a
     few steps. Mirrored rows add nothing (their loss is identical), so the

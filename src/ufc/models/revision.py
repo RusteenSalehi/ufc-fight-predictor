@@ -68,7 +68,7 @@ from ufc.models.metrics import (
 )
 from ufc.models.recipe import Candidate, Recipe, fit_recipe
 from ufc.models.refit import fit_fixed, tree_count
-from ufc.models.splits import SPLIT_DATES, SplitDates, Splits, fit_rows, labelled
+from ufc.models.splits import SPLIT_DATES, SplitDates, Splits, fit_rows, labeled
 from ufc.models.tune import SEEDS
 from ufc.models.walkforward import FIRST_YEAR, fold_dates
 
@@ -196,9 +196,9 @@ def _logit(p: np.ndarray) -> np.ndarray:
 
 
 def logit_shift(p: np.ndarray, y: np.ndarray) -> float:
-    """The constant ``d`` that minimises log loss of ``sigmoid(logit(p) + d)``.
+    """The constant ``d`` that minimizes log loss of ``sigmoid(logit(p) + d)``.
 
-    Positive means the outcomes favour the older fighter by more than the
+    Positive means the outcomes favor the older fighter by more than the
     model says, on the log-odds scale: the model underrates him. It is the
     calibration-in-the-large of a slice, in one number that does not depend
     on how confident the predictions are.
@@ -354,7 +354,7 @@ def run_validation(
         splits.assert_test_locked("revision: validation")
         builds[variant.config_key] = (
             fit_rows(splits.train()),
-            labelled(splits.valid()),
+            labeled(splits.valid()),
         )
 
     reference = builds[variants[0].config_key][1]
@@ -425,8 +425,8 @@ def run_fold(
                 splits.unlock_test(unlocked_for)
             built[variant.config_key] = (
                 fit_rows(splits.train()),
-                labelled(splits.valid()),
-                labelled(
+                labeled(splits.valid()),
+                labeled(
                     splits.between(
                         date(year, 1, 1), date(year, 12, 31), f"revision {year}"
                     )
@@ -641,7 +641,7 @@ def adoption(record: Mapping, valid: pd.DataFrame) -> dict:
 
 
 def spread(p_a: np.ndarray) -> dict:
-    """How confident a set of probabilities is: the favourite's probability."""
+    """How confident a set of probabilities is: the favorite's probability."""
     fav = np.maximum(p_a, 1.0 - p_a)
     q10, q50, q90 = np.quantile(fav, [0.1, 0.5, 0.9])
     return {
@@ -657,7 +657,7 @@ def spread(p_a: np.ndarray) -> dict:
 def _oot(
     candidate_model, recipe: Recipe, frame: pd.DataFrame, start: date, end: date
 ) -> pd.DataFrame:
-    """Uncalibrated predictions of ``candidate_model`` for labelled bouts
+    """Uncalibrated predictions of ``candidate_model`` for labeled bouts
     dated ``start`` to ``end`` without an attribute gap (as D47 fits the
     slope), with their labels and dates."""
     rows = frame[
@@ -738,7 +738,7 @@ def calibration_window(args: argparse.Namespace) -> int:
         FeatureConfig.from_dict(pipeline["config"]),
         FittedParams.from_dict(pipeline["params"]),
     ).frame
-    recent = labelled(final[final["date"] >= pd.Timestamp(date(last.year, 1, 1))])
+    recent = labeled(final[final["date"] >= pd.Timestamp(date(last.year, 1, 1))])
     raw = production.predict(recent, calibrated=False)
 
     out: dict = {
@@ -767,7 +767,7 @@ def calibration_window(args: argparse.Namespace) -> int:
     for name, row in out["windows"].items():
         print(
             f"  {name:42} n={row['n_bouts']:5d} slope={row['slope']:.3f} "
-            f"mean favourite {row['production_spread']['mean_favourite']:.3f}"
+            f"mean favorite {row['production_spread']['mean_favourite']:.3f}"
         )
     return 0
 
@@ -824,7 +824,7 @@ def run(args: argparse.Namespace) -> int:
     )
     seed0 = f"base|{SEEDS[0]}|raw"
     registered = candidate.predict(
-        build_features(data, config).frame.pipe(lambda f: labelled(Splits(f).valid())),
+        build_features(data, config).frame.pipe(lambda f: labeled(Splits(f).valid())),
         calibrated=False,
     )
     record["validation_reproduces_candidate"] = bool(

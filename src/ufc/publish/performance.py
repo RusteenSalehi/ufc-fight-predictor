@@ -94,7 +94,7 @@ def backtest(reports: Path, candidate: str, production: str) -> dict:
             "already_seen_note": seen.get("note"),
             "metrics": _models(test["models"]),
             "calibration": test["by_confidence"]["model"],
-            "calibration_buckets": "the favoured fighter's probability",
+            "calibration_buckets": "the favored fighter's probability",
         },
         "walk_forward": {
             "schedule": walk["schedule"],

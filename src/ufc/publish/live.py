@@ -274,7 +274,7 @@ def live_record(outcomes: Sequence[LiveOutcome]) -> dict:
             for v in versions
         },
         "calibration": metrics.confidence_table(p, y),
-        "calibration_buckets": "the favoured fighter's probability, in the "
+        "calibration_buckets": "the favored fighter's probability, in the "
         "backtest's confidence buckets",
         "bouts": [o.to_dict() for o in outcomes],
     }

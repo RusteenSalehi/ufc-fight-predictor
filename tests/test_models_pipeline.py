@@ -29,7 +29,7 @@ from ufc.models.splits import (
     TestPeriodLocked,
     attribute_gap,
     fit_rows,
-    labelled,
+    labeled,
 )
 from ufc.models.walkforward import FIRST_YEAR, fold_dates, run_fold, walk_forward
 
@@ -91,13 +91,13 @@ def test_first_test_period_fold_is_the_model_the_main_split_produces(data):
     frame = build_features(data, CONFIG).frame
     splits = Splits(frame)
     train = fit_rows(splits.train())
-    assert attribute_gap(labelled(splits.train())).any()  # the league has such bouts
+    assert attribute_gap(labeled(splits.train())).any()  # the league has such bouts
     assert not attribute_gap(train).any() and fold["n_train"] == len(train)
     candidate, _ = fit_recipe(
-        RECIPE, train, labelled(splits.valid()), SPLIT_DATES.train_end
+        RECIPE, train, labeled(splits.valid()), SPLIT_DATES.train_end
     )
     splits.unlock_test("v")
-    test = labelled(splits.test())
+    test = labeled(splits.test())
     in_2025 = test[test["date"].dt.year == 2025]
     assert list(in_2025["bout_id"]) == fold["_bout_ids"]
     np.testing.assert_array_equal(
@@ -253,7 +253,7 @@ def test_evaluate_scores_the_saved_candidate_on_the_test_period(workspace):
     # Recomputed here from the saved model and the feature file.
     candidate, _ = registry.load_candidate(workspace["models"], version)
     frame = pd.read_parquet(workspace["features"] / FEATURES_FILE)
-    test = labelled(frame[frame["date"] >= pd.Timestamp("2025-01-01")])
+    test = labeled(frame[frame["date"] >= pd.Timestamp("2025-01-01")])
     p = candidate.predict(test)
     y = test["label"].to_numpy()
     loss = -np.mean(y * np.log(p) + (1 - y) * np.log(1 - p))

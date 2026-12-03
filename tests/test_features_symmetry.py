@@ -119,9 +119,9 @@ def test_mirror_swaps_flags_and_labels_and_is_its_own_inverse(built):
     assert mirrored["b_no_stats"].equals(frame["a_no_stats"])
     assert mirrored["a_attr_gap"].equals(frame["b_attr_gap"])
     assert mirrored["b_attr_gap"].equals(frame["a_attr_gap"])
-    labelled = frame["label"].notna()
-    assert (mirrored.loc[labelled, "label"] == 1 - frame.loc[labelled, "label"]).all()
-    assert mirrored.loc[~labelled, "label"].isna().all()
+    labeled = frame["label"].notna()
+    assert (mirrored.loc[labeled, "label"] == 1 - frame.loc[labeled, "label"]).all()
+    assert mirrored.loc[~labeled, "label"].isna().all()
     pd.testing.assert_frame_equal(
         mirrored[list(ALL_LEVEL_NAMES)], frame[list(ALL_LEVEL_NAMES)], check_exact=True
     )
