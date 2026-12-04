@@ -118,6 +118,22 @@ This section is fixed. Nothing below may change after odds results are seen. A c
 
 **Reported for each strategy:** number of bets, total staked, total profit, ROI (`profit / staked`), hit rate, and a 95% percentile bootstrap interval of the ROI, resampling bouts with 10,000 draws and seed 0. Also reported, for the sample: the exclusion counts above, the market's own log loss and Brier score next to the model's, and the average vig removed. The threshold, stake, reference book, bootstrap settings and the headline sample are not tuned. A sweep of other thresholds or books may be shown only as a table labeled exploratory, after the headline. Results are published whatever their sign.
 
+### Closing line value (pre-registered 2026-12-04, before any December 5 results exist; DECISIONS D76)
+
+Same rules as above for the reference book (Pinnacle only), card start, closing line, matching and vig removal; nothing above changes.
+
+**Sample.** The settled live bouts of the betting record (D72 item 6), with the stored live prediction the live record scores.
+
+**Bet-time price.** The first snapshot received strictly after that prediction's `created_at` (the time it was stored, just before the same refresh published it) and at least 24 hours before the card start (`received_at <= card start - 24h`). Its Pinnacle price is the bet-time price. If that snapshot has no unique match or no Pinnacle price, the bout is excluded; a later snapshot or another book is never used.
+
+**Bets.** Model pick: the fighter the model gives more than 50%. Model edge: a fighter whose model probability minus the vig-free **bet-time** market probability is at least 0.05 (same tolerance as above); the edge is measured at the price the bet would have been placed at, so this set of bets can differ from the closing-price strategy above. Market favorite gets no CLV.
+
+**CLV** of a bet is the vig-free closing probability of the side bet on minus its vig-free bet-time probability. Positive means the market moved toward the model.
+
+**Exclusions,** counted in this order (first failing rule): no closing price (any reason above), no bet-time snapshot, no bet-time price. A bout with both prices but no bet for a strategy is counted as no bet.
+
+**Reported for each strategy:** bets, no-bets, mean CLV, a 95% percentile bootstrap interval of the mean (resampling bets, 10,000 draws, seed 0), and the share of bets with CLV strictly above zero. Draws and no contests are kept (CLV does not depend on the result). Results are published whatever their sign.
+
 ## V1.1: style archetypes
 
 - Soft clustering (Gaussian mixture) on as-of style rate stats, never outcomes; fit on training period only
