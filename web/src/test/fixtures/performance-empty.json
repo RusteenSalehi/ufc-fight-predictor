@@ -503,6 +503,42 @@
       }
     ],
     "bouts": [],
-    "excluded": []
+    "excluded": [],
+    "clv": {
+      "explanation": "Closing line value (CLV) is how much the closing market's probability for the fighter bet on moved from the price available when the bet could be placed; positive means the market moved toward the model.",
+      "rule": "Bet-time price: the first odds snapshot taken after the prediction was published and at least 24 hours before the card's first bout. Model-edge bets are decided at that price. Fixed on 2026-12-04, before any December 5 result (DECISIONS D76).",
+      "sample": {
+        "settled_live_bouts": 0,
+        "bouts": 0
+      },
+      "exclusions": {
+        "no_closing_price": 0,
+        "no_bet_time_snapshot": 0,
+        "no_bet_time_price": 0
+      },
+      "strategies": [
+        {
+          "key": "model_pick",
+          "name": "Model pick",
+          "bets": 0,
+          "no_bet": 0,
+          "mean_clv": null,
+          "mean_clv_low": null,
+          "mean_clv_high": null,
+          "positive_share": null
+        },
+        {
+          "key": "model_edge",
+          "name": "Model edge",
+          "bets": 0,
+          "no_bet": 0,
+          "mean_clv": null,
+          "mean_clv_low": null,
+          "mean_clv_high": null,
+          "positive_share": null
+        }
+      ],
+      "bouts": []
+    }
   }
 }

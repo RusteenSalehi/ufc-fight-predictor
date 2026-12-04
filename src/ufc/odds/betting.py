@@ -13,6 +13,9 @@ reported.
   the model's edge (model minus market at least 0.05, inclusive).
 - ROI interval: 95% percentile bootstrap over the sample's bouts, 10,000
   draws, seed 0.
+- Closing line value (D76): for model-pick and model-edge bets placed at the
+  bet-time price, the vig-free closing probability of the side minus its
+  vig-free bet-time probability; mean with a 95% bootstrap over bets.
 """
 
 from __future__ import annotations
@@ -202,11 +205,13 @@ def _bout_row(o: LiveOutcome) -> dict:
 
 
 def record(
-    outcomes: Sequence[LiveOutcome], closing: Mapping[str, Price | Excluded]
+    outcomes: Sequence[LiveOutcome],
+    closing: Mapping[str, Price | Excluded],
+    bet_time: Mapping[str, Price | Excluded] | None = None,
 ) -> dict:
     """The ``model_vs_market`` section of ``performance.json``. ``outcomes``
-    are the live record's; ``closing`` gives each bout's closing price or
-    the reason it has none."""
+    are the live record's; ``closing`` and ``bet_time`` give each bout's
+    closing and bet-time price or the reason it has none."""
     settled = [o for o in outcomes if o.status in ("scored", "no_result")]
     sample, excluded = [], []
     for o in settled:
@@ -308,6 +313,103 @@ def record(
         "strategies": strategies,
         "bouts": bouts,
         "excluded": excluded,
+        "clv": clv(outcomes, closing, bet_time or {}),
+    }
+
+
+CLV_STRATEGIES = ("model_pick", "model_edge")
+# CLV exclusions, in the order the rules are applied (first failing rule).
+CLV_EXCLUSIONS = ("no_closing_price", "no_bet_time_snapshot", "no_bet_time_price")
+
+CLV_EXPLANATION = (
+    "Closing line value (CLV) is how much the closing market's probability for "
+    "the fighter bet on moved from the price available when the bet could be "
+    "placed; positive means the market moved toward the model."
+)
+CLV_RULE = (
+    "Bet-time price: the first odds snapshot taken after the prediction was "
+    "published and at least 24 hours before the card's first bout. Model-edge "
+    "bets are decided at that price. Fixed on 2026-12-04, before any December 5 "
+    "result (DECISIONS D76)."
+)
+
+
+def mean_interval(values: np.ndarray) -> tuple[float | None, float | None]:
+    """95% percentile bootstrap of the mean, resampling ``values``."""
+    n = len(values)
+    if n == 0:
+        return None, None
+    rng = np.random.default_rng(BOOTSTRAP_SEED)
+    means = values[rng.integers(0, n, size=(BOOTSTRAP_DRAWS, n))].mean(axis=1)
+    low, high = np.percentile(means, [2.5, 97.5])
+    return float(low), float(high)
+
+
+def clv(
+    outcomes: Sequence[LiveOutcome],
+    closing: Mapping[str, Price | Excluded],
+    bet_time: Mapping[str, Price | Excluded],
+) -> dict:
+    """Closing line value of the model's bets on settled live bouts (D76)."""
+    settled = [o for o in outcomes if o.status in ("scored", "no_result")]
+    counts = dict.fromkeys(CLV_EXCLUSIONS, 0)
+    values: dict[str, list[float]] = {k: [] for k in CLV_STRATEGIES}
+    bouts = []
+    for o in settled:
+        close = closing[o.bout.bout_id]
+        bet = bet_time.get(o.bout.bout_id) or Excluded("no_bet_time_snapshot", "")
+        if not isinstance(close, Price):
+            counts["no_closing_price"] += 1
+            continue
+        if not isinstance(bet, Price):
+            reason = bet.reason == "no_bet_time_snapshot"
+            counts["no_bet_time_snapshot" if reason else "no_bet_time_price"] += 1
+            continue
+        p_model = o.prediction.p_fighter_a  # type: ignore[union-attr]
+        move_a = close.p_a - bet.p_a
+        bets = {}
+        for key in CLV_STRATEGIES:
+            side = pick(key, p_model, bet.p_a)
+            if side is None:
+                bets[key] = None
+                continue
+            value = move_a if side == "fighter_a" else -move_a
+            values[key].append(value)
+            bets[key] = {"side": side, "clv": value}
+        bouts.append(
+            {
+                **_bout_row(o),
+                "bet_time_snapshot_at": bet.taken_at.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "closing_snapshot_at": close.taken_at.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "p_model_fighter_a": p_model,
+                "p_bet_time_fighter_a": bet.p_a,
+                "p_closing_fighter_a": close.p_a,
+                "bets": bets,
+            }
+        )
+    strategies = []
+    for key in CLV_STRATEGIES:
+        v = np.array(values[key], dtype=float)
+        low, high = mean_interval(v)
+        strategies.append(
+            {
+                "key": key,
+                "name": STRATEGIES[key][0],
+                "bets": len(v),
+                "no_bet": len(bouts) - len(v),
+                "mean_clv": float(v.mean()) if len(v) else None,
+                "mean_clv_low": low,
+                "mean_clv_high": high,
+                "positive_share": float((v > 0).mean()) if len(v) else None,
+            }
+        )
+    return {
+        "explanation": CLV_EXPLANATION,
+        "rule": CLV_RULE,
+        "sample": {"settled_live_bouts": len(settled), "bouts": len(bouts)},
+        "exclusions": counts,
+        "strategies": strategies,
+        "bouts": bouts,
     }
 
 

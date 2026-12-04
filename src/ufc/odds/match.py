@@ -390,6 +390,26 @@ class OddsBook:
             )
         return price_in(last, bout_id)
 
+    def bet_time(self, bout_id: str, predicted_at: datetime) -> Price | Excluded:
+        """The pre-registered bet-time price (D76): the first snapshot received
+        strictly after the prediction and at least 24 hours before the card
+        start. A missing price in it is never filled from a later snapshot."""
+        bout = self.bouts.get(bout_id)
+        start = self.card_start(bout.event_key) if bout else None
+        if start is None:
+            return Excluded("unmatched", "no bout of the card matched in any snapshot")
+        latest = start - MAX_CLOSING_AGE
+        first = next(
+            (m for m in self.matches if predicted_at < m.snapshot.taken_at <= latest),
+            None,
+        )
+        if first is None:
+            return Excluded(
+                "no_bet_time_snapshot",
+                f"no snapshot after the prediction and by {latest:%Y-%m-%dT%H:%MZ}",
+            )
+        return price_in(first, bout_id)
+
     def latest(self, bout_id: str, now: datetime) -> Price | Excluded:
         """The bout's price in the latest snapshot received by ``now``, if it
         was taken before the bout's start (never an in-play price)."""

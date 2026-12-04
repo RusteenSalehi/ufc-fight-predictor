@@ -691,6 +691,84 @@
         "reason": "stale_snapshot",
         "detail": "synthetic: too old"
       }
-    ]
+    ],
+    "clv": {
+      "explanation": "Closing line value (CLV) is how much the closing market's probability for the fighter bet on moved from the price available when the bet could be placed; positive means the market moved toward the model.",
+      "rule": "Bet-time price: the first odds snapshot taken after the prediction was published and at least 24 hours before the card's first bout. Model-edge bets are decided at that price. Fixed on 2026-12-04, before any December 5 result (DECISIONS D76).",
+      "sample": {
+        "settled_live_bouts": 3,
+        "bouts": 2
+      },
+      "exclusions": {
+        "no_closing_price": 1,
+        "no_bet_time_snapshot": 0,
+        "no_bet_time_price": 0
+      },
+      "strategies": [
+        {
+          "key": "model_pick",
+          "name": "Model pick",
+          "bets": 2,
+          "no_bet": 0,
+          "mean_clv": 0.021256547390073044,
+          "mean_clv_low": 0.010834236186348878,
+          "mean_clv_high": 0.03167885859379721,
+          "positive_share": 1.0
+        },
+        {
+          "key": "model_edge",
+          "name": "Model edge",
+          "bets": 1,
+          "no_bet": 1,
+          "mean_clv": 0.03167885859379721,
+          "mean_clv_low": 0.03167885859379721,
+          "mean_clv_high": 0.03167885859379721,
+          "positive_share": 1.0
+        }
+      ],
+      "bouts": [
+        {
+          "bout_id": "wb00000000000000a1",
+          "event_name": "Test Fight Night: Past",
+          "event_date": "2098-12-01",
+          "fighter_a": "Lena Moss",
+          "fighter_b": "Rita Gale",
+          "bet_time_snapshot_at": "2098-11-28T18:00:00Z",
+          "closing_snapshot_at": "2098-11-30T18:00:00Z",
+          "p_model_fighter_a": 0.6,
+          "p_bet_time_fighter_a": 0.38848920863309355,
+          "p_closing_fighter_a": 0.42016806722689076,
+          "bets": {
+            "model_pick": {
+              "side": "fighter_a",
+              "clv": 0.03167885859379721
+            },
+            "model_edge": {
+              "side": "fighter_a",
+              "clv": 0.03167885859379721
+            }
+          }
+        },
+        {
+          "bout_id": "wb00000000000000a3",
+          "event_name": "Test Fight Night: Past",
+          "event_date": "2098-12-01",
+          "fighter_a": "Ada Reed",
+          "fighter_b": "Mia Cole",
+          "bet_time_snapshot_at": "2098-11-28T18:00:00Z",
+          "closing_snapshot_at": "2098-11-30T18:00:00Z",
+          "p_model_fighter_a": 0.52,
+          "p_bet_time_fighter_a": 0.4891657638136511,
+          "p_closing_fighter_a": 0.5,
+          "bets": {
+            "model_pick": {
+              "side": "fighter_a",
+              "clv": 0.010834236186348878
+            },
+            "model_edge": null
+          }
+        }
+      ]
+    }
   }
 }

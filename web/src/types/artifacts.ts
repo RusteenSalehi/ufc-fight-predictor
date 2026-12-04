@@ -317,6 +317,7 @@ export interface ModelInfo {
 export interface ModelVsMarket {
   average_overround: number | null
   bouts: MarketBout[]
+  clv: Clv
   disclaimer: string
   excluded: ExcludedBout[]
   exclusions: {
@@ -362,6 +363,55 @@ export interface MarketBout {
 export interface Bet {
   profit: number
   side: 'fighter_a' | 'fighter_b'
+}
+/**
+ * Closing line value of the model's live bets (D76).
+ */
+export interface Clv {
+  bouts: ClvBout[]
+  exclusions: {
+    no_closing_price?: number
+    no_bet_time_snapshot?: number
+    no_bet_time_price?: number
+  }
+  explanation: string
+  rule: string
+  sample: ClvSample
+  strategies: ClvStrategy[]
+}
+export interface ClvBout {
+  bet_time_snapshot_at: string
+  bets: {
+    model_pick?: ClvBet | null
+    model_edge?: ClvBet | null
+  }
+  bout_id: string
+  closing_snapshot_at: string
+  event_date: string
+  event_name: string
+  fighter_a: string
+  fighter_b: string
+  p_bet_time_fighter_a: number
+  p_closing_fighter_a: number
+  p_model_fighter_a: number
+}
+export interface ClvBet {
+  clv: number
+  side: 'fighter_a' | 'fighter_b'
+}
+export interface ClvSample {
+  bouts: number
+  settled_live_bouts: number
+}
+export interface ClvStrategy {
+  bets: number
+  key: 'model_pick' | 'model_edge'
+  mean_clv: number | null
+  mean_clv_high: number | null
+  mean_clv_low: number | null
+  name: string
+  no_bet: number
+  positive_share: number | null
 }
 export interface ExcludedBout {
   bout_id: string

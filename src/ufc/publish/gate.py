@@ -197,7 +197,13 @@ def build(
         reports_root=reports_root,
         live=live.live_record(outcomes),
         model_vs_market=betting.record(
-            outcomes, {o.bout.bout_id: book.closing(o.bout.bout_id) for o in outcomes}
+            outcomes,
+            {o.bout.bout_id: book.closing(o.bout.bout_id) for o in outcomes},
+            {
+                o.bout.bout_id: book.bet_time(o.bout.bout_id, o.prediction.created_at)
+                for o in outcomes
+                if o.prediction
+            },
         )
         if book
         else betting.unavailable(no_odds),  # type: ignore[arg-type]

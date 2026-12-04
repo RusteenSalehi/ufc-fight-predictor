@@ -413,8 +413,10 @@ def market(live_bouts: list[dict]) -> dict:
     from ufc.publish import live
 
     taken = datetime(2098, 11, 30, 18, 0, tzinfo=UTC)
+    early = datetime(2098, 11, 28, 18, 0, tzinfo=UTC)
     prices = {"wb00000000000000a1": (130, -150), "wb00000000000000a3": (-110, -110)}
-    outcomes, closing = [], {}
+    bet_prices = {"wb00000000000000a1": (150, -170), "wb00000000000000a3": (-105, -115)}
+    outcomes, closing, bet_time = [], {}, {}
     for b in live_bouts:
         if b["status"] not in ("scored", "no_result"):
             continue
@@ -453,7 +455,13 @@ def market(live_bouts: list[dict]) -> dict:
             closing[b["bout_id"]] = betting.Excluded(
                 "stale_snapshot", "synthetic: too old"
             )
-    return betting.record(outcomes, closing)
+        if b["bout_id"] in bet_prices:
+            a, c = bet_prices[b["bout_id"]]
+            p_a, p_b, over = betting.no_vig(a, c)
+            bet_time[b["bout_id"]] = betting.Price(
+                "e", early, taken, a, c, p_a, p_b, over
+            )
+    return betting.record(outcomes, closing, bet_time)
 
 
 def performance(live_bouts: list[dict]) -> Performance:

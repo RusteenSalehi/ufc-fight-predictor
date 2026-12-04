@@ -254,6 +254,254 @@
       "title": "CalibrationRow",
       "type": "object"
     },
+    "Clv": {
+      "additionalProperties": false,
+      "description": "Closing line value of the model's live bets (D76).",
+      "properties": {
+        "bouts": {
+          "items": {
+            "$ref": "#/$defs/ClvBout"
+          },
+          "type": "array"
+        },
+        "exclusions": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "propertyNames": {
+            "enum": [
+              "no_closing_price",
+              "no_bet_time_snapshot",
+              "no_bet_time_price"
+            ]
+          },
+          "type": "object"
+        },
+        "explanation": {
+          "type": "string"
+        },
+        "rule": {
+          "type": "string"
+        },
+        "sample": {
+          "$ref": "#/$defs/ClvSample"
+        },
+        "strategies": {
+          "items": {
+            "$ref": "#/$defs/ClvStrategy"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "explanation",
+        "rule",
+        "sample",
+        "exclusions",
+        "strategies",
+        "bouts"
+      ],
+      "title": "Clv",
+      "type": "object"
+    },
+    "ClvBet": {
+      "additionalProperties": false,
+      "properties": {
+        "clv": {
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "type": "number"
+        },
+        "side": {
+          "enum": [
+            "fighter_a",
+            "fighter_b"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "side",
+        "clv"
+      ],
+      "title": "ClvBet",
+      "type": "object"
+    },
+    "ClvBout": {
+      "additionalProperties": false,
+      "properties": {
+        "bet_time_snapshot_at": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+          "type": "string"
+        },
+        "bets": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ClvBet"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "propertyNames": {
+            "enum": [
+              "model_pick",
+              "model_edge"
+            ]
+          },
+          "type": "object"
+        },
+        "bout_id": {
+          "pattern": "^wb[0-9a-f]{16}$",
+          "type": "string"
+        },
+        "closing_snapshot_at": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+          "type": "string"
+        },
+        "event_date": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "type": "string"
+        },
+        "event_name": {
+          "type": "string"
+        },
+        "fighter_a": {
+          "type": "string"
+        },
+        "fighter_b": {
+          "type": "string"
+        },
+        "p_bet_time_fighter_a": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "p_closing_fighter_a": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "p_model_fighter_a": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "bout_id",
+        "event_name",
+        "event_date",
+        "fighter_a",
+        "fighter_b",
+        "bet_time_snapshot_at",
+        "closing_snapshot_at",
+        "p_model_fighter_a",
+        "p_bet_time_fighter_a",
+        "p_closing_fighter_a",
+        "bets"
+      ],
+      "title": "ClvBout",
+      "type": "object"
+    },
+    "ClvSample": {
+      "additionalProperties": false,
+      "properties": {
+        "bouts": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "settled_live_bouts": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "settled_live_bouts",
+        "bouts"
+      ],
+      "title": "ClvSample",
+      "type": "object"
+    },
+    "ClvStrategy": {
+      "additionalProperties": false,
+      "properties": {
+        "bets": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "key": {
+          "enum": [
+            "model_pick",
+            "model_edge"
+          ],
+          "type": "string"
+        },
+        "mean_clv": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mean_clv_high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mean_clv_low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "no_bet": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "positive_share": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "key",
+        "name",
+        "bets",
+        "no_bet",
+        "mean_clv",
+        "mean_clv_low",
+        "mean_clv_high",
+        "positive_share"
+      ],
+      "title": "ClvStrategy",
+      "type": "object"
+    },
     "Dataset": {
       "additionalProperties": false,
       "properties": {
@@ -1287,6 +1535,9 @@
           },
           "type": "array"
         },
+        "clv": {
+          "$ref": "#/$defs/Clv"
+        },
         "disclaimer": {
           "type": "string"
         },
@@ -1378,7 +1629,8 @@
         "metrics",
         "strategies",
         "bouts",
-        "excluded"
+        "excluded",
+        "clv"
       ],
       "title": "ModelVsMarket",
       "type": "object"

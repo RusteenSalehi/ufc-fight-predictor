@@ -676,6 +676,87 @@ class MarketSample(Strict):
     refunded: int = Field(ge=0)
 
 
+ClvStrategyKey = Literal["model_pick", "model_edge"]
+ClvExclusion = Literal["no_closing_price", "no_bet_time_snapshot", "no_bet_time_price"]
+
+
+class ClvBet(Strict):
+    side: Side
+    clv: float = Field(ge=-1.0, le=1.0)
+
+
+class ClvBout(Strict):
+    bout_id: BoutId
+    event_name: str
+    event_date: IsoDate
+    fighter_a: str
+    fighter_b: str
+    bet_time_snapshot_at: IsoMoment
+    closing_snapshot_at: IsoMoment
+    p_model_fighter_a: Probability
+    p_bet_time_fighter_a: Probability
+    p_closing_fighter_a: Probability
+    bets: dict[ClvStrategyKey, ClvBet | None]
+
+    @model_validator(mode="after")
+    def _sign(self) -> ClvBout:
+        if self.bet_time_snapshot_at > self.closing_snapshot_at:
+            raise ValueError("the bet-time snapshot is after the closing one")
+        move = self.p_closing_fighter_a - self.p_bet_time_fighter_a
+        for bet in self.bets.values():
+            if (
+                bet
+                and abs(bet.clv - (move if bet.side == "fighter_a" else -move)) > 1e-9
+            ):
+                raise ValueError("CLV is not the closing minus bet-time probability")
+        return self
+
+
+class ClvStrategy(Strict):
+    key: ClvStrategyKey
+    name: str
+    bets: int = Field(ge=0)
+    no_bet: int = Field(ge=0)
+    mean_clv: float | None
+    mean_clv_low: float | None
+    mean_clv_high: float | None
+    positive_share: Probability | None
+
+
+class ClvSample(Strict):
+    settled_live_bouts: int = Field(ge=0)
+    bouts: int = Field(ge=0)
+
+
+class Clv(Strict):
+    """Closing line value of the model's live bets (D76)."""
+
+    explanation: str
+    rule: str
+    sample: ClvSample
+    exclusions: dict[ClvExclusion, int]
+    strategies: list[ClvStrategy]
+    bouts: list[ClvBout]
+
+    @model_validator(mode="after")
+    def _consistent(self) -> Clv:
+        s = self.sample
+        if s.bouts != len(self.bouts):
+            raise ValueError("CLV sample count disagrees with the bouts listed")
+        if s.settled_live_bouts != s.bouts + sum(self.exclusions.values()):
+            raise ValueError("every settled live bout is in the CLV sample or excluded")
+        for st in self.strategies:
+            values = [b.bets[st.key].clv for b in self.bouts if b.bets.get(st.key)]
+            if st.bets != len(values) or st.bets + st.no_bet != s.bouts:
+                raise ValueError(f"{st.key}: CLV bet counts are inconsistent")
+            mean = sum(values) / len(values) if values else None
+            if (mean is None) != (st.mean_clv is None) or (
+                mean is not None and abs(mean - st.mean_clv) > 1e-9  # type: ignore[operator]
+            ):
+                raise ValueError(f"{st.key}: mean CLV is not the mean of the bets")
+        return self
+
+
 class ModelVsMarket(Strict):
     """The pre-registered betting simulation on live predictions (D62, D72)."""
 
@@ -692,10 +773,13 @@ class ModelVsMarket(Strict):
     strategies: list[Strategy]
     bouts: list[MarketBout]
     excluded: list[ExcludedBout]
+    clv: Clv
 
     @model_validator(mode="after")
     def _consistent(self) -> ModelVsMarket:
         s = self.sample
+        if self.clv.sample.settled_live_bouts != s.settled_live_bouts:
+            raise ValueError("CLV and the betting record disagree on settled bouts")
         if s.bouts != len(self.bouts) or s.scored + s.refunded != s.bouts:
             raise ValueError("sample counts disagree with the bouts listed")
         if s.settled_live_bouts != s.bouts + len(self.excluded):
