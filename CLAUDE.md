@@ -24,6 +24,7 @@ Key documents:
 
 - **Completed fights:** the Greco1899/scrape_ufc_stats CSV snapshot, pinned to an upstream commit and downloaded into `data/external/greco/` by `uv run python -m ufc.ingest fetch`. `uv run python -m ufc.ingest load` validates it and loads `data/ufc.db`. Everything in `src/ufc/ingest/` exists to serve this (DECISIONS D13 to D22).
 - **Upcoming cards (planned, M5):** English Wikipedia through the MediaWiki API (DECISIONS D16). Treat what it returns as untrusted input.
+- **Completed-event results fallback (D77):** upstream stopped updating after 2026-11-22. The refresh reads results of events the dataset lacks from their Wikipedia pages into `wikipedia_results`, used only to score live predictions and settle the betting record. Never read them in features, training or `bouts`. A disagreement with upstream is settled only by the user, in `src/ufc/publish/result_confirmations.csv`.
 - **ufcstats.com is never requested.** UFCStats URLs inside the dataset are parsed for their IDs only.
 
 ## Repository layout
