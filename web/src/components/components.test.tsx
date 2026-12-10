@@ -100,6 +100,27 @@ describe("LiveRecord", () => {
     expect(within(table).getByText("Lena Moss won")).toBeInTheDocument();
     expect(within(table).getByText("Waiting for results")).toBeInTheDocument();
   });
+
+  test("each settled bout names its result source; a disputed bout is flagged", () => {
+    render(<LiveRecord live={performanceLive.live} />);
+    const table = screen.getByRole("table", {
+      name: "Live predictions and their results",
+    });
+    const row = (name: string) =>
+      within(table)
+        .getAllByRole("row")
+        .find((r) => r.textContent?.includes(name))!;
+    expect(within(row("Lena Moss")).getByText("Dataset")).toBeInTheDocument();
+    expect(within(row("Kim Ash")).getByText("Wikipedia")).toBeInTheDocument();
+    expect(
+      within(row("Eve Hart")).getByText(
+        "Sources disagree; not scored until checked",
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByTestId("result-sources")).toHaveTextContent(
+      "2 from the dataset, 1 from Wikipedia",
+    );
+  });
 });
 
 describe("ModelVsMarket", () => {

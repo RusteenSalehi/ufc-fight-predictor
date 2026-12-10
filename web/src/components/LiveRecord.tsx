@@ -11,6 +11,12 @@ const STATUS_LABELS: Record<LiveBout['status'], string> = {
   no_live_prediction: 'No prediction before the cut-off',
   not_found: 'Result not found in the dataset',
   unlinked: 'Debutant not yet linked to the dataset',
+  disputed: 'Sources disagree; not scored until checked',
+}
+
+const SOURCE_LABELS: Record<NonNullable<LiveBout['result_source']>, string> = {
+  upstream: 'Dataset',
+  wikipedia: 'Wikipedia',
 }
 
 const STATUS_ORDER: LiveBout['status'][] = [
@@ -21,6 +27,7 @@ const STATUS_ORDER: LiveBout['status'][] = [
   'no_live_prediction',
   'not_found',
   'unlinked',
+  'disputed',
 ]
 
 function MetricTiles({ metrics, title }: { metrics: Metrics; title: string }) {
@@ -64,6 +71,7 @@ function BoutsTable({ bouts }: { bouts: LiveBout[] }) {
             <th scope="col" className="px-3 py-2 text-left font-semibold">Bout</th>
             <th scope="col" className="px-3 py-2 text-right font-semibold">Live prediction</th>
             <th scope="col" className="px-3 py-2 text-left font-semibold">Result</th>
+            <th scope="col" className="px-3 py-2 text-left font-semibold">Source</th>
           </tr>
         </thead>
         <tbody>
@@ -86,7 +94,9 @@ function BoutsTable({ bouts }: { bouts: LiveBout[] }) {
                     {b.correct === 1 ? '(pick right)' : b.correct === 0 ? '(pick wrong)' : '(even)'}
                   </span>
                 )}
+                {b.status === 'disputed' && b.detail && <span className="block text-xs text-muted">{b.detail}</span>}
               </td>
+              <td className="px-3 py-2 text-ink-2">{b.result_source ? SOURCE_LABELS[b.result_source] : '—'}</td>
             </tr>
           ))}
         </tbody>
@@ -106,7 +116,7 @@ export function LiveRecord({ live }: { live: LiveRecordData }) {
         <EmptyState title="No live results yet">
           <p data-testid="live-empty">
             Nothing has been scored yet. Predictions published before each event are scored here once the event’s
-            results reach the dataset; until then there is no live track record to report.
+            results are in; until then there is no live track record to report.
             {pending > 0 && ` ${pending} bout${pending === 1 ? ' is' : 's are'} waiting for results.`}
           </p>
         </EmptyState>
@@ -141,6 +151,14 @@ export function LiveRecord({ live }: { live: LiveRecordData }) {
             </div>
           ))}
         </dl>
+      )}
+
+      {(live.result_sources.wikipedia ?? 0) > 0 && (
+        <p className="text-sm text-ink-2" data-testid="result-sources">
+          Result source: {live.result_sources.upstream ?? 0} from the dataset, {live.result_sources.wikipedia} from
+          Wikipedia. Wikipedia results are used only while the dataset does not have the event, and only to score
+          predictions, never as model inputs.
+        </p>
       )}
 
       {live.bouts.length > 0 && <BoutsTable bouts={live.bouts} />}
