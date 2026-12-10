@@ -13,6 +13,7 @@ from ufc.publish.live import (
     Result,
     live_cutoff,
     live_record,
+    load_confirmations,
     score_bout,
     score_live,
 )
@@ -172,6 +173,122 @@ def test_only_past_bouts_with_a_prediction_are_listed():
         date(2026, 11, 22),
     )
     assert [o.bout.bout_id for o in outcomes] == [BOUT.bout_id]
+
+
+# --- Wikipedia results (D77) --------------------------------------------------------
+
+BEHIND = date(2026, 11, 14)  # the dataset's last event is before EVENT
+
+
+def wiki(a=A, b=B, outcome="win", winner=A, event="wp:1"):
+    return Result(
+        None,
+        EVENT,
+        a,
+        b,
+        outcome,
+        winner if outcome == "win" else None,
+        "wikipedia",
+        event,
+    )
+
+
+def score_with(
+    predictions, wikipedia, results=(), last=BEHIND, confirmed=frozenset(), links=None
+):
+    return score_bout(
+        BOUT, predictions, list(results), links or {}, last, wikipedia, confirmed
+    )
+
+
+def test_a_wikipedia_result_scores_while_the_dataset_lacks_the_event():
+    out = score_with([prediction(p_a=0.7)], [wiki(a=B, b=A, winner=B)])
+    assert out.status == "scored" and out.label == 0.0
+    assert out.to_dict()["result_source"] == "wikipedia"
+    assert out.to_dict()["result_bout_id"] is None
+    for outcome in ("draw", "nc"):
+        out = score_with([prediction()], [wiki(outcome=outcome)])
+        assert out.status == "no_result" and out.to_dict()["outcome"] == outcome
+    assert score_with([prediction()], []).status == "pending"
+
+
+def test_the_before_event_rule_still_applies_to_wikipedia_results():
+    late = prediction(created="2026-11-20T10:00:00Z")
+    out = score_with([late], [wiki()])
+    assert out.status == "no_live_prediction" and out.result is None
+
+
+def test_wikipedia_results_of_another_event_are_not_used():
+    outcomes = score_live(
+        [BOUT], [prediction()], [], {}, BEHIND, EVENT, [wiki(event="wp:2")]
+    )
+    assert [o.status for o in outcomes] == ["pending"]
+    outcomes = score_live([BOUT], [prediction()], [], {}, BEHIND, EVENT, [wiki()])
+    assert [o.status for o in outcomes] == ["scored"]
+
+
+def test_an_unlinked_provisional_fighter_matches_by_the_same_reference():
+    p = prediction(b="wp:Newcomer Person")
+    out = score_with([p], [wiki(b="wp:Newcomer Person", winner="wp:Newcomer Person")])
+    assert out.status == "scored" and out.label == 0.0
+    # Linked later: the Wikipedia row resolved to the dataset ID still matches.
+    linked = score_with([p], [wiki(b=B, winner=B)], links={"wp:Newcomer Person": B})
+    assert linked.status == "scored" and linked.label == 0.0
+
+
+def test_once_the_dataset_has_the_event_its_result_is_used():
+    out = score_with([prediction()], [wiki()], [result()], last=EVENT)
+    assert out.status == "scored" and out.to_dict()["result_source"] == "upstream"
+
+
+@pytest.mark.parametrize(
+    ("upstream", "wikipedia"),
+    [
+        (result(winner=A), wiki(winner=B)),
+        (result(winner=A), wiki(outcome="nc")),
+        (result(outcome="draw"), wiki(outcome="nc")),
+        (result(outcome="draw"), wiki(winner=A)),
+    ],
+)
+def test_a_disagreement_is_disputed_until_confirmed(upstream, wikipedia):
+    out = score_with([prediction()], [wikipedia], [upstream], last=EVENT)
+    assert out.status == "disputed" and out.label is None
+    assert "results disagree" in out.detail and "result_confirmations.csv" in out.detail
+    assert out.to_dict()["log_loss"] is None
+    record = live_record([out])
+    assert record["counts"]["disputed"] == 1 and record["metrics"] is None
+    LiveRecord.model_validate(record)
+    confirmed = score_with(
+        [prediction()],
+        [wikipedia],
+        [upstream],
+        last=EVENT,
+        confirmed=frozenset({BOUT.bout_id}),
+    )
+    assert confirmed.status in ("scored", "no_result")
+    assert (
+        confirmed.result is upstream and "confirmed over Wikipedia" in confirmed.detail
+    )
+
+
+def test_confirmations_need_evidence(tmp_path):
+    path = tmp_path / "c.csv"
+    path.write_text(
+        "bout_id,confirmed_on,evidence\nwb1,2026-12-09,UFC.com result page\n"
+    )
+    assert load_confirmations(path) == frozenset({"wb1"})
+    path.write_text("bout_id,confirmed_on,evidence\nwb1,2026-12-09,\n")
+    with pytest.raises(ValueError):
+        load_confirmations(path)
+    assert load_confirmations() == frozenset()  # the committed file starts empty
+
+
+def test_the_record_counts_result_sources():
+    up = score_with([prediction()], [], [result()], last=EVENT)
+    wp = score_with([prediction()], [wiki(outcome="draw")])
+    record = live_record([up, wp])
+    assert record["result_sources"] == {"upstream": 1, "wikipedia": 1}
+    LiveRecord.model_validate(record)
 
 
 # --- the record ---------------------------------------------------------------------

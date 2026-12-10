@@ -273,10 +273,15 @@ export interface LiveRecord {
     no_live_prediction?: number
     not_found?: number
     unlinked?: number
+    disputed?: number
   }
   label: string
   metrics: Metrics | null
   metrics_without_limited_data: Metrics | null
+  result_sources: {
+    upstream?: number
+    wikipedia?: number
+  }
   rules: string[]
 }
 export interface LiveBout {
@@ -297,6 +302,7 @@ export interface LiveBout {
   predicted_at: string | null
   prediction_id: number | null
   result_bout_id: string | null
+  result_source: ('upstream' | 'wikipedia') | null
   status:
     | 'scored'
     | 'no_result'
@@ -305,6 +311,7 @@ export interface LiveBout {
     | 'no_live_prediction'
     | 'not_found'
     | 'unlinked'
+    | 'disputed'
 }
 export interface ModelInfo {
   parent: string | null

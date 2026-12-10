@@ -369,7 +369,12 @@
       "cancelled": 0,
       "no_live_prediction": 0,
       "not_found": 0,
-      "unlinked": 0
+      "unlinked": 0,
+      "disputed": 1
+    },
+    "result_sources": {
+      "upstream": 2,
+      "wikipedia": 1
     },
     "metrics": {
       "n": 2,
@@ -459,6 +464,7 @@
         "p_fighter_a": 0.6,
         "limited_data": false,
         "result_bout_id": "cccccccccccccccc",
+        "result_source": "upstream",
         "outcome": "fighter_a",
         "log_loss": 0.5108,
         "brier": 0.16,
@@ -479,6 +485,7 @@
         "p_fighter_a": 0.45,
         "limited_data": true,
         "result_bout_id": null,
+        "result_source": null,
         "outcome": null,
         "log_loss": null,
         "brier": null,
@@ -499,6 +506,7 @@
         "p_fighter_a": 0.52,
         "limited_data": false,
         "result_bout_id": "dddddddddddddddd",
+        "result_source": "upstream",
         "outcome": "draw",
         "log_loss": null,
         "brier": null,
@@ -518,11 +526,33 @@
         "predicted_at": "2098-11-28T09:00:00Z",
         "p_fighter_a": 0.35,
         "limited_data": false,
-        "result_bout_id": "eeeeeeeeeeeeeeee",
+        "result_bout_id": null,
+        "result_source": "wikipedia",
         "outcome": "fighter_b",
         "log_loss": 0.4308,
         "brier": 0.1225,
         "correct": 1.0
+      },
+      {
+        "bout_id": "wb00000000000000a5",
+        "event_key": "wp:900",
+        "event_name": "Test Fight Night: Past",
+        "event_date": "2098-12-01",
+        "fighter_a": "Eve Hart",
+        "fighter_b": "Liv Shaw",
+        "status": "disputed",
+        "detail": "results disagree (dataset: Eve Hart won; Wikipedia: no contest)",
+        "prediction_id": 11,
+        "model_version": "xgboost-0000aaaa-1111bbbb",
+        "predicted_at": "2098-11-28T09:00:00Z",
+        "p_fighter_a": 0.55,
+        "limited_data": false,
+        "result_bout_id": "ffffffffffffffff",
+        "result_source": "upstream",
+        "outcome": null,
+        "log_loss": null,
+        "brier": null,
+        "correct": null
       }
     ]
   },

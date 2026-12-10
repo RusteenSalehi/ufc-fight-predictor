@@ -103,7 +103,7 @@ def run_explore(args: argparse.Namespace) -> int:
         print(f"Cannot explore: {exc}", file=sys.stderr)
         return 1
     try:
-        bouts, predictions, results, links = live.read_live_inputs(conn)
+        bouts, predictions, results, links, wikipedia = live.read_live_inputs(conn)
         last = dataset_last_event(conn)
         matcher = odds.Matcher(
             odds.read_our_bouts(conn),
@@ -118,7 +118,16 @@ def run_explore(args: argparse.Namespace) -> int:
     finally:
         conn.close()
     day = date.fromisoformat(args.event_date)
-    outcomes = live.score_live(bouts, predictions, results, links, last, date.today())
+    outcomes = live.score_live(
+        bouts,
+        predictions,
+        results,
+        links,
+        last,
+        date.today(),
+        wikipedia,
+        live.load_confirmations(),
+    )
     book = odds.OddsBook.build(snapshots, matcher)
     for line in explore.labeled(explore.report(outcomes, book, day, args.book)):
         print(line)

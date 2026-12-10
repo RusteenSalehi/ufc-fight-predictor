@@ -77,6 +77,7 @@ class PublishResult:
     archived: list[Path] = field(default_factory=list)
     removed: list[Path] = field(default_factory=list)
     live_counts: dict[str, int] = field(default_factory=dict)
+    disputed: list[str] = field(default_factory=list)  # "fighters: detail"
 
 
 def _validated(model: type[BaseModel], raw: Mapping, label: str, problems: list[str]):
@@ -151,7 +152,7 @@ def build(
         dataset=dataset,
     )
     problems = card.validate(record, today, model_inputs)
-    bouts_in, predictions, results, links = live.read_live_inputs(conn)
+    bouts_in, predictions, results, links, wikipedia = live.read_live_inputs(conn)
     last = dataset.get("last_event")
     outcomes = live.score_live(
         bouts_in,
@@ -160,6 +161,8 @@ def build(
         links,
         date.fromisoformat(last) if last else None,
         today,
+        wikipedia,
+        live.load_confirmations(),
     )
     if problems:
         return None, problems, outcomes
@@ -356,12 +359,21 @@ def publish(
     those of ``build``."""
     built, problems, outcomes = build(conn, **kwargs)
     counts = live.live_record(outcomes)["counts"] if outcomes else {}
+    disputed = [
+        f"{o.bout.name_a} vs. {o.bout.name_b} ({o.bout.event_date}, {o.bout.bout_id}): "
+        f"{o.detail}"
+        for o in outcomes
+        if o.status == "disputed"
+    ]
+    for line in disputed:
+        logger.error("RESULT DISAGREEMENT %s", line)
     if built is not None:
         problems = check_archive(root, built.archive)
     if built is None or problems:
         for problem in problems:
             logger.error("not published: %s", problem)
-        return PublishResult(problems=problems, live_counts=counts)
+        return PublishResult(problems=problems, live_counts=counts, disputed=disputed)
     result = write(built, root)
     result.live_counts = counts
+    result.disputed = disputed
     return result

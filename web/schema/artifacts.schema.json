@@ -1010,6 +1010,20 @@
             }
           ]
         },
+        "result_source": {
+          "anyOf": [
+            {
+              "enum": [
+                "upstream",
+                "wikipedia"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "status": {
           "enum": [
             "scored",
@@ -1018,7 +1032,8 @@
             "cancelled",
             "no_live_prediction",
             "not_found",
-            "unlinked"
+            "unlinked",
+            "disputed"
           ],
           "type": "string"
         }
@@ -1038,6 +1053,7 @@
         "p_fighter_a",
         "limited_data",
         "result_bout_id",
+        "result_source",
         "outcome",
         "log_loss",
         "brier",
@@ -1082,7 +1098,8 @@
               "cancelled",
               "no_live_prediction",
               "not_found",
-              "unlinked"
+              "unlinked",
+              "disputed"
             ]
           },
           "type": "object"
@@ -1110,6 +1127,18 @@
             }
           ]
         },
+        "result_sources": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "propertyNames": {
+            "enum": [
+              "upstream",
+              "wikipedia"
+            ]
+          },
+          "type": "object"
+        },
         "rules": {
           "items": {
             "type": "string"
@@ -1121,6 +1150,7 @@
         "label",
         "rules",
         "counts",
+        "result_sources",
         "metrics",
         "metrics_without_limited_data",
         "by_model_version",

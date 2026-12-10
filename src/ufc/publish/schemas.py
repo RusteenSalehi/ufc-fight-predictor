@@ -536,7 +536,9 @@ LiveStatus = Literal[
     "no_live_prediction",
     "not_found",
     "unlinked",
+    "disputed",
 ]
+ResultSource = Literal["upstream", "wikipedia"]
 
 
 class LiveBout(Strict):
@@ -554,6 +556,7 @@ class LiveBout(Strict):
     p_fighter_a: Probability | None
     limited_data: bool | None
     result_bout_id: str | None
+    result_source: ResultSource | None
     outcome: Literal["fighter_a", "fighter_b", "draw", "nc"] | None
     log_loss: float | None
     brier: float | None
@@ -570,6 +573,8 @@ class LiveBout(Strict):
             raise ValueError("a no-result bout is a draw or a no contest")
         if scored and (self.p_fighter_a is None or self.prediction_id is None):
             raise ValueError("a scored bout has its live prediction")
+        if self.status in ("scored", "no_result") and self.result_source is None:
+            raise ValueError("a settled bout names its result source")
         return self
 
 
@@ -577,6 +582,7 @@ class LiveRecord(Strict):
     label: str
     rules: list[str]
     counts: dict[LiveStatus, int]
+    result_sources: dict[ResultSource, int]
     metrics: Metrics | None
     metrics_without_limited_data: Metrics | None
     by_model_version: dict[str, Metrics]
@@ -591,6 +597,12 @@ class LiveRecord(Strict):
             counted[b.status] = counted.get(b.status, 0) + 1
         if counted != self.counts:
             raise ValueError("counts disagree with the bouts listed")
+        sources: dict[str, int] = {s: 0 for s in self.result_sources}
+        for b in self.bouts:
+            if b.status in ("scored", "no_result") and b.result_source:
+                sources[b.result_source] = sources.get(b.result_source, 0) + 1
+        if sources != self.result_sources:
+            raise ValueError("result sources disagree with the bouts listed")
         n = self.counts.get("scored", 0)
         if (self.metrics is None) != (n == 0):
             raise ValueError("metrics exist exactly when a bout is scored")

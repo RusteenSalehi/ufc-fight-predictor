@@ -47,6 +47,11 @@ def print_summary(result: RefreshResult, publish_dir: Path) -> None:
         print(f"Dataset: last event {s.dataset_last_event}; staleness {s.status}")
         for m in s.missing:
             print(f"  missing: {m['name']} ({m['date']}), read: {m['read']}")
+    if result.results is not None:
+        for page, n in result.results.read.items():
+            print(f"Wikipedia results (scoring only): {page}: {n} bout(s)")
+        for page, error in result.results.errors.items():
+            print(f"  RESULTS NOT READ {page}: {error}")
     if result.backfill is not None:
         print(
             f"Attribute backfill: {result.backfill.fields_written} field(s) from "
@@ -77,6 +82,8 @@ def print_summary(result: RefreshResult, publish_dir: Path) -> None:
     if result.live_counts:
         counts = ", ".join(f"{k} {v}" for k, v in result.live_counts.items() if v)
         print(f"Live record: {counts}")
+    for line in result.disputed:
+        print(f"!!! RESULT DISAGREEMENT, not scored until confirmed: {line}")
 
     path = publish_dir / gate.PUBLIC / gate.UPCOMING_FILE
     if not path.exists():

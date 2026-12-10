@@ -490,6 +490,107 @@ def test_live_predictions_are_scored_when_results_reach_the_dataset(world, leagu
     assert not (world["publish"] / PUBLIC / "bouts" / f"{pair_1}.json").exists()
 
 
+def result_row(a, b, connector, method, rnd="3", time="5:00"):
+    return (
+        f"{{{{MMAevent bout\n|Lightweight\n|{a}\n|{connector}\n|{b}\n"
+        f"|{method}\n|{rnd}\n|{time}\n|\n}}}}\n"
+    )
+
+
+def test_wikipedia_results_score_while_the_dataset_lacks_the_event(
+    world, league, monkeypatch
+):
+    """D77 end to end: the card's own page after the event scores the live
+    predictions; the dataset and the feature tables are untouched; once the
+    dataset has the event, a disagreement is flagged and not scored until
+    confirmed."""
+    from ufc.features.data import load_feature_data
+    from ufc.publish import live
+
+    run(world)  # 2026-11-17: predictions for UFC Test 1 (2026-11-21)
+    f, n = world["names"]["f"], world["names"]
+    bouts = {
+        (r["name_a"], r["name_b"]): r["bout_id"]
+        for r in query(
+            world,
+            """SELECT b.* FROM upcoming_bouts b JOIN upcoming_events e USING (event_key)
+            WHERE e.page_title = 'UFC Test 1'""",
+        )
+    }
+    pair_1 = bouts[(f[1], f[2])]
+    pair_2 = bouts[(n["no_height"], f[4])]
+    newcomer = bouts[(f[5], "Newcomer Person")]
+    last = bouts[(n["has_height"], f[8])]
+    world["pages"].pages["UFC Test 1"] = card(
+        result_row(f[2], f"[[{f[1]}]]", "def.", "Disqualification (knee)", "2", "1:10"),
+        result_row(f"[[{n['no_height']}]]", f[4], "vs.", "Draw (split)"),
+        result_row(f[5], "[[Newcomer Person]]", "vs.", "No Contest (eye poke)", "1"),
+        result_row(f"[[{n['has_height']}]]", f[8], "def.", "KO (punch)", "1", "2:01"),
+        bout_template(f[6], "TBD"),
+    )
+    conn = connect(world["db"])
+    before = load_feature_data(conn).bouts
+    n_bouts = conn.execute("SELECT count(*) FROM bouts").fetchone()[0]
+    conn.close()
+
+    result, _ = run(world, "2026-11-25T12:00:00Z", today=date(2026, 11, 25))
+    assert result.ok, (result.publish_problems, result.results)
+    assert result.results.read == {"UFC Test 1": 4}
+    live_out = read(world, "public", "performance.json")["live"]
+    by_id = {b["bout_id"]: b for b in live_out["bouts"]}
+    assert by_id[pair_1]["status"] == "scored"
+    assert by_id[pair_1]["outcome"] == "fighter_b"  # the DQ winner, listed first
+    assert by_id[pair_2]["outcome"] == "draw" and by_id[newcomer]["outcome"] == "nc"
+    assert by_id[last]["outcome"] == "fighter_a"
+    assert {b["result_source"] for b in by_id.values()} == {"wikipedia"}
+    assert live_out["result_sources"] == {"upstream": 0, "wikipedia": 4}
+    stored = query(
+        world,
+        "SELECT method, end_round, end_time FROM wikipedia_results WHERE name_first = ?",
+        f[2],
+    )
+    assert tuple(stored[0]) == ("Disqualification (knee)", 2, "1:10")
+
+    # Nothing reached the dataset or the features.
+    conn = connect(world["db"])
+    assert conn.execute("SELECT count(*) FROM bouts").fetchone()[0] == n_bouts
+    assert load_feature_data(conn).bouts == before
+    conn.close()
+
+    # Upstream catches up and disagrees on pair 1: flagged, not scored.
+    add_results(
+        world,
+        {
+            pair_1: ("a", False),
+            pair_2: ("draw", False),
+            newcomer: ("skip", False),
+            last: ("a", True),
+        },
+    )
+    result, _ = run(world, "2026-11-26T12:00:00Z", today=date(2026, 11, 26))
+    assert not result.ok and len(result.disputed) == 1 and pair_1 in result.disputed[0]
+    assert query(
+        world, "SELECT 1 FROM refresh_log WHERE message LIKE 'RESULT DISAGREEMENT%'"
+    )
+    live_out = read(world, "public", "performance.json")["live"]
+    by_id = {b["bout_id"]: b for b in live_out["bouts"]}
+    assert by_id[pair_1]["status"] == "disputed" and by_id[pair_1]["log_loss"] is None
+    assert by_id[last]["status"] == "scored"
+    assert by_id[last]["result_source"] == "upstream"
+
+    # The user confirms the dataset's result.
+    monkeypatch.setattr(live, "load_confirmations", lambda: frozenset({pair_1}))
+    result, _ = run(world, "2026-11-26T13:00:00Z", today=date(2026, 11, 26))
+    assert result.ok and not result.disputed
+    by_id = {
+        b["bout_id"]: b
+        for b in read(world, "public", "performance.json")["live"]["bouts"]
+    }
+    assert by_id[pair_1]["status"] == "scored"
+    assert by_id[pair_1]["outcome"] == "fighter_a"
+    assert by_id[pair_1]["result_source"] == "upstream"
+
+
 def test_market_fields_and_the_model_vs_market_record_from_stored_odds(world, league):
     """Synthetic odds snapshots through a whole refresh (M12, D72)."""
     from datetime import UTC, datetime

@@ -369,7 +369,12 @@
       "cancelled": 0,
       "no_live_prediction": 0,
       "not_found": 0,
-      "unlinked": 0
+      "unlinked": 0,
+      "disputed": 0
+    },
+    "result_sources": {
+      "upstream": 0,
+      "wikipedia": 0
     },
     "metrics": null,
     "metrics_without_limited_data": null,

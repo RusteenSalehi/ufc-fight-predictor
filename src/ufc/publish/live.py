@@ -21,6 +21,13 @@ event date is today or earlier:
    person can check); a provisional fighter never linked is "unlinked".
 3. **Outcomes.** A win is scored with the live prediction's calibrated
    probability. A draw or no contest is "no result": counted, not scored.
+4. **Wikipedia fallback (D77).** While the dataset does not have the event,
+   a result read from the event's Wikipedia page (``ufc.predict.results``)
+   is used instead, matched by the same fighter references. Each outcome
+   records its source. Once the dataset has the event, its result is used;
+   if a stored Wikipedia result disagrees on the winner or on draw/no
+   contest, the bout is "disputed" and not scored until a person confirms
+   the upstream result in ``result_confirmations.csv``.
 
 Metrics use ``ufc.models.metrics``, the functions behind the backtest's
 numbers, so the two are computed the same way; they are never pooled.
@@ -28,11 +35,14 @@ numbers, so the two are computed the same way; they are never pooled.
 
 from __future__ import annotations
 
+import csv
 import sqlite3
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, time, timedelta
+from importlib import resources
+from pathlib import Path
 
 import numpy as np
 
@@ -51,7 +61,9 @@ STATUSES = (
     "no_live_prediction",
     "not_found",
     "unlinked",
+    "disputed",
 )
+SOURCES = ("upstream", "wikipedia")
 
 RULES = [
     (
@@ -66,8 +78,19 @@ RULES = [
         "before the cut-off is not scored."
     ),
     (
-        "Results come from the dataset only: the completed bout between the same "
+        "Results come from the dataset: the completed bout between the same "
         "two fighters (by dataset ID) on the event date."
+    ),
+    (
+        "While the dataset does not have the event (upstream stopped updating "
+        "after 2026-11-22), the result is read from the event's Wikipedia page, "
+        "matched by the same fighters. Each bout names its result source. "
+        "Wikipedia results are used for scoring only, never for model inputs."
+    ),
+    (
+        "Once the dataset has the event, its result is used. If it disagrees "
+        "with Wikipedia on the winner or on draw/no contest, the bout is "
+        "disputed and not scored until a person confirms the dataset's result."
     ),
     "Draws and no contests are counted as no result and not scored.",
     "Live results are never pooled with backtest results.",
@@ -111,12 +134,14 @@ class CardBout:
 
 @dataclass(frozen=True, slots=True)
 class Result:
-    bout_id: str
+    bout_id: str | None  # the dataset's bout; None for a Wikipedia result
     date: date
-    fighter_a_id: str
+    fighter_a_id: str  # a fighter ref (provisional allowed) for a Wikipedia result
     fighter_b_id: str
     result: str  # win, draw, nc
     winner_id: str | None
+    source: str = "upstream"
+    event_key: str | None = None  # Wikipedia results only
 
 
 @dataclass(frozen=True, slots=True)
@@ -155,6 +180,7 @@ class LiveOutcome:
             "p_fighter_a": p.p_fighter_a if p else None,
             "limited_data": p.limited_data if p else None,
             "result_bout_id": self.result.bout_id if self.result else None,
+            "result_source": self.result.source if self.result else None,
             "outcome": outcome,
             "log_loss": float(metrics.bout_log_loss(pa, y)[0]) if scored else None,
             "brier": float(metrics.bout_brier(pa, y)[0]) if scored else None,
@@ -168,10 +194,13 @@ def score_bout(
     results_on_date: Sequence[Result],
     links: Mapping[str, str | None],
     dataset_last_event: date | None,
+    wikipedia: Sequence[Result] = (),
+    confirmed: frozenset[str] = frozenset(),
 ) -> LiveOutcome:
     """One bout's live status. ``predictions`` are every prediction ever
     made for it; ``results_on_date`` the dataset's completed bouts on its
-    event date."""
+    event date; ``wikipedia`` the Wikipedia results of its event;
+    ``confirmed`` the bouts whose disagreement a person has settled."""
     cutoff = live_cutoff(bout.event_date)
     before = [p for p in predictions if p.created_at < cutoff]
     if not before:
@@ -186,8 +215,18 @@ def score_bout(
             f"off the card before the cut-off ({chosen.superseded_reason})",
             chosen,
         )
+
+    def key(ref: str | None) -> str | None:
+        return dataset_id(ref, links) or ref
+
+    pair = {key(chosen.fighter_a_ref), key(chosen.fighter_b_ref)}
+    wiki = [r for r in wikipedia if {key(r.fighter_a_id), key(r.fighter_b_id)} == pair]
     if dataset_last_event is None or dataset_last_event < bout.event_date:
-        return LiveOutcome(bout, "pending", "results not in the dataset yet", chosen)
+        if len(wiki) == 1:
+            return _outcome(bout, chosen, wiki[0], key(chosen.fighter_a_ref), key)
+        return LiveOutcome(
+            bout, "pending", "results not in the dataset or on Wikipedia yet", chosen
+        )
     a_id = dataset_id(chosen.fighter_a_ref, links)
     b_id = dataset_id(chosen.fighter_b_ref, links)
     if a_id is None or b_id is None:
@@ -206,10 +245,39 @@ def score_bout(
         )
         return LiveOutcome(bout, "not_found", detail, chosen)
     (match,) = matches
+    other = wiki[0] if len(wiki) == 1 else None
+    if other is not None and (
+        other.result != match.result
+        or (match.result == "win" and key(other.winner_id) != match.winner_id)
+    ):
+        names = {a_id: bout.name_a, b_id: bout.name_b}
+        said = f"dataset: {_said(match, names, key)}; Wikipedia: {_said(other, names, key)}"
+        if bout.bout_id not in confirmed:
+            return LiveOutcome(
+                bout,
+                "disputed",
+                f"results disagree ({said}); confirm the dataset's result in "
+                "result_confirmations.csv",
+                chosen,
+                match,
+            )
+        return _outcome(
+            bout, chosen, match, a_id, key, f"confirmed over Wikipedia ({said})"
+        )
+    return _outcome(bout, chosen, match, a_id, key)
+
+
+def _said(r: Result, names: Mapping[str, str], key) -> str:
+    if r.result != "win":
+        return {"draw": "draw", "nc": "no contest"}[r.result]
+    return f"{names.get(key(r.winner_id), r.winner_id)} won"
+
+
+def _outcome(bout, chosen, match: Result, a_key, key, detail=None) -> LiveOutcome:
     if match.result != "win" or match.winner_id is None:
-        return LiveOutcome(bout, "no_result", match.result, chosen, match)
-    label = 1.0 if match.winner_id == a_id else 0.0
-    return LiveOutcome(bout, "scored", None, chosen, match, label)
+        return LiveOutcome(bout, "no_result", detail or match.result, chosen, match)
+    label = 1.0 if key(match.winner_id) == a_key else 0.0
+    return LiveOutcome(bout, "scored", detail, chosen, match, label)
 
 
 def score_live(
@@ -219,9 +287,14 @@ def score_live(
     links: Mapping[str, str | None],
     dataset_last_event: date | None,
     today: date,
+    wikipedia: Iterable[Result] = (),
+    confirmed: frozenset[str] = frozenset(),
 ) -> list[LiveOutcome]:
     """Every bout with a prediction whose event date is ``today`` or earlier,
     in event-date and bout order."""
+    by_event: dict[str | None, list[Result]] = defaultdict(list)
+    for r in wikipedia:
+        by_event[r.event_key].append(r)
     by_bout: dict[str, list[PredictionRow]] = defaultdict(list)
     for p in predictions:
         by_bout[p.bout_id].append(p)
@@ -239,6 +312,8 @@ def score_live(
                 by_date.get(bout.event_date, []),
                 links,
                 dataset_last_event,
+                by_event.get(bout.event_key, []),
+                confirmed,
             )
         )
     return out
@@ -265,6 +340,14 @@ def live_record(outcomes: Sequence[LiveOutcome]) -> dict:
         "label": "Live: published before the event, scored after it",
         "rules": RULES,
         "counts": {s: counts.get(s, 0) for s in STATUSES},
+        "result_sources": {
+            source: sum(
+                1
+                for o in outcomes
+                if o.status in ("scored", "no_result") and o.result.source == source  # type: ignore[union-attr]
+            )
+            for source in SOURCES
+        },
         "metrics": _metrics(scored),
         "metrics_without_limited_data": _metrics(
             [o for o in scored if not o.prediction.limited_data]  # type: ignore[union-attr]
@@ -289,9 +372,16 @@ def _moment(value: str | None) -> datetime | None:
 
 def read_live_inputs(
     conn: sqlite3.Connection,
-) -> tuple[list[CardBout], list[PredictionRow], list[Result], dict[str, str | None]]:
-    """Card bouts, every prediction, completed results on the card dates, and
-    provisional fighters' links. ``conn`` returns ``sqlite3.Row`` rows."""
+) -> tuple[
+    list[CardBout],
+    list[PredictionRow],
+    list[Result],
+    dict[str, str | None],
+    list[Result],
+]:
+    """Card bouts, every prediction, completed results on the card dates,
+    provisional fighters' links, and Wikipedia results with both fighters
+    resolved. ``conn`` returns ``sqlite3.Row`` rows."""
     bouts = [
         CardBout(
             r["bout_id"],
@@ -354,4 +444,42 @@ def read_live_inputs(
             "SELECT provisional_id, fighter_id FROM provisional_fighters"
         )
     }
-    return bouts, predictions, results, links
+    wikipedia = [
+        Result(
+            None,
+            date.fromisoformat(r["date"]),
+            r["ref_first"],
+            r["ref_second"],
+            r["result"],
+            r["ref_first"] if r["result"] == "win" else None,
+            "wikipedia",
+            r["event_key"],
+        )
+        for r in conn.execute(
+            """
+            SELECT w.*, e.date FROM wikipedia_results w JOIN upcoming_events e
+            USING (event_key)
+            WHERE w.ref_first IS NOT NULL AND w.ref_second IS NOT NULL
+            """
+        )
+    ]
+    return bouts, predictions, results, links, wikipedia
+
+
+CONFIRMATIONS_FILE = "result_confirmations.csv"
+
+
+def load_confirmations(path: Path | None = None) -> frozenset[str]:
+    """Bout IDs whose upstream/Wikipedia disagreement a person has checked
+    and settled in favor of upstream. Every row needs its evidence."""
+    if path is None:
+        path = Path(str(resources.files("ufc.publish").joinpath(CONFIRMATIONS_FILE)))
+    with path.open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    for row in rows:
+        if (
+            not (row.get("bout_id") or "").strip()
+            or not (row.get("evidence") or "").strip()
+        ):
+            raise ValueError(f"{path}: every confirmation needs a bout_id and evidence")
+    return frozenset(row["bout_id"].strip() for row in rows)

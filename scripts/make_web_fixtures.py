@@ -387,17 +387,6 @@ def calibration(ns: list[int]) -> list[dict]:
     return rows
 
 
-STATUSES = [
-    "scored",
-    "no_result",
-    "pending",
-    "cancelled",
-    "no_live_prediction",
-    "not_found",
-    "unlinked",
-]
-
-
 def unavailable(reason: str) -> dict:
     from ufc.odds import betting
 
@@ -478,6 +467,8 @@ def performance(live_bouts: list[dict]) -> Performance:
         }
         for i, y in enumerate(range(2093, 2099))
     ]
+    from ufc.publish.live import STATUSES
+
     counts = {s: sum(1 for b in live_bouts if b["status"] == s) for s in STATUSES}
     scored = [b for b in live_bouts if b["status"] == "scored"]
     n = len(scored)
@@ -533,6 +524,15 @@ def performance(live_bouts: list[dict]) -> Performance:
             "label": "Live: synthetic",
             "rules": ["Synthetic rule one.", "Synthetic rule two."],
             "counts": counts,
+            "result_sources": {
+                source: sum(
+                    1
+                    for b in live_bouts
+                    if b["status"] in ("scored", "no_result")
+                    and b["result_source"] == source
+                )
+                for source in ("upstream", "wikipedia")
+            },
             "metrics": metrics(n, 0.6, 0.21, 1.0) if n else None,
             "metrics_without_limited_data": metrics(n, 0.6, 0.21, 1.0) if n else None,
             "by_model_version": {MODEL: metrics(n, 0.6, 0.21, 1.0)} if n else {},
@@ -562,6 +562,7 @@ def live_bout(bout_id: str, status: str, **kw) -> dict:
         "p_fighter_a": None,
         "limited_data": None,
         "result_bout_id": None,
+        "result_source": None,
         "outcome": None,
         "log_loss": None,
         "brier": None,
@@ -591,6 +592,7 @@ def main(out: Path = OUT) -> None:
         p_fighter_a=0.6,
         limited_data=False,
         result_bout_id="cccccccccccccccc",
+        result_source="upstream",
         outcome="fighter_a",
         log_loss=0.5108,
         brier=0.16,
@@ -618,6 +620,7 @@ def main(out: Path = OUT) -> None:
         p_fighter_a=0.52,
         limited_data=False,
         result_bout_id="dddddddddddddddd",
+        result_source="upstream",
         outcome="draw",
     )
     unpriced = live_bout(
@@ -630,13 +633,30 @@ def main(out: Path = OUT) -> None:
         predicted_at="2098-11-28T09:00:00Z",
         p_fighter_a=0.35,
         limited_data=False,
-        result_bout_id="eeeeeeeeeeeeeeee",
+        result_source="wikipedia",
         outcome="fighter_b",
         log_loss=0.4308,
         brier=0.1225,
         correct=1.0,
     )
-    write(performance([scored, pending, draw, unpriced]), out / "performance-live.json")
+    disputed = live_bout(
+        "wb00000000000000a5",
+        "disputed",
+        fighter_a="Eve Hart",
+        fighter_b="Liv Shaw",
+        detail="results disagree (dataset: Eve Hart won; Wikipedia: no contest)",
+        prediction_id=11,
+        model_version=MODEL,
+        predicted_at="2098-11-28T09:00:00Z",
+        p_fighter_a=0.55,
+        limited_data=False,
+        result_bout_id="ffffffffffffffff",
+        result_source="upstream",
+    )
+    write(
+        performance([scored, pending, draw, unpriced, disputed]),
+        out / "performance-live.json",
+    )
 
 
 if __name__ == "__main__":

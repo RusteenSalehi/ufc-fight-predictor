@@ -10,7 +10,9 @@ Order and failure handling (D50):
    if that fails, stop before any card is applied. Then each event's card is
    applied, or, if its page is missing, unreadable or implausible, left
    exactly as it was, with the failure logged.
-3. Check staleness against completed events after the dataset's last one.
+3. Check staleness against completed events after the dataset's last one,
+   and read results of stored past events the dataset lacks, for scoring
+   live predictions only (``ufc.predict.results``, D77).
 4. Fill missing height, reach and date of birth from linked articles.
 5. Predict every resolved bout with the approved model; if no model is
    approved, skip predictions.
@@ -51,6 +53,7 @@ from ufc.predict.cards_db import (
 )
 from ufc.predict.predict import PredictionSummary, feature_store, predict_upcoming
 from ufc.predict.resolve import check_provisional, cited_profiles, resolve_bout
+from ufc.predict.results import ResultsFetch, fetch_results
 from ufc.predict.staleness import Staleness, check_staleness, dataset_last_event
 from ufc.predict.wikipedia import (
     CARD_MAX_AGE_S,
@@ -82,6 +85,8 @@ class RefreshResult:
     archived: list[Path] = field(default_factory=list)
     linked: list[tuple[str, str]] = field(default_factory=list)
     live_counts: dict[str, int] = field(default_factory=dict)
+    results: ResultsFetch | None = None
+    disputed: list[str] = field(default_factory=list)
     requests: int = 0
 
 
@@ -234,6 +239,11 @@ def refresh(
                 f"dataset is {result.staleness.status}: {result.staleness.missing}",
             )
 
+    # Results of past events the dataset lacks, for live scoring only.
+    result.results = fetch_results(
+        conn, client, resolver, result.staleness.dataset_last_event, today, now
+    )
+
     # 4. Attribute backfill for fighters on upcoming cards.
     data = load_feature_data(conn)
     wanted: dict[str, str] = {}
@@ -316,7 +326,10 @@ def refresh(
     result.publish_problems = published.problems
     result.archived = published.archived
     result.live_counts = published.live_counts
+    result.disputed = published.disputed
     with conn:
+        for line in published.disputed:
+            log(conn, now, "error", f"RESULT DISAGREEMENT {line}")
         if published.problems:
             log(
                 conn,
@@ -333,6 +346,11 @@ def refresh(
                 f"published {len(published.written)} file(s), "
                 f"archived {len(published.archived)} snapshot(s)",
             )
-    result.ok = not result.event_errors and not result.publish_problems
+    result.ok = (
+        not result.event_errors
+        and not result.publish_problems
+        and not result.disputed
+        and not result.results.errors
+    )
     result.requests = client.requests_made
     return result
