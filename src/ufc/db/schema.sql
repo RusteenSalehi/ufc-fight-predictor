@@ -225,6 +225,26 @@ CREATE TABLE IF NOT EXISTS attribute_backfill (
     PRIMARY KEY (fighter_ref, field)
 );
 
+-- Results of completed card bouts read from the event's Wikipedia page, used
+-- only to score live predictions and settle the betting record while the
+-- dataset lacks the event (D77). No feature or model reads this table, and
+-- nothing here is ever written to bouts. A win lists the winner first.
+CREATE TABLE IF NOT EXISTS wikipedia_results (
+    event_key   TEXT NOT NULL REFERENCES upcoming_events (event_key),
+    card_order  INTEGER NOT NULL,
+    name_first  TEXT NOT NULL,
+    name_second TEXT NOT NULL,
+    ref_first   TEXT,  -- fighter ref by the card rules (D49); NULL if unresolved
+    ref_second  TEXT,
+    result      TEXT NOT NULL CHECK (result IN ('win', 'draw', 'nc')),
+    method      TEXT NOT NULL,
+    end_round   INTEGER,
+    end_time    TEXT,
+    revid       INTEGER,
+    fetched_at  TEXT NOT NULL,
+    PRIMARY KEY (event_key, card_order)
+);
+
 -- Predictions for upcoming bouts. A row is never changed except to set
 -- superseded_at once: when its bout is cancelled or becomes unresolved, or a
 -- newer prediction replaces it (different model or different inputs). At

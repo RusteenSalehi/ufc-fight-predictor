@@ -114,6 +114,8 @@ class CardBout:
     connector: str  # "vs." (not yet fought, draw or no contest) or "def."
     result: str  # method text; empty for a bout not yet fought
     is_title_bout: bool
+    end_round: str = ""  # as written; empty for a bout not yet fought
+    end_time: str = ""
 
     @property
     def completed(self) -> bool:
@@ -226,7 +228,7 @@ def parse_card(wikitext: str) -> Card:
         template = all_bouts[b_i]
         b_i += 1
         values = list(template.positional) + [""] * 8
-        weight_raw, a_cell, connector, b_cell, method = values[:5]
+        weight_raw, a_cell, connector, b_cell, method, end_round, end_time = values[:7]
         notes = values[7]
         connector = plain(connector).casefold()
         if connector not in ("vs.", "vs", "def.", "def"):
@@ -247,6 +249,8 @@ def parse_card(wikitext: str) -> Card:
                     re.search(r"\bchampionship\b", plain(notes), re.IGNORECASE)
                     and re.search(r"\bfor the\b", plain(notes), re.IGNORECASE)
                 ),
+                end_round=plain(end_round),
+                end_time=plain(end_time),
             )
         )
     announced_text = section(text, "Announced bouts") or ""
