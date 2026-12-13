@@ -20,7 +20,7 @@ from ufc.features.build import build_features, build_meta
 from ufc.features.config import FeatureConfig
 from ufc.features.data import FighterAttrs
 from ufc.features.matchup import FEATURE_NAMES, LEVEL_NAMES, build_matchup
-from ufc.ingest.identity import FighterResolver, Profile
+from ufc.ingest.identity import FighterResolver, Override, Profile
 from ufc.models import registry
 from ufc.models.calibrate import PLATT
 from ufc.models.design import FeatureSpec
@@ -496,3 +496,68 @@ def test_a_debutant_whose_article_cites_a_dataset_profile_is_not_predicted(
     )
     event = published(world)["events"][0]
     assert any(u["fighter_a"]["name"] == f[5] for u in event["unresolved_bouts"])
+
+
+def test_a_possible_veteran_is_listed_and_labeled_but_never_linked(world, league):
+    # A dataset lightweight, written on the card with an extra first name.
+    near = {"Featherweight", "Lightweight", "Welterweight"}
+    fighters = league.dataset.fighters
+    k = next(
+        i
+        for i in range(20, len(fighters))
+        if any(
+            b.weight_class in near
+            and fighters[i].fighter_id in (b.fighter_a_id, b.fighter_b_id)
+            for b in league.dataset.bouts
+        )
+    )
+    veteran, f = fighters[k], world["names"]["f"]
+    world["pages"].pages["UFC Test 2"] += card(
+        bout_template(f"Carlos {veteran.name}", f[15])
+    ).replace("==Fight card==\n{{MMAevent}}\n", "")
+    result, bouts = run(world)
+    pid = f"wpname:carlos {veteran.name.lower()}"
+    (found,) = [v for v in result.possible_veterans if v.provisional_id == pid]
+    assert (veteran.fighter_id, veteran.name) in found.candidates
+    assert not any(
+        v.provisional_id == "wp:Newcomer Person" for v in result.possible_veterans
+    )
+    row = next(b for b in bouts if b["fighter_a_ref"] == pid)
+    assert (
+        query(
+            world,
+            "SELECT fighter_id FROM provisional_fighters WHERE provisional_id = ?",
+            pid,
+        )[0][0]
+        is None
+    )
+    (old,) = query(world, "SELECT * FROM predictions WHERE bout_id = ?", row["bout_id"])
+    assert any(
+        r.startswith(
+            f"identity unconfirmed: Carlos {veteran.name} may be {veteran.name}"
+        )
+        for r in json.loads(old["limited_reasons_json"])
+    )
+
+    # A person confirms him with an override: linked, and the prediction made
+    # with the wrong identity stays in the record, its values untouched.
+    world["resolver"] = FighterResolver(
+        [Profile(x.fighter_id, (x.name,), 155) for x in fighters],
+        [Override(f"Carlos {veteran.name}", None, veteran.fighter_id, "checked")],
+    )
+    result, bouts = run(world, now=LATER)
+    assert not any(v.provisional_id == pid for v in result.possible_veterans)
+    assert (
+        query(
+            world,
+            "SELECT fighter_id FROM provisional_fighters WHERE provisional_id = ?",
+            pid,
+        )[0][0]
+        == veteran.fighter_id
+    )
+    kept = query(
+        world, "SELECT * FROM predictions WHERE prediction_id = ?", old["prediction_id"]
+    )[0]
+    unchanged = [c for c in old.keys() if not c.startswith("superseded")]  # noqa: SIM118 (sqlite3.Row iterates values)
+    assert [kept[c] for c in unchanged] == [old[c] for c in unchanged]
+    assert kept["superseded_reason"] == "inputs changed"  # D53: a newer row replaces it

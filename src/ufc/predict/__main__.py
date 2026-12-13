@@ -67,6 +67,12 @@ def print_summary(result: RefreshResult, publish_dir: Path) -> None:
         )
     for provisional, fighter_id in result.linked:
         print(f"Linked {provisional} to dataset fighter {fighter_id}")
+    if result.possible_veterans:
+        print("Possible veterans: confirm or add an override")
+        for v in result.possible_veterans:
+            print(f"  {v.name} ({v.provisional_id}; {', '.join(v.weight_classes)}):")
+            for fighter_id, name in v.candidates:
+                print(f"    {name} {fighter_id}")
     if result.published:
         print(f"Published: {result.published.parent}")
         if result.archived:

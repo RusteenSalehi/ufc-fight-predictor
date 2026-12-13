@@ -37,6 +37,7 @@ from ufc.predict.backfill import FIELDS, attribute_sources
 from ufc.predict.cards_db import supersede
 from ufc.predict.explain import explain_bout
 from ufc.predict.staleness import Staleness
+from ufc.predict.veterans import PossibleVeteran
 
 ATTRIBUTE_LABELS = {
     "height_cm": "height",
@@ -120,8 +121,11 @@ def predict_upcoming(
     staleness: Staleness,
     today: date,
     now: str,
+    unconfirmed: Mapping[str, PossibleVeteran] = {},
 ) -> PredictionSummary:
-    """Predict every resolved, scheduled bout of every event after ``today``."""
+    """Predict every resolved, scheduled bout of every event after ``today``.
+    A fighter ref in ``unconfirmed`` may be a veteran under another name (D78)
+    and labels the bout."""
     names = candidate.spec.names
     summary = PredictionSummary()
     bouts = conn.execute(
@@ -154,6 +158,12 @@ def predict_upcoming(
             (store.fighters.get(a_ref), store.fighters.get(b_ref)),
             stale,
         )
+        for ref, name in ((a_ref, bout["name_a"]), (b_ref, bout["name_b"])):
+            if ref in unconfirmed:
+                maybe = ", ".join(n for _, n in unconfirmed[ref].candidates)
+                reasons.append(
+                    f"identity unconfirmed: {name} may be {maybe} in the dataset"
+                )
         inputs = {
             "model_version": version,
             "fighter_a_ref": a_ref,

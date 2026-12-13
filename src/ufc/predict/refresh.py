@@ -55,6 +55,7 @@ from ufc.predict.predict import PredictionSummary, feature_store, predict_upcomi
 from ufc.predict.resolve import check_provisional, cited_profiles, resolve_bout
 from ufc.predict.results import ResultsFetch, fetch_results
 from ufc.predict.staleness import Staleness, check_staleness, dataset_last_event
+from ufc.predict.veterans import PossibleVeteran, check_provisionals, load_dismissals
 from ufc.predict.wikipedia import (
     CARD_MAX_AGE_S,
     PROFILE_MAX_AGE_S,
@@ -87,6 +88,7 @@ class RefreshResult:
     live_counts: dict[str, int] = field(default_factory=dict)
     results: ResultsFetch | None = None
     disputed: list[str] = field(default_factory=list)
+    possible_veterans: list[PossibleVeteran] = field(default_factory=list)
     requests: int = 0
 
 
@@ -225,6 +227,8 @@ def refresh(
             result.event_errors[page_title] = change.reason or "card not applied"
     with conn:
         retire_events(conn, listed_keys, today, now)
+    # Provisional fighters who may be veterans under another spelling (D78).
+    result.possible_veterans = check_provisionals(conn, load_dismissals())
 
     # 3. Staleness.
     result.staleness = check_staleness(
@@ -288,6 +292,7 @@ def refresh(
                 result.staleness,
                 today,
                 now,
+                unconfirmed={v.provisional_id: v for v in result.possible_veterans},
             )
         spec_names = list(candidate.spec.names)
         model_record = {
