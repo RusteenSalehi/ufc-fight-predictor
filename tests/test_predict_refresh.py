@@ -561,3 +561,22 @@ def test_a_possible_veteran_is_listed_and_labeled_but_never_linked(world, league
     unchanged = [c for c in old.keys() if not c.startswith("superseded")]  # noqa: SIM118 (sqlite3.Row iterates values)
     assert [kept[c] for c in unchanged] == [old[c] for c in unchanged]
     assert kept["superseded_reason"] == "inputs changed"  # D53: a newer row replaces it
+
+
+def test_a_past_card_fighter_linked_this_run_is_not_listed(world, league):
+    f, fighters = world["names"]["f"], league.dataset.fighters
+    veteran = fighters[20]
+    world["pages"].pages["UFC Test 1"] += card(
+        bout_template(f"Carlos {veteran.name}", f[15], weight="Catch Weight")
+    ).replace("==Fight card==\n{{MMAevent}}\n", "")
+    pid = f"wpname:carlos {veteran.name.lower()}"
+    result, _ = run(world)
+    assert any(v.provisional_id == pid for v in result.possible_veterans)
+    # After the card's date, step 6 links him once an override exists.
+    world["resolver"] = FighterResolver(
+        [Profile(x.fighter_id, (x.name,), 155) for x in fighters],
+        [Override(f"Carlos {veteran.name}", None, veteran.fighter_id, "checked")],
+    )
+    result, _ = run(world, now=LATER, today=date(2026, 11, 22))
+    assert (pid, veteran.fighter_id) in result.linked
+    assert not any(v.provisional_id == pid for v in result.possible_veterans)

@@ -305,6 +305,10 @@ def refresh(
     # that live scoring can match their bouts (the card rules, D49).
     with conn:
         result.linked = link_past_provisionals(conn, resolver, today, now)
+    linked = {pid for pid, _ in result.linked}
+    result.possible_veterans = [
+        v for v in result.possible_veterans if v.provisional_id not in linked
+    ]
 
     # 7. Build, validate and publish the site's artifacts, or keep the last
     # good ones (ufc.publish.gate).
