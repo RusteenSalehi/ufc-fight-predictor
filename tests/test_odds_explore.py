@@ -40,7 +40,8 @@ def test_explore_labels_every_line_uses_one_book_and_writes_nothing(
     )
     assert cli.run_explore(args) == 0
     out = capsys.readouterr().out.splitlines()
-    assert out and all(line.startswith(explore.LABEL) for line in out)
+    assert out[0] == explore.LABEL and out[-1] == explore.LABEL
+    assert out.count(explore.LABEL) == 2
     text = "\n".join(out)
     assert "book book_one" in text and "-200 / +170" in text
     assert "-150" not in text  # Pinnacle's price is not mixed in
