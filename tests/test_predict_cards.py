@@ -306,3 +306,31 @@ def test_shipped_wikipedia_overrides_load_and_name_dataset_ids():
     overrides = load_wikipedia_overrides()
     assert overrides and all(len(o.fighter_id) == 16 and o.note for o in overrides)
     assert all(o.fight_id is None for o in overrides)
+
+
+def test_an_override_links_a_mislabeled_veteran_and_keeps_his_predictions(conn):
+    # Wikipedia's longer name made him provisional; a prediction was made so.
+    b = bout(fighter("Carlos Alan Able", "Carlos Alan Able"), fighter("Dan Dee"))
+    first = resolve_bout(RESOLVER, b, "wb")
+    assert first.a.ref == "wp:Carlos Alan Able"
+    cards_db.apply_card(conn, EVENT, PAGEID, [(b, first)], NOW)
+    (key,) = rows(conn)
+    predict(conn, key)
+    before = [tuple(r) for r in conn.execute("SELECT * FROM predictions")]
+
+    fixed = FighterResolver(
+        PROFILES, [Override("Carlos Alan Able", None, "a" * 16, "checked")]
+    )
+    cards_db.apply_card(conn, EVENT, PAGEID, [(b, resolve_bout(fixed, b, "wb"))], LATER)
+    link = conn.execute(
+        "SELECT fighter_id, linked_at FROM provisional_fighters"
+        " WHERE provisional_id = 'wp:Carlos Alan Able'"
+    ).fetchone()
+    assert tuple(link) == ("a" * 16, LATER)  # so the old rows still score
+    assert rows(conn)[key]["fighter_a_ref"] == "a" * 16
+    assert [tuple(r) for r in conn.execute("SELECT * FROM predictions")] == before
+
+
+def test_shipped_override_for_carlos_diego_ferreira():
+    (o,) = [o for o in load_wikipedia_overrides() if o.name == "Carlos Diego Ferreira"]
+    assert o.fighter_id == "f53d4f21d1b5f2dc"
