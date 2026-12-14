@@ -4,7 +4,7 @@ import { RouterProvider, createBrowserRouter } from 'react-router'
 import { routes } from './routes'
 import './index.css'
 
-const router = createBrowserRouter(routes)
+const router = createBrowserRouter(routes, { basename: import.meta.env.BASE_URL })
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
