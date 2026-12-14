@@ -21,7 +21,7 @@ snapshot (data/external/greco)  ->  transform + validation gate  ->  SQLite (ufc
                                      validation gate (publish or keep last good)
                                                       |
                                                       v
-                                     S3 JSON artifacts  ->  CloudFront  ->  React site
+                          GitHub Pages (gh-pages: site + JSON, D80)  ->  React site
                                                                                |
                                                      analyst API (Lambda)  <---+
                                                            |
@@ -172,7 +172,7 @@ Before publishing, check: event exists with a date in the future, at least one b
 
 ## Published artifacts (`src/ufc/publish/`, M6)
 
-Written locally under `data/publish/` by the refresh; in production the same tree goes to S3 (M8).
+Written locally under `data/publish/` by the refresh; `uv run python -m ufc.deploy pages` publishes `public/` and `archive/predictions/` with the site to GitHub Pages (D80).
 
 | Path | Contents |
 |---|---|
@@ -224,11 +224,26 @@ npm run types:gen          # after changing ufc.publish.schemas: schema, then Ty
 
 **Types.** `uv run python -m ufc.publish schema` writes `web/schema/artifacts.schema.json` from `ufc.publish.schemas`; `web/scripts/gen-types.mjs` writes `web/src/types/artifacts.ts` from it. Both are committed. `tests/test_publish_jsonschema.py` fails if the schema drifts from the models, and `web/scripts/artifact-types.test.mjs` fails if the TypeScript drifts from the schema.
 
-**Data.** `web/src/api/client.ts` fetches from `VITE_DATA_BASE_URL` (build-time, default `/data`), caches each file for the session, and refuses a file whose `kind` or `schema_version` it does not expect. In `vite` and `vite preview`, `web/vite.publish-data.ts` serves `../data/publish/public/` at `/data/` (`UFC_PUBLISH_DIR` to point elsewhere), JSON only, nothing outside that directory (D69).
+**Data.** `web/src/api/client.ts` fetches from `VITE_DATA_BASE_URL` (build-time, default `data` under Vite's base path: `/data` in development, `/ufc-fight-predictor/data` on GitHub Pages), caches each file for the session, and refuses a file whose `kind` or `schema_version` it does not expect. In `vite` and `vite preview`, `web/vite.publish-data.ts` serves `../data/publish/public/` at `/data/` (`UFC_PUBLISH_DIR` to point elsewhere), JSON only, nothing outside that directory (D69).
 
 **Code layout.** `src/pages/` (one per route), `src/components/`, `src/api/` (fetching), `src/probability.ts`, `src/format.ts` and `src/events.ts` (pure display logic), `src/config.ts` (`SITE_NAME`, repository URL, data base URL). Names that `.gitignore` ignores anywhere in the tree (`data/`, `lib/`, `models/`, `artifacts/`, `dist/`) are not used for source directories.
 
-### Hosting requirements for M8 (S3 + CloudFront)
+### Hosting: GitHub Pages (D80)
+
+The site is a GitHub Pages project site at https://rusteensalehi.github.io/ufc-fight-predictor/, served from the root of the orphan `gh-pages` branch. `main` never holds data.
+
+```
+uv run python -m ufc.deploy pages --dry-run   # build, assemble, check; prints the directory, pushes nothing
+uv run python -m ufc.deploy pages             # the same, then commit to gh-pages and push that branch only
+```
+
+1. **Build.** `npm run build -- --base=/ufc-fight-predictor/`. The router's `basename` and the data URL come from Vite's `BASE_URL`, so `npm run dev` still serves at `/`.
+2. **Assemble** (`ufc.deploy.pages`) in a git worktree of `gh-pages` (created as an orphan on the first deploy): `web/dist/`; `data/` from `data/publish/public/`; `archive/predictions/` from `data/publish/archive/predictions/`; `.nojekyll`. Everything else in the worktree is removed first.
+3. **Deep links.** Pages has no rewrites, but it answers `/x` with `x.html` and status 200. The deploy writes a copy of `index.html` at `performance.html`, `methodology.html` and `bout/{bout_id}.html` for every bout page in `public/bouts/`. Asset URLs are absolute, so the copies load from any depth. `404.html` is another copy: an unknown path gets status 404 and the site's own not-found page. A missing `data/bouts/{id}.json` stays a plain 404. A new parameterless route must be added to `STATIC_ROUTES`.
+4. **Safety check, before any commit.** The deploy directory must hold exactly the expected files, each byte-identical to its source; no file may contain a raw The Odds API key (`bookmakers`, `price`, `outcomes`, `markets`, `last_update`) or a non-null `*_american` price, equal any file under `data/odds/`, or contain `ODDS_API_KEY`'s value; every file under `data/` and `archive/predictions/` must validate against its pydantic model. Archive snapshots written before D75 say `schema_version` 1 and are checked as version 2 in memory (their fields did not change); the files are never edited. Any failure: nothing is committed or pushed.
+5. **Caching.** Pages sets its own headers (about ten minutes); a refresh shows up after that.
+
+### If hosting moves to S3 + CloudFront (deferred)
 
 The build is static files; the routes above exist only in the browser (D71). The distribution needs:
 
@@ -244,6 +259,8 @@ The build is static files; the routes above exist only in the browser (D71). The
 - No managed relational database: it would cost money every month to hold a few megabytes.
 
 ## AWS (V1, deployed later with approval)
+
+Deferred: the site is on GitHub Pages (D80). This is the plan for when a scheduled refresh or the analyst needs AWS.
 
 | Service | Role |
 |---|---|
