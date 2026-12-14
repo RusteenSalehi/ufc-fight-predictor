@@ -40,6 +40,7 @@ src/ufc/
               staleness, attribute backfill, predictions, card checks, CLI (M5)
   publish/    artifact schemas, bout pages, upcoming and performance JSON, the
               validation gate, the prediction archive, live scoring (M6)
+  deploy/     GitHub Pages deploy: build, assemble, safety check, push gh-pages (D80)
   odds/       forward odds capture from The Odds API (raw snapshots), matching to our bouts,
               the closing line and the pre-registered betting record (D62, D72, D73)
   analyst/    AI analyst backend (later)
@@ -81,6 +82,7 @@ Do not create `infra/` or `analyst/` until the roadmap reaches them.
 - No number on the site is typed by hand: metrics come from the artifacts, and any figure in page text must name the command that produces it. Keep "what the model weighs" wording; never present SHAP factors as causes.
 - Avoid source directories named `data`, `lib`, `models`, `artifacts` or `dist`: `.gitignore` ignores them at any depth.
 - Routing must keep working as a static site (D71): new routes are client-side paths without file extensions.
+- `uv run python -m ufc.deploy pages` publishes the site to GitHub Pages (D80): it builds with base `/ufc-fight-predictor/`, assembles the build, `data/publish/public/` and `data/publish/archive/predictions/` in a worktree of the orphan `gh-pages` branch, runs the safety check, then commits and pushes `gh-pages` only. `--dry-run` assembles and checks without committing. Run it only when the user asks; never push `main`. A new parameterless route also goes in `STATIC_ROUTES` (`src/ufc/deploy/pages.py`).
 
 Use American English spelling everywhere.
 
