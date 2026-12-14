@@ -52,6 +52,8 @@ def print_summary(result: RefreshResult, publish_dir: Path) -> None:
             print(f"Wikipedia results (scoring only): {page}: {n} bout(s)")
         for page, error in result.results.errors.items():
             print(f"  RESULTS NOT READ {page}: {error}")
+    for line in result.short_events:
+        print(f"  DATA GAP, dataset has fewer bouts than Wikipedia: {line}")
     if result.backfill is not None:
         print(
             f"Attribute backfill: {result.backfill.fields_written} field(s) from "

@@ -151,3 +151,20 @@ def fetch_results(
             log(conn, now, "info", f"{len(rows)} result(s) read from Wikipedia", key)
         out.read[title] = len(rows)
     return out
+
+
+def short_events(conn: sqlite3.Connection) -> list[str]:
+    """Completed events where the dataset has fewer bouts than the stored
+    Wikipedia card (D79). A missing bout also means no stats for its fighters.
+    Only events with stored Wikipedia results can be compared."""
+    rows = conn.execute(
+        """
+        SELECT e.name, e.date, COUNT(*) AS wiki,
+               (SELECT COUNT(*) FROM bouts b JOIN events d USING (event_id)
+                WHERE d.date = e.date) AS dataset
+        FROM wikipedia_results r JOIN upcoming_events e USING (event_key)
+        GROUP BY e.event_key HAVING dataset > 0 AND dataset < wiki
+        ORDER BY e.date
+        """
+    )
+    return [f"{n} ({d}): dataset {ds} bouts, Wikipedia {w}" for n, d, w, ds in rows]

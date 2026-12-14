@@ -53,7 +53,7 @@ from ufc.predict.cards_db import (
 )
 from ufc.predict.predict import PredictionSummary, feature_store, predict_upcoming
 from ufc.predict.resolve import check_provisional, cited_profiles, resolve_bout
-from ufc.predict.results import ResultsFetch, fetch_results
+from ufc.predict.results import ResultsFetch, fetch_results, short_events
 from ufc.predict.staleness import Staleness, check_staleness, dataset_last_event
 from ufc.predict.veterans import PossibleVeteran, check_provisionals, load_dismissals
 from ufc.predict.wikipedia import (
@@ -88,6 +88,7 @@ class RefreshResult:
     live_counts: dict[str, int] = field(default_factory=dict)
     results: ResultsFetch | None = None
     disputed: list[str] = field(default_factory=list)
+    short_events: list[str] = field(default_factory=list)
     possible_veterans: list[PossibleVeteran] = field(default_factory=list)
     requests: int = 0
 
@@ -247,6 +248,8 @@ def refresh(
     result.results = fetch_results(
         conn, client, resolver, result.staleness.dataset_last_event, today, now
     )
+
+    result.short_events = short_events(conn)
 
     # 4. Attribute backfill for fighters on upcoming cards.
     data = load_feature_data(conn)

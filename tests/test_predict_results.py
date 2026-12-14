@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from ufc.predict.cards import CardParseError, parse_card
-from ufc.predict.results import parse_result
+from ufc.predict.results import parse_result, short_events
 
 SRC = Path(__file__).parents[1] / "src" / "ufc"
 
@@ -70,3 +70,24 @@ def test_no_feature_model_or_ingest_code_reads_wikipedia_results():
     for package in ("features", "models", "ingest", "db"):
         for path in (SRC / package).rglob("*.py"):
             assert "wikipedia_results" not in path.read_text(encoding="utf-8"), path
+
+
+def test_short_events_names_an_event_whose_dataset_card_is_smaller():
+    import sqlite3
+
+    c = sqlite3.connect(":memory:")
+    c.executescript(
+        """
+        CREATE TABLE upcoming_events (event_key, name, date);
+        CREATE TABLE wikipedia_results (event_key);
+        CREATE TABLE events (event_id, date);
+        CREATE TABLE bouts (event_id);
+        INSERT INTO upcoming_events VALUES ('wp:1', 'UFC Test', '2026-12-05'),
+                                           ('wp:2', 'UFC Full', '2026-12-12'),
+                                           ('wp:3', 'UFC Absent', '2026-12-19');
+        INSERT INTO wikipedia_results VALUES ('wp:1'), ('wp:1'), ('wp:2'), ('wp:3');
+        INSERT INTO events VALUES ('e1', '2026-12-05'), ('e2', '2026-12-12');
+        INSERT INTO bouts VALUES ('e1'), ('e2');
+        """
+    )
+    assert short_events(c) == ["UFC Test (2026-12-05): dataset 1 bouts, Wikipedia 2"]
