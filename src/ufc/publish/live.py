@@ -237,6 +237,8 @@ def score_bout(
     matches = [
         r for r in results_on_date if {r.fighter_a_id, r.fighter_b_id} == {a_id, b_id}
     ]
+    if not matches and len(wiki) == 1:  # D79: the dataset lacks this bout
+        return _outcome(bout, chosen, wiki[0], key(chosen.fighter_a_ref), key)
     if len(matches) != 1:
         detail = (
             "no completed bout between these fighters on the event date"

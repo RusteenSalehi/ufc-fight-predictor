@@ -241,6 +241,18 @@ def test_once_the_dataset_has_the_event_its_result_is_used():
     assert out.status == "scored" and out.to_dict()["result_source"] == "upstream"
 
 
+def test_wikipedia_fills_a_bout_the_dataset_lacks_on_an_event_it_has():
+    other = result(a="x1", b="x2", winner="x1")  # the event is there, this bout is not
+    out = score_with([prediction()], [wiki(winner=B)], [other], last=EVENT)
+    assert out.status == "scored" and out.label == 0.0
+    assert out.to_dict()["result_source"] == "wikipedia"
+    # No Wikipedia row either: still not_found.
+    assert score_with([prediction()], [], [other], last=EVENT).status == "not_found"
+    # The dataset's bout wins over Wikipedia whenever it exists (D77 disputes).
+    out = score_with([prediction()], [wiki(winner=B)], [result()], last=EVENT)
+    assert out.status == "disputed"
+
+
 @pytest.mark.parametrize(
     ("upstream", "wikipedia"),
     [
