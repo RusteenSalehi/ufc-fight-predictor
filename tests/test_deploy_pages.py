@@ -1,0 +1,106 @@
+"""The GitHub Pages deploy's assembly and safety check (D80). No git, no npm:
+the build is a stand-in and the data are the web's synthetic fixtures."""
+
+import shutil
+from pathlib import Path
+
+import pytest
+
+from ufc.deploy import pages
+
+FIXTURES = Path(__file__).resolve().parents[1] / "web/src/test/fixtures"
+
+
+@pytest.fixture
+def site(tmp_path):
+    dist = tmp_path / "dist"
+    (dist / "assets").mkdir(parents=True)
+    (dist / "index.html").write_text("<html>app</html>")
+    (dist / "assets/index-abc.js").write_text("console.log(1)")
+    public = tmp_path / "public"
+    (public / "bouts").mkdir(parents=True)
+    shutil.copy(FIXTURES / "upcoming.json", public / "upcoming.json")
+    shutil.copy(FIXTURES / "performance-live.json", public / "performance.json")
+    shutil.copy(FIXTURES / "bout.json", public / "bouts/wb0000000000000001.json")
+    archive = tmp_path / "archive"
+    archive.mkdir()
+    odds = tmp_path / "odds"
+    odds.mkdir()
+    (odds / "snap.json").write_text('{"secretless": "raw response"}')
+    files = pages.expected_files(dist, public, archive)
+    dest = tmp_path / "out"
+    dest.mkdir()
+    pages.assemble(dest, files)
+    return dest, files, odds
+
+
+def test_a_clean_site_passes_and_every_route_loads_the_app(site):
+    dest, files, odds = site
+    assert pages.check(dest, files, odds) == []
+    for route in ("performance", "methodology", "bout/wb0000000000000001", "404"):
+        assert (dest / f"{route}.html").read_text() == "<html>app</html>"
+    assert (dest / ".nojekyll").read_bytes() == b""
+    assert (dest / "data/upcoming.json").is_file()
+
+
+def test_assemble_removes_stale_files_but_keeps_git(site):
+    dest, files, _ = site
+    (dest / ".git").mkdir()
+    (dest / "stale.json").write_text("{}")
+    pages.assemble(dest, files)
+    assert (dest / ".git").is_dir()
+    assert not (dest / "stale.json").exists()
+
+
+def test_an_extra_or_altered_file_fails(site):
+    dest, files, odds = site
+    (dest / "notes.txt").write_text("x")
+    (dest / "assets/index-abc.js").write_text("changed")
+    problems = pages.check(dest, files, odds)
+    assert any(p.startswith("notes.txt: not part of") for p in problems)
+    assert any(p.startswith("assets/index-abc.js: differs") for p in problems)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        '{"bookmakers": []}',
+        '{"outcomes": [{"name": "A", "price": -150}]}',
+        '{"fighter_a_american": -150}',
+        '{"fighter_b_american":  120}',
+    ],
+)
+def test_a_raw_bookmaker_price_field_fails(site, text):
+    dest, files, odds = site
+    (dest / "assets/index-abc.js").write_text(text)
+    files["assets/index-abc.js"] = dest / "assets/index-abc.js"  # same bytes as source
+    assert any("raw bookmaker price" in p for p in pages.check(dest, files, odds))
+
+
+def test_a_copy_of_a_stored_odds_file_fails(site):
+    dest, files, odds = site
+    shutil.copy(odds / "snap.json", dest / "assets/leak.json")
+    files["assets/leak.json"] = odds / "snap.json"
+    assert any("identical to" in p for p in pages.check(dest, files, odds))
+
+
+def test_artifacts_are_validated_against_their_schema(site, tmp_path):
+    dest, files, odds = site
+    bad = tmp_path / "bad.json"
+    bad.write_text('{"schema_version": 2, "kind": "prediction_archive"}')
+    rel = f"{pages.ARCHIVE_DIR}/wp-1/2026-01-01T00-00-00Z.json"
+    (dest / rel).parent.mkdir(parents=True)
+    shutil.copy(bad, dest / rel)
+    files[rel] = bad
+    (dest / "data/upcoming.json").write_text("not json")
+    files["data/upcoming.json"] = dest / "data/upcoming.json"
+    problems = pages.check(dest, files, odds)
+    assert any(p.startswith(rel) for p in problems)
+    assert any(p.startswith("data/upcoming.json: not JSON") for p in problems)
+
+
+def test_a_secret_in_any_file_fails(site):
+    dest, files, odds = site
+    assert pages.check(dest, files, odds, secrets=("console.log",)) == [
+        "assets/index-abc.js: contains a secret"
+    ]
