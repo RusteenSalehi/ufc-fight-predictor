@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-14T00:51:56Z",
+  "generated_at": "2026-12-15T20:35:27Z",
   "kind": "bout",
   "bout_id": "wb1fc6d48ce543870d",
   "event": {
@@ -8,7 +8,7 @@
     "name": "UFC 337: Strickland vs. Imavov 2",
     "date": "2027-02-20",
     "wikipedia_page": "UFC 337",
-    "wikipedia_revision": 1391372399
+    "wikipedia_revision": 1391486153
   },
   "order": 1,
   "segment": "Fight card",

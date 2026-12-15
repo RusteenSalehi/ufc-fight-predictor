@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-14T00:51:56Z",
+  "generated_at": "2026-12-15T20:35:27Z",
   "kind": "upcoming",
   "model": {
     "version": "xgboost-a586af7b-609ecab1",
@@ -23,7 +23,7 @@
       "date": "2027-01-16",
       "wikipedia_page": "UFC Fight Night: Rodríguez vs. Garcia",
       "wikipedia_revision": 1387605195,
-      "card_checked_at": "2026-12-14T00:51:56Z",
+      "card_checked_at": "2026-12-15T20:35:27Z",
       "bouts": [
         {
           "bout_id": "wb90963d1865875927",
@@ -419,8 +419,8 @@
       "name": "UFC Fight Night: Bonfim vs. Brady",
       "date": "2027-01-23",
       "wikipedia_page": "UFC Fight Night: Bonfim vs. Brady",
-      "wikipedia_revision": 1391316797,
-      "card_checked_at": "2026-12-14T00:51:56Z",
+      "wikipedia_revision": 1391485917,
+      "card_checked_at": "2026-12-15T20:35:27Z",
       "bouts": [
         {
           "bout_id": "wbb50335753cd48565",
@@ -733,7 +733,7 @@
       "date": "2027-01-30",
       "wikipedia_page": "UFC 336",
       "wikipedia_revision": 1391243401,
-      "card_checked_at": "2026-12-14T00:51:56Z",
+      "card_checked_at": "2026-12-15T20:35:27Z",
       "bouts": [
         {
           "bout_id": "wb4116dc377e90df0f",
@@ -1006,7 +1006,7 @@
       "date": "2027-02-07",
       "wikipedia_page": "UFC Fight Night: Salkilld vs. Saint Denis",
       "wikipedia_revision": 1390110991,
-      "card_checked_at": "2026-12-14T00:51:56Z",
+      "card_checked_at": "2026-12-15T20:35:27Z",
       "bouts": [
         {
           "bout_id": "wbe24f9593f170b21d",
@@ -1163,8 +1163,8 @@
       "name": "UFC Fight Night: Pyfer vs. Nickal",
       "date": "2027-02-13",
       "wikipedia_page": "UFC Fight Night: Pyfer vs. Nickal",
-      "wikipedia_revision": 1391372563,
-      "card_checked_at": "2026-12-14T00:51:56Z",
+      "wikipedia_revision": 1391684179,
+      "card_checked_at": "2026-12-15T20:35:27Z",
       "bouts": [
         {
           "bout_id": "wb727abcb97f54b56c",
@@ -1373,35 +1373,6 @@
           "limited_data_reasons": [],
           "stale_stats": false,
           "detail": "bouts/wb3383a5e338d6e29e.json"
-        },
-        {
-          "bout_id": "wbb7e5f0b0006ae649",
-          "order": 7,
-          "segment": "Fight card",
-          "weight_class": "Women's Flyweight",
-          "title_bout": false,
-          "fighter_a": {
-            "name": "Miranda Maverick",
-            "ref": "f29a6350c69f4a33",
-            "provisional": false,
-            "wikipedia_page": "Miranda Maverick"
-          },
-          "fighter_b": {
-            "name": "Eduarda Moura",
-            "ref": "de594b35c45c2e9a",
-            "provisional": false,
-            "wikipedia_page": null
-          },
-          "status": "predicted",
-          "p_fighter_a": 0.6112192078355358,
-          "p_fighter_b": 0.38878079216446415,
-          "predicted_winner": "fighter_a",
-          "model_version": "xgboost-a586af7b-609ecab1",
-          "predicted_at": "2026-12-13T20:05:36Z",
-          "limited_data": false,
-          "limited_data_reasons": [],
-          "stale_stats": false,
-          "detail": "bouts/wbb7e5f0b0006ae649.json"
         }
       ],
       "unresolved_bouts": []
@@ -1411,8 +1382,8 @@
       "name": "UFC 337: Strickland vs. Imavov 2",
       "date": "2027-02-20",
       "wikipedia_page": "UFC 337",
-      "wikipedia_revision": 1391372399,
-      "card_checked_at": "2026-12-14T00:51:56Z",
+      "wikipedia_revision": 1391486153,
+      "card_checked_at": "2026-12-15T20:35:27Z",
       "bouts": [
         {
           "bout_id": "wb66983ce75d0751f4",

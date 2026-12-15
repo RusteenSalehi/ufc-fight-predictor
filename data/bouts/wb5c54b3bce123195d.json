@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-14T00:51:56Z",
+  "generated_at": "2026-12-15T20:35:27Z",
   "kind": "bout",
   "bout_id": "wb5c54b3bce123195d",
   "event": {
@@ -8,7 +8,7 @@
     "name": "UFC Fight Night: Pyfer vs. Nickal",
     "date": "2027-02-13",
     "wikipedia_page": "UFC Fight Night: Pyfer vs. Nickal",
-    "wikipedia_revision": 1391372563
+    "wikipedia_revision": 1391684179
   },
   "order": 3,
   "segment": "Fight card",

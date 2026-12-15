@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-14T00:51:56Z",
+  "generated_at": "2026-12-15T20:35:27Z",
   "kind": "performance",
   "model": {
     "version": "xgboost-a586af7b-609ecab1",
@@ -706,8 +706,8 @@
       "disputed": 0
     },
     "result_sources": {
-      "upstream": 37,
-      "wikipedia": 1
+      "upstream": 38,
+      "wikipedia": 0
     },
     "metrics": {
       "n": 37,
@@ -1215,8 +1215,8 @@
         "predicted_at": "2026-11-18T00:21:57Z",
         "p_fighter_a": 0.4726953062809618,
         "limited_data": true,
-        "result_bout_id": null,
-        "result_source": "wikipedia",
+        "result_bout_id": "eff0e421e0dd4096",
+        "result_source": "upstream",
         "outcome": "fighter_b",
         "log_loss": 0.6399767310648141,
         "brier": 0.22344085258005228,

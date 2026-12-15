@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-14T00:51:56Z",
+  "generated_at": "2026-12-15T20:35:27Z",
   "kind": "bout",
   "bout_id": "wb67f16f8e015b05ed",
   "event": {
@@ -8,7 +8,7 @@
     "name": "UFC Fight Night: Bonfim vs. Brady",
     "date": "2027-01-23",
     "wikipedia_page": "UFC Fight Night: Bonfim vs. Brady",
-    "wikipedia_revision": 1391316797
+    "wikipedia_revision": 1391485917
   },
   "order": 7,
   "segment": "Fight card",
