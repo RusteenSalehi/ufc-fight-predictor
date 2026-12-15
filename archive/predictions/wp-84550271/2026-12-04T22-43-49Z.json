@@ -1,0 +1,255 @@
+{
+  "schema_version": 2,
+  "kind": "prediction_archive",
+  "published_at": "2026-12-04T22:43:49Z",
+  "event": {
+    "event_key": "wp:84550271",
+    "name": "UFC 336: Van vs. Kape",
+    "date": "2027-01-30",
+    "wikipedia_page": "UFC 336",
+    "wikipedia_revision": 1389293390
+  },
+  "model_version": "xgboost-a586af7b-609ecab1",
+  "content_sha256": "ebd437dc93403a914b2e786ffaf5a9d4b0ccbf94b40ffd0f44c0a9f3c758706f",
+  "bouts": [
+    {
+      "bout_id": "wb4116dc377e90df0f",
+      "order": 0,
+      "weight_class": "Flyweight",
+      "fighter_a": {
+        "name": "Joshua Van",
+        "ref": "17e97649403ba428",
+        "provisional": false,
+        "wikipedia_page": "Joshua Van"
+      },
+      "fighter_b": {
+        "name": "Manel Kape",
+        "ref": "5d1b7e3dd9e11074",
+        "provisional": false,
+        "wikipedia_page": "Manel Kape"
+      },
+      "prediction_id": 108,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "133b63770af937d04553b9b9e2b3c4286826d50c748d4bd56ff4b425a72b6089",
+      "p_fighter_a": 0.6747137052845832,
+      "p_fighter_b": 0.3252862947154168,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Joshua Van (67%). What it weighs most toward Joshua Van: (1) the age gap, 7.9 years younger (25.3 vs 33.2); (2) the rating gap, a 75-point rating edge (1,806 vs 1,731); (3) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +3.96 vs +1.21. What it weighs most toward Manel Kape: significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: +0.22 vs +1.71."
+    },
+    {
+      "bout_id": "wb453b81fcbb36737c",
+      "order": 1,
+      "weight_class": "Welterweight",
+      "fighter_a": {
+        "name": "Carlos Prates",
+        "ref": "7ee0fd831c0fe7c3",
+        "provisional": false,
+        "wikipedia_page": "Carlos Prates"
+      },
+      "fighter_b": {
+        "name": "Michael Morales",
+        "ref": "c32aeb1a59e6272d",
+        "provisional": false,
+        "wikipedia_page": "Michael Morales (fighter)"
+      },
+      "prediction_id": 109,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "f84aabf2431f8d37e1e106a8e223a60d29bb06fa9f3e035ac4bcc4c1141818c7",
+      "p_fighter_a": 0.3448016655052183,
+      "p_fighter_b": 0.6551983344947817,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Michael Morales (66%). What it weighs most toward Michael Morales: (1) the age gap, 5.9 years younger (27.6 vs 33.5); (2) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +1.82 vs +1.06; (3) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -0.38 vs +0.06. What it weighs most toward Carlos Prates: the opposition faced, past opponents rated 41 points higher on average (1,692 vs 1,651)."
+    },
+    {
+      "bout_id": "wb0dd0443137d69803",
+      "order": 2,
+      "weight_class": "Lightweight",
+      "fighter_a": {
+        "name": "Lance Gibson Jr.",
+        "ref": "07bc580bdf3eb9c8",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Michael Johnson",
+        "ref": "511e82663651438d",
+        "provisional": false,
+        "wikipedia_page": "Michael Johnson (fighter)"
+      },
+      "prediction_id": 77,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "542a225df8091b62b1fdeecdc98aaa837707f037dcb6c523ece4f174e8b021b9",
+      "p_fighter_a": 0.8044742100462084,
+      "p_fighter_b": 0.19552578995379155,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [
+        "attribute gap: no height, reach, stance for Lance Gibson Jr."
+      ],
+      "why_summary": "The model favors Lance Gibson Jr. (80%). What it weighs most toward Lance Gibson Jr.: (1) the age gap, 8.7 years younger (32.0 vs 40.7); (2) the opposition faced, past opponents rated 24 points higher on average (1,602 vs 1,577); (3) significant-strike accuracy, relative to what was expected against those opponents, recent fights weighted most: +3 pts vs -5 pts. What it weighs most toward Michael Johnson: significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +0.14 vs -0.57."
+    },
+    {
+      "bout_id": "wb2ca60162dbc2b095",
+      "order": 4,
+      "weight_class": "Middleweight",
+      "fighter_a": {
+        "name": "Marc-André Barriault",
+        "ref": "8e9eb3fc86db0f7d",
+        "provisional": false,
+        "wikipedia_page": "Marc-André Barriault"
+      },
+      "fighter_b": {
+        "name": "Tresean Gore",
+        "ref": "147e70aa6cc48cfc",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 110,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "ac446091bef46415cf773aa3bf6d89f61160c44fddcd8f9b23bb6a880bb73be0",
+      "p_fighter_a": 0.3303677242185473,
+      "p_fighter_b": 0.6696322757814527,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Tresean Gore (67%). What it weighs most toward Tresean Gore: (1) the rating gap, a 54-point rating edge (1,547 vs 1,493); (2) the age gap, 4.3 years younger (32.6 vs 36.9); (3) submission attempts per 15 minutes, relative to what was expected against those opponents, recent fights weighted most: +0.38 vs -0.30. What it weighs most toward Marc-André Barriault: significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +1.24 vs -0.49."
+    },
+    {
+      "bout_id": "wb38f4d04c9c2634ae",
+      "order": 5,
+      "weight_class": "Heavyweight",
+      "fighter_a": {
+        "name": "Gable Steveson",
+        "ref": "f7e856a73c96048e",
+        "provisional": false,
+        "wikipedia_page": "Gable Steveson"
+      },
+      "fighter_b": {
+        "name": "Terrance Chatman",
+        "ref": "23a81656507b56a3",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 111,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "675c109b73881e6340f3d45a4e4e5cfba72bc27f040905eab337e2d42eeefaed",
+      "p_fighter_a": 0.48466942574998306,
+      "p_fighter_b": 0.5153305742500169,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [
+        "attribute gap: no height, reach, date of birth, stance for Terrance Chatman"
+      ],
+      "why_summary": "The model favors Terrance Chatman (52%). What it weighs most toward Terrance Chatman: (1) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -0.59 vs +0.32; (2) damage absorbed so far, head strikes absorbed per minute, recent fights weighted most: 1.82 vs 2.52; (3) the UFC record, UFC win rate, career: 0% vs 50%. What it weighs most toward Gable Steveson: significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +1.39 vs -0.67."
+    },
+    {
+      "bout_id": "wbf81370dd890618e9",
+      "order": 6,
+      "weight_class": "Bantamweight",
+      "fighter_a": {
+        "name": "Serhiy Sidey",
+        "ref": "1a2bf44edb8055b6",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Louis Lee Scott",
+        "ref": "4327506eb9ee342f",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 78,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "8f1d577c1694d2dd86a4919ec0aa2a81bd4ef590b437c94b9c5e15790ce30d0c",
+      "p_fighter_a": 0.5957094525803422,
+      "p_fighter_b": 0.40429054741965775,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [
+        "debut: Louis Lee Scott has no earlier UFC bout in the dataset"
+      ],
+      "why_summary": "The model favors Serhiy Sidey (60%). What it weighs most toward Serhiy Sidey: (1) the rating gap, a 53-point rating edge (1,553 vs 1,500); (2) the height difference, 8 cm taller (180 vs 173 cm); (3) recent activity, fights in the last two years: 1 vs 0. What it weighs most toward Louis Lee Scott: the age gap, 3.6 years younger (26.9 vs 30.6)."
+    },
+    {
+      "bout_id": "wb1de3179e6370da59",
+      "order": 7,
+      "weight_class": "Welterweight",
+      "fighter_a": {
+        "name": "Cameron Nelson",
+        "ref": "34d4cae19105eb68",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Sean Clancy Jr.",
+        "ref": "c02862a5f6d3fbd0",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 79,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "558fc6b4c07d93246a48525584736d27ce5d6cf11ef7f0f9ef5a7c2118002b79",
+      "p_fighter_a": 0.5331564517755809,
+      "p_fighter_b": 0.4668435482244191,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [
+        "debut: Sean Clancy Jr. has no earlier UFC bout in the dataset"
+      ],
+      "why_summary": "The model favors Cameron Nelson (53%). What it weighs most toward Cameron Nelson: (1) the rating gap, a 37-point rating edge (1,537 vs 1,500); (2) recent activity, fights in the last two years: 1 vs 0; (3) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -0.55 vs no data. What it weighs most toward Sean Clancy Jr.: the age gap, 4.3 years younger (24.2 vs 28.5)."
+    },
+    {
+      "bout_id": "wb4efa2ce610b4ba7f",
+      "order": 8,
+      "weight_class": "Middleweight",
+      "fighter_a": {
+        "name": "Julien Leblanc",
+        "ref": "cd0dfd9846bd03b9",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Vlasto Čepo",
+        "ref": "025c1ee70b2cedf4",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 112,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "45b386f5602234c8fbde05f044e7c9d7c4227ce86c40810ab8fbc9c669d2bccd",
+      "p_fighter_a": 0.48332041288972527,
+      "p_fighter_b": 0.5166795871102747,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Vlasto Čepo (52%). What it weighs most toward Vlasto Čepo: (1) the age gap, 3.0 years younger (32.0 vs 35.0); (2) share of cage time controlled by opponents, last 5 fights: 36% vs 78%; (3) the rating gap, a 51-point rating edge (1,434 vs 1,383). What it weighs most toward Julien Leblanc: significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -0.11 vs +1.35."
+    }
+  ],
+  "unresolved_bouts": [
+    {
+      "bout_id": "wbc15c26eba2a0afdb",
+      "order": 3,
+      "segment": "Fight card",
+      "weight_class": "Heavyweight",
+      "title_bout": false,
+      "fighter_a": {
+        "name": "Tanner Boser",
+        "ref": null,
+        "provisional": false,
+        "wikipedia_page": "Tanner Boser"
+      },
+      "fighter_b": {
+        "name": "José Montanha",
+        "ref": null,
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "status": "unresolved",
+      "reason": "José Montanha: ambiguous-name ('José Montanha' is shared by 2 profiles and the weight class 'Heavyweight' does not settle it)"
+    }
+  ]
+}

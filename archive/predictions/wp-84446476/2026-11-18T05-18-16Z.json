@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "kind": "prediction_archive",
+  "published_at": "2026-11-18T05:18:16Z",
+  "event": {
+    "event_key": "wp:84446476",
+    "name": "UFC Fight Night: Rodríguez vs. Garcia",
+    "date": "2027-01-16",
+    "wikipedia_page": "UFC Fight Night: Rodríguez vs. Garcia",
+    "wikipedia_revision": 1386178607
+  },
+  "model_version": "xgboost-a586af7b-609ecab1",
+  "content_sha256": "7af2acda1af194f196beb2a854687aea8a184f501a17e185af01c296c49ee9c9",
+  "bouts": [
+    {
+      "bout_id": "wb90963d1865875927",
+      "order": 0,
+      "weight_class": "Featherweight",
+      "fighter_a": {
+        "name": "Yair Rodríguez",
+        "ref": "cbf5e6f231b55443",
+        "provisional": false,
+        "wikipedia_page": "Yair Rodríguez"
+      },
+      "fighter_b": {
+        "name": "Steve Garcia",
+        "ref": "97cf1a2c7c5e7889",
+        "provisional": false,
+        "wikipedia_page": "Steve Garcia"
+      },
+      "prediction_id": 71,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "ca30255829111ba8b47703b50800c4b1a242428a5b531f37252cced87540f7e9",
+      "p_fighter_a": 0.53129471875987,
+      "p_fighter_b": 0.46870528124013,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [],
+      "why_summary": "The model favours Yair Rodríguez (53%). What it weighs most toward Yair Rodríguez: (1) the rating gap, a 71-point rating edge (1,734 vs 1,663); (2) the age gap, 0.4 years younger (34.3 vs 34.7); (3) significant-strike accuracy, relative to what was expected against those opponents, recent fights weighted most: +6 pts vs -4 pts. What it weighs most toward Steve Garcia: significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -1.30 vs -0.57."
+    },
+    {
+      "bout_id": "wb558c26197a34d774",
+      "order": 1,
+      "weight_class": "Welterweight",
+      "fighter_a": {
+        "name": "Daniel Rodriguez",
+        "ref": "8a1f3b5c526cd6e6",
+        "provisional": false,
+        "wikipedia_page": "Daniel Rodriguez (fighter)"
+      },
+      "fighter_b": {
+        "name": "Roberto Soldić",
+        "ref": "5a229cbd9cdd28ca",
+        "provisional": false,
+        "wikipedia_page": "Roberto Soldić"
+      },
+      "prediction_id": 72,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "67cdc1a89a9c99707ffae7eecacb653aa4cb30d7e0f3890f740aed7c45a2f166",
+      "p_fighter_a": 0.2946365748226384,
+      "p_fighter_b": 0.7053634251773616,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [
+        "attribute gap: no stance for Roberto Soldić"
+      ],
+      "why_summary": "The model favours Roberto Soldić (71%). What it weighs most toward Roberto Soldić: (1) the age gap, 8.1 years younger (32.0 vs 40.0); (2) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -1.39 vs +1.02; (3) damage absorbed so far, head strikes absorbed per minute, recent fights weighted most: 1.48 vs 3.17. What it weighs most toward Daniel Rodriguez: the rating gap, a 111-point rating edge (1,666 vs 1,555)."
+    },
+    {
+      "bout_id": "wb5b16afbd41f640f4",
+      "order": 2,
+      "weight_class": "Welterweight",
+      "fighter_a": {
+        "name": "Chidi Njokuani",
+        "ref": "c68c68efaa5ca6ef",
+        "provisional": false,
+        "wikipedia_page": "Chidi Njokuani"
+      },
+      "fighter_b": {
+        "name": "Ignacio Bahamondes",
+        "ref": "e4a47b07044ddd72",
+        "provisional": false,
+        "wikipedia_page": "Ignacio Bahamondes"
+      },
+      "prediction_id": 73,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "ff58eed079c2f2ef0097d13d127603c014091e277789d54b8fd1d5af2fb201af",
+      "p_fighter_a": 0.3130761187672354,
+      "p_fighter_b": 0.6869238812327646,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [],
+      "why_summary": "The model favours Ignacio Bahamondes (69%). What it weighs most toward Ignacio Bahamondes: (1) the age gap, 8.7 years younger (29.4 vs 38.0); (2) the rating gap, a 75-point rating edge (1,633 vs 1,558); (3) damage absorbed so far, head strikes absorbed per minute, recent fights weighted most: 1.91 vs 2.47. What it weighs most toward Chidi Njokuani: significant-strike accuracy, relative to what was expected against those opponents, recent fights weighted most: +16 pts vs +2 pts."
+    }
+  ],
+  "unresolved_bouts": []
+}

@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "kind": "prediction_archive",
+  "published_at": "2026-11-18T05:18:16Z",
+  "event": {
+    "event_key": "wp:84260126",
+    "name": "UFC Fight Night: Procházka vs. Stirling",
+    "date": "2026-11-21",
+    "wikipedia_page": "UFC Fight Night: Procházka vs. Stirling",
+    "wikipedia_revision": 1386329724
+  },
+  "model_version": "xgboost-a586af7b-609ecab1",
+  "content_sha256": "1175e397dcd4fa3e8084431f9e1fa1ad0ce36483617fe1097ce1707ae6b7ea09",
+  "bouts": [
+    {
+      "bout_id": "wb8ac1566d2d3e5b51",
+      "order": 0,
+      "weight_class": "Light Heavyweight",
+      "fighter_a": {
+        "name": "Jiří Procházka",
+        "ref": "009341ed974bad72",
+        "provisional": false,
+        "wikipedia_page": "Jiří Procházka"
+      },
+      "fighter_b": {
+        "name": "Navajo Stirling",
+        "ref": "b4b496ec2197ee3e",
+        "provisional": false,
+        "wikipedia_page": "Navajo Stirling"
+      },
+      "prediction_id": 42,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "841e5c903db5144eea0061459c3a60f2cd8f4b0916d4225b1095ee48b1fd1fb3",
+      "p_fighter_a": 0.25290768301903055,
+      "p_fighter_b": 0.7470923169809695,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [],
+      "why_summary": "The model favours Navajo Stirling (75%). What it weighs most toward Navajo Stirling: (1) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -0.84 vs +0.89; (2) the age gap, 5.1 years younger (29.0 vs 34.1); (3) damage absorbed so far, head strikes absorbed per minute, recent fights weighted most: 1.60 vs 3.38. What it weighs most toward Jiří Procházka: the opposition faced, past opponents rated 192 points higher on average (1,729 vs 1,537)."
+    },
+    {
+      "bout_id": "wb9bc38e83195eeeff",
+      "order": 1,
+      "weight_class": "Featherweight",
+      "fighter_a": {
+        "name": "Aljamain Sterling",
+        "ref": "cb696ebfb6598724",
+        "provisional": false,
+        "wikipedia_page": "Aljamain Sterling"
+      },
+      "fighter_b": {
+        "name": "Kevin Vallejos",
+        "ref": "239d8e5359022f3b",
+        "provisional": false,
+        "wikipedia_page": "Kevin Vallejos"
+      },
+      "prediction_id": 43,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "d7875db4c8dbff9256d2d1e250e3964f467a79b527c0b1e5a867282748f68cbb",
+      "p_fighter_a": 0.43651393786747716,
+      "p_fighter_b": 0.5634860621325228,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [],
+      "why_summary": "The model favours Kevin Vallejos (56%). What it weighs most toward Kevin Vallejos: (1) the age gap, 12.4 years younger (25.0 vs 37.3); (2) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +0.92 vs -0.43; (3) takedown accuracy, last 5 fights: 33% vs 57%. What it weighs most toward Aljamain Sterling: the rating gap, a 157-point rating edge (1,850 vs 1,693)."
+    },
+    {
+      "bout_id": "wb7dc965cdcfe2f9c7",
+      "order": 2,
+      "weight_class": "Lightweight",
+      "fighter_a": {
+        "name": "Dan Hooker",
+        "ref": "193b9d1858bc4df3",
+        "provisional": false,
+        "wikipedia_page": "Dan Hooker"
+      },
+      "fighter_b": {
+        "name": "Brian Ortega",
+        "ref": "def8166ff24bd237",
+        "provisional": false,
+        "wikipedia_page": "Brian Ortega"
+      },
+      "prediction_id": 44,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "e0882c7a537eb5aaaaf34201ec249ea6e45affcbdb0b71c759b891e707c49097",
+      "p_fighter_a": 0.4410535657715636,
+      "p_fighter_b": 0.5589464342284364,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [],
+      "why_summary": "The model favours Brian Ortega (56%). What it weighs most toward Brian Ortega: (1) the rating gap, a 103-point rating edge (1,708 vs 1,605); (2) the age gap, 1.0 years younger (35.7 vs 36.8); (3) share of cage time controlled by opponents, last 3 fights: 16% vs 59%. What it weighs most toward Dan Hooker: significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +0.69 vs -0.02."
+    },
+    {
+      "bout_id": "wb50f296efdbee58b6",
+      "order": 3,
+      "weight_class": "Flyweight",
+      "fighter_a": {
+        "name": "Kyoji Horiguchi",
+        "ref": "98aa60cf58071fd6",
+        "provisional": false,
+        "wikipedia_page": "Kyoji Horiguchi"
+      },
+      "fighter_b": {
+        "name": "Asu Almabayev",
+        "ref": "8d3273573b85be09",
+        "provisional": false,
+        "wikipedia_page": "Asu Almabayev"
+      },
+      "prediction_id": 45,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "5e7a731c16af3f4b610375bf4be7c7bf0656cdba7a083fe40f0280ea0aba011d",
+      "p_fighter_a": 0.5071443156886188,
+      "p_fighter_b": 0.49285568431138116,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [],
+      "why_summary": "The model favours Kyoji Horiguchi (51%). What it weighs most toward Kyoji Horiguchi: (1) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: -0.02 vs -1.08; (2) the opposition faced, past opponents rated 7 points higher on average (1,564 vs 1,557); (3) takedown defence, relative to what was expected against those opponents, recent fights weighted most: +22 pts vs -16 pts. What it weighs most toward Asu Almabayev: the age gap, 3.3 years younger (32.8 vs 36.1)."
+    },
+    {
+      "bout_id": "wb7294e2e15456f7c7",
+      "order": 4,
+      "weight_class": "Middleweight",
+      "fighter_a": {
+        "name": "Jared Cannonier",
+        "ref": "13a0275fa13c4d26",
+        "provisional": false,
+        "wikipedia_page": "Jared Cannonier"
+      },
+      "fighter_b": {
+        "name": "Ikram Aliskerov",
+        "ref": "b07aed698fba8624",
+        "provisional": false,
+        "wikipedia_page": "Ikram Aliskerov"
+      },
+      "prediction_id": 46,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "fb6a70d4abafce12a6c71707a871817794b617da5120cc2c7b2ed53f4eb4e983",
+      "p_fighter_a": 0.09465574057269532,
+      "p_fighter_b": 0.9053442594273047,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [],
+      "why_summary": "The model favours Ikram Aliskerov (91%). What it weighs most toward Ikram Aliskerov: (1) the age gap, 8.7 years younger (34.0 vs 42.7); (2) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -0.23 vs +0.69; (3) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +1.03 vs +0.65. What it weighs most toward Jared Cannonier: knockdowns scored per 15 minutes, career: 0.36 vs 0.90."
+    },
+    {
+      "bout_id": "wbdf1637a142246ae8",
+      "order": 5,
+      "weight_class": "Bantamweight",
+      "fighter_a": {
+        "name": "Aleksandre Topuria",
+        "ref": "4a6dff1b260bcf61",
+        "provisional": false,
+        "wikipedia_page": "Aleksandre Topuria"
+      },
+      "fighter_b": {
+        "name": "Santiago Luna",
+        "ref": "faf317c665546a36",
+        "provisional": false,
+        "wikipedia_page": "Santiago Luna (fighter)"
+      },
+      "prediction_id": 47,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "974426b1adedf9d120f3431cdc7a4c5d04dbbe0973db11d2c604353ab9b39a79",
+      "p_fighter_a": 0.26313945080945345,
+      "p_fighter_b": 0.7368605491905466,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [],
+      "why_summary": "The model favours Santiago Luna (74%). What it weighs most toward Santiago Luna: (1) the age gap, 8.5 years younger (22.3 vs 30.8); (2) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +0.47 vs -0.49; (3) the UFC record, UFC win rate, career: 67% vs 100%. What it weighs most toward Aleksandre Topuria: share of cage time controlled by opponents, last 3 fights: 0% vs 38%."
+    },
+    {
+      "bout_id": "wba9e57d69a3e6a480",
+      "order": 6,
+      "weight_class": "Heavyweight",
+      "fighter_a": {
+        "name": "Shamil Gaziev",
+        "ref": "6747ccd6d1acd266",
+        "provisional": false,
+        "wikipedia_page": "Shamil Gaziev"
+      },
+      "fighter_b": {
+        "name": "Tallison Teixeira",
+        "ref": "17923f676f100e16",
+        "provisional": false,
+        "wikipedia_page": "Tallison Teixeira"
+      },
+      "prediction_id": 48,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "7f0bc04f09919b638a611cdb3a0fea0c8bdc7df37e61dc6065829f3cbffa9c17",
+      "p_fighter_a": 0.19717041488860643,
+      "p_fighter_b": 0.8028295851113936,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [],
+      "why_summary": "The model favours Tallison Teixeira (80%). What it weighs most toward Tallison Teixeira: (1) the age gap, 9.8 years younger (27.0 vs 36.8); (2) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: +0.04 vs +1.25; (3) the opposition faced, past opponents rated 40 points higher on average (1,628 vs 1,588). What it weighs most toward Shamil Gaziev: significant-strike defence, relative to what was expected against those opponents, recent fights weighted most: -6 pts vs -22 pts."
+    },
+    {
+      "bout_id": "wba4dae62c164939c3",
+      "order": 7,
+      "weight_class": "Flyweight",
+      "fighter_a": {
+        "name": "Amir Albazi",
+        "ref": "6d35bf94f7d30241",
+        "provisional": false,
+        "wikipedia_page": "Amir Albazi"
+      },
+      "fighter_b": {
+        "name": "Alessandro Costa",
+        "ref": "3fa97913cfd205d3",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 49,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "d6331eeb1621186312ea945d268b21da7c0ca500d3f4a5326eee4aeee6d023c3",
+      "p_fighter_a": 0.48629700981153223,
+      "p_fighter_b": 0.5137029901884678,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [],
+      "why_summary": "The model favours Alessandro Costa (51%). What it weighs most toward Alessandro Costa: (1) the age gap, 2.3 years younger (30.8 vs 33.1); (2) significant-strike accuracy, relative to what was expected against those opponents, career: +3 pts vs -9 pts; (3) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: -0.14 vs -0.91. What it weighs most toward Amir Albazi: the rating gap, a 60-point rating edge (1,630 vs 1,570)."
+    },
+    {
+      "bout_id": "wb14f318064265e1bf",
+      "order": 8,
+      "weight_class": "Welterweight",
+      "fighter_a": {
+        "name": "Jake Matthews",
+        "ref": "a845f0735bc67405",
+        "provisional": false,
+        "wikipedia_page": "Jake Matthews (fighter)"
+      },
+      "fighter_b": {
+        "name": "Tahir Abdullayev",
+        "ref": "e047d3b541afd4a7",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 50,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "398f1ae8b806b3e2e062fc12f33a966a17322f9b4b999c506bd4ce9330ffe2bb",
+      "p_fighter_a": 0.5368190089307525,
+      "p_fighter_b": 0.4631809910692475,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [],
+      "why_summary": "The model favours Jake Matthews (54%). What it weighs most toward Jake Matthews: (1) the rating gap, a 116-point rating edge (1,671 vs 1,555); (2) submission attempts per 15 minutes, relative to what was expected against those opponents, recent fights weighted most: +0.38 vs -0.24; (3) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +0.03 vs -0.43. What it weighs most toward Tahir Abdullayev: the age gap, 2.5 years younger (29.8 vs 32.3)."
+    },
+    {
+      "bout_id": "wba442e3d099b8c557",
+      "order": 9,
+      "weight_class": "Lightweight",
+      "fighter_a": {
+        "name": "Nikolas Motta",
+        "ref": "37f560436d745c18",
+        "provisional": false,
+        "wikipedia_page": "Nikolas Motta"
+      },
+      "fighter_b": {
+        "name": "Dom Mar Fan",
+        "ref": "530af2900b5a1693",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 51,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "4ebe81697c4a8de662c10d80ad78c3c026736e01f3f9d04691ef4ff7ff87015e",
+      "p_fighter_a": 0.17863615171590685,
+      "p_fighter_b": 0.8213638482840931,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [],
+      "why_summary": "The model favours Dom Mar Fan (82%). What it weighs most toward Dom Mar Fan: (1) the age gap, 7.1 years younger (26.7 vs 33.8); (2) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -0.01 vs +1.37; (3) damage absorbed so far, head strikes absorbed per minute, recent fights weighted most: 2.08 vs 3.06. What it weighs most toward Nikolas Motta: the opposition faced, past opponents rated 51 points higher on average (1,526 vs 1,475)."
+    },
+    {
+      "bout_id": "wb51b9a3b838ce7698",
+      "order": 10,
+      "weight_class": "Light Heavyweight",
+      "fighter_a": {
+        "name": "Diyar Nurgozhay",
+        "ref": "709fadb644ee3f51",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Alik Lorenz",
+        "ref": "92b5f4ee9ff40321",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 52,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "0216a39d4fce97864a57155d9c25d4259bd9cd277d8637229a1ed0d29274272e",
+      "p_fighter_a": 0.5052886976450363,
+      "p_fighter_b": 0.49471130235496374,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [
+        "debut: Alik Lorenz has no earlier UFC bout in the dataset"
+      ],
+      "why_summary": "The model favours Diyar Nurgozhay (51%). What it weighs most toward Diyar Nurgozhay: (1) the age gap, 0.2 years younger (29.6 vs 29.8); (2) recent activity, fights in the last two years: 4 vs 0; (3) late-round output, fights that went past round 2: 1 vs 0. What it weighs most toward Alik Lorenz: the rating gap, a 18-point rating edge (1,500 vs 1,482)."
+    }
+  ],
+  "unresolved_bouts": []
+}

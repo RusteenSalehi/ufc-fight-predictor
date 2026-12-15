@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "kind": "prediction_archive",
+  "published_at": "2026-11-18T05:18:16Z",
+  "event": {
+    "event_key": "wp:84550271",
+    "name": "UFC 336: Van vs. Kape",
+    "date": "2027-01-30",
+    "wikipedia_page": "UFC 336",
+    "wikipedia_revision": 1386179171
+  },
+  "model_version": "xgboost-a586af7b-609ecab1",
+  "content_sha256": "5cfb979b0779c4d2a2a28697cd6311e35204b75c0b1922b8ca743c74f8f953a5",
+  "bouts": [
+    {
+      "bout_id": "wb4116dc377e90df0f",
+      "order": 0,
+      "weight_class": "Flyweight",
+      "fighter_a": {
+        "name": "Joshua Van",
+        "ref": "17e97649403ba428",
+        "provisional": false,
+        "wikipedia_page": "Joshua Van"
+      },
+      "fighter_b": {
+        "name": "Manel Kape",
+        "ref": "5d1b7e3dd9e11074",
+        "provisional": false,
+        "wikipedia_page": "Manel Kape"
+      },
+      "prediction_id": 75,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "8ae663d605bb4c2fe9b66c2dcb098e7a07ddb7b48468e3e1cd0f7b93ffe4898b",
+      "p_fighter_a": 0.6706138251300383,
+      "p_fighter_b": 0.3293861748699617,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [],
+      "why_summary": "The model favours Joshua Van (67%). What it weighs most toward Joshua Van: (1) the age gap, 7.9 years younger (25.3 vs 33.2); (2) the rating gap, a 75-point rating edge (1,806 vs 1,731); (3) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +3.96 vs +1.18. What it weighs most toward Manel Kape: significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: +0.16 vs +1.71."
+    },
+    {
+      "bout_id": "wb453b81fcbb36737c",
+      "order": 1,
+      "weight_class": "Welterweight",
+      "fighter_a": {
+        "name": "Carlos Prates",
+        "ref": "7ee0fd831c0fe7c3",
+        "provisional": false,
+        "wikipedia_page": "Carlos Prates"
+      },
+      "fighter_b": {
+        "name": "Michael Morales",
+        "ref": "c32aeb1a59e6272d",
+        "provisional": false,
+        "wikipedia_page": "Michael Morales (fighter)"
+      },
+      "prediction_id": 76,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "fd504d0572a19ca6fa254d950d51e4fb1b009e6fa8c5a054a9012f12d83cfa81",
+      "p_fighter_a": 0.3448016655052183,
+      "p_fighter_b": 0.6551983344947817,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [],
+      "why_summary": "The model favours Michael Morales (66%). What it weighs most toward Michael Morales: (1) the age gap, 5.9 years younger (27.6 vs 33.5); (2) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +1.82 vs +1.06; (3) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -0.39 vs +0.06. What it weighs most toward Carlos Prates: the opposition faced, past opponents rated 41 points higher on average (1,692 vs 1,651)."
+    },
+    {
+      "bout_id": "wb0dd0443137d69803",
+      "order": 2,
+      "weight_class": "Lightweight",
+      "fighter_a": {
+        "name": "Lance Gibson Jr.",
+        "ref": "07bc580bdf3eb9c8",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Michael Johnson",
+        "ref": "511e82663651438d",
+        "provisional": false,
+        "wikipedia_page": "Michael Johnson (fighter)"
+      },
+      "prediction_id": 77,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "542a225df8091b62b1fdeecdc98aaa837707f037dcb6c523ece4f174e8b021b9",
+      "p_fighter_a": 0.8044742100462084,
+      "p_fighter_b": 0.19552578995379155,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [
+        "attribute gap: no height, reach, stance for Lance Gibson Jr."
+      ],
+      "why_summary": "The model favours Lance Gibson Jr. (80%). What it weighs most toward Lance Gibson Jr.: (1) the age gap, 8.7 years younger (32.0 vs 40.7); (2) the opposition faced, past opponents rated 24 points higher on average (1,602 vs 1,577); (3) significant-strike accuracy, relative to what was expected against those opponents, recent fights weighted most: +3 pts vs -5 pts. What it weighs most toward Michael Johnson: significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +0.14 vs -0.57."
+    },
+    {
+      "bout_id": "wbf81370dd890618e9",
+      "order": 3,
+      "weight_class": "Bantamweight",
+      "fighter_a": {
+        "name": "Serhiy Sidey",
+        "ref": "1a2bf44edb8055b6",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Louis Lee Scott",
+        "ref": "4327506eb9ee342f",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 78,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "8f1d577c1694d2dd86a4919ec0aa2a81bd4ef590b437c94b9c5e15790ce30d0c",
+      "p_fighter_a": 0.5957094525803422,
+      "p_fighter_b": 0.40429054741965775,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [
+        "debut: Louis Lee Scott has no earlier UFC bout in the dataset"
+      ],
+      "why_summary": "The model favours Serhiy Sidey (60%). What it weighs most toward Serhiy Sidey: (1) the rating gap, a 53-point rating edge (1,553 vs 1,500); (2) the height difference, 8 cm taller (180 vs 173 cm); (3) recent activity, fights in the last two years: 1 vs 0. What it weighs most toward Louis Lee Scott: the age gap, 3.6 years younger (26.9 vs 30.6)."
+    },
+    {
+      "bout_id": "wb1de3179e6370da59",
+      "order": 4,
+      "weight_class": "Welterweight",
+      "fighter_a": {
+        "name": "Cameron Nelson",
+        "ref": "34d4cae19105eb68",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Sean Clancy Jr.",
+        "ref": "c02862a5f6d3fbd0",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 79,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "558fc6b4c07d93246a48525584736d27ce5d6cf11ef7f0f9ef5a7c2118002b79",
+      "p_fighter_a": 0.5331564517755809,
+      "p_fighter_b": 0.4668435482244191,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [
+        "debut: Sean Clancy Jr. has no earlier UFC bout in the dataset"
+      ],
+      "why_summary": "The model favours Cameron Nelson (53%). What it weighs most toward Cameron Nelson: (1) the rating gap, a 37-point rating edge (1,537 vs 1,500); (2) recent activity, fights in the last two years: 1 vs 0; (3) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -0.55 vs no data. What it weighs most toward Sean Clancy Jr.: the age gap, 4.3 years younger (24.2 vs 28.5)."
+    }
+  ],
+  "unresolved_bouts": []
+}

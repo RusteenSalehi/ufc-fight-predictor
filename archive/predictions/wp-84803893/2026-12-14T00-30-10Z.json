@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "kind": "prediction_archive",
+  "published_at": "2026-12-14T00:30:10Z",
+  "event": {
+    "event_key": "wp:84803893",
+    "name": "UFC 337: Strickland vs. Imavov 2",
+    "date": "2027-02-20",
+    "wikipedia_page": "UFC 337",
+    "wikipedia_revision": 1391372399
+  },
+  "model_version": "xgboost-a586af7b-609ecab1",
+  "content_sha256": "8f27b2bcab2898d6fdb3cfcfb64b351ce2da0c25f145947a804303c36704253b",
+  "bouts": [
+    {
+      "bout_id": "wb66983ce75d0751f4",
+      "order": 0,
+      "weight_class": "Middleweight",
+      "fighter_a": {
+        "name": "Sean Strickland",
+        "ref": "0d8011111be000b2",
+        "provisional": false,
+        "wikipedia_page": "Sean Strickland"
+      },
+      "fighter_b": {
+        "name": "Nassourdine Imavov",
+        "ref": "881bf86d4cba8578",
+        "provisional": false,
+        "wikipedia_page": "Nassourdine Imavov"
+      },
+      "prediction_id": 180,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-12-14T00:30:10Z",
+      "inputs_sha256": "aa9d9bb9917c9df45c73eff52013d1946524080f17d98688c2ee01a1a45c5d39",
+      "p_fighter_a": 0.3437151911564572,
+      "p_fighter_b": 0.6562848088435428,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Nassourdine Imavov (66%). What it weighs most toward Nassourdine Imavov: (1) the age gap, 5.0 years younger (31.0 vs 36.0); (2) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -0.66 vs +0.51; (3) significant-strike accuracy, relative to what was expected against those opponents, recent fights weighted most: +11 pts vs -4 pts. What it weighs most toward Sean Strickland: significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +2.58 vs +0.43."
+    },
+    {
+      "bout_id": "wb1fc6d48ce543870d",
+      "order": 1,
+      "weight_class": "Welterweight",
+      "fighter_a": {
+        "name": "Jorge Masvidal",
+        "ref": "47b9e0e7703a4868",
+        "provisional": false,
+        "wikipedia_page": "Jorge Masvidal"
+      },
+      "fighter_b": {
+        "name": "Mike Perry",
+        "ref": "f2b6fdb20675b11c",
+        "provisional": false,
+        "wikipedia_page": "Mike Perry (fighter)"
+      },
+      "prediction_id": 181,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-12-14T00:30:10Z",
+      "inputs_sha256": "78e41b405f2a793068925c78439631740ad043b5adc6bed1444d9aaf60cb49b1",
+      "p_fighter_a": 0.5963195126959864,
+      "p_fighter_b": 0.4036804873040136,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Jorge Masvidal (60%). What it weighs most toward Jorge Masvidal: (1) the rating gap, a 128-point rating edge (1,679 vs 1,550); (2) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -0.20 vs +0.53; (3) damage absorbed so far, head strikes absorbed per minute, recent fights weighted most: 2.21 vs 2.79. What it weighs most toward Mike Perry: the age gap, 6.8 years younger (35.4 vs 42.3)."
+    }
+  ],
+  "unresolved_bouts": []
+}

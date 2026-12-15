@@ -1,0 +1,401 @@
+{
+  "schema_version": 2,
+  "kind": "prediction_archive",
+  "published_at": "2026-12-04T22:43:49Z",
+  "event": {
+    "event_key": "wp:84365112",
+    "name": "UFC Fight Night: Adesanya vs. Kopylov",
+    "date": "2026-12-05",
+    "wikipedia_page": "UFC Fight Night: Adesanya vs. Kopylov",
+    "wikipedia_revision": 1389418450
+  },
+  "model_version": "xgboost-a586af7b-609ecab1",
+  "content_sha256": "9936d803558b798bc57856d9dfe13c5d54f91dc13cb4acdafa1dfca197586ed9",
+  "bouts": [
+    {
+      "bout_id": "wb0d800c7d555f3512",
+      "order": 0,
+      "weight_class": "Middleweight",
+      "fighter_a": {
+        "name": "Israel Adesanya",
+        "ref": "1338e2c7480bdf9e",
+        "provisional": false,
+        "wikipedia_page": "Israel Adesanya"
+      },
+      "fighter_b": {
+        "name": "Roman Kopylov",
+        "ref": "9d83f6da776ff7d6",
+        "provisional": false,
+        "wikipedia_page": "Roman Kopylov"
+      },
+      "prediction_id": 116,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-12-03T18:14:33Z",
+      "inputs_sha256": "25fba8c3003962a3c31e0663a7ef35d2994cd326a3c99fe26260ee69b3d54b41",
+      "p_fighter_a": 0.5806113567818131,
+      "p_fighter_b": 0.4193886432181869,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Israel Adesanya (58%). What it weighs most toward Israel Adesanya: (1) the opposition faced, past opponents rated 148 points higher on average (1,718 vs 1,570); (2) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -0.61 vs +0.44; (3) takedown accuracy, last 3 fights: 0% vs 100%. What it weighs most toward Roman Kopylov: the age gap, 1.8 years younger (35.6 vs 37.4)."
+    },
+    {
+      "bout_id": "wb1451c66f8fde0085",
+      "order": 1,
+      "weight_class": "Welterweight",
+      "fighter_a": {
+        "name": "Ian Machado Garry",
+        "ref": "442c9011034ae1fd",
+        "provisional": false,
+        "wikipedia_page": "Ian Machado Garry"
+      },
+      "fighter_b": {
+        "name": "Yaroslav Amosov",
+        "ref": "f139d6836efd43dd",
+        "provisional": false,
+        "wikipedia_page": "Yaroslav Amosov"
+      },
+      "prediction_id": 54,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "eb4cc7311dcc9cc7eb7811f3db17eefe8e0306bcbfcdc184b43144a86fada5ce",
+      "p_fighter_a": 0.6358656178313511,
+      "p_fighter_b": 0.3641343821686489,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [
+        "attribute gap: no height, reach, stance for Yaroslav Amosov"
+      ],
+      "why_summary": "The model favors Ian Machado Garry (64%). What it weighs most toward Ian Machado Garry: (1) the rating gap, a 118-point rating edge (1,781 vs 1,663); (2) the age gap, 4.2 years younger (29.0 vs 33.2); (3) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +0.38 vs -0.31. What it weighs most toward Yaroslav Amosov: takedowns per 15 minutes, relative to what was expected against those opponents, career: +3.70 vs -0.14."
+    },
+    {
+      "bout_id": "wba304bdc0dd00b5e8",
+      "order": 2,
+      "weight_class": "Featherweight",
+      "fighter_a": {
+        "name": "Luke Riley",
+        "ref": "b1de86d835638319",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Gabriel Santos",
+        "ref": "f2f140ce7532e327",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 87,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "5dfeb4e087c4202fc21aee4a45fd52c78e6a9c07f620310d4afbfe4345b42087",
+      "p_fighter_a": 0.5390617876465033,
+      "p_fighter_b": 0.46093821235349675,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [
+        "attribute gap: no height, reach, stance for Luke Riley"
+      ],
+      "why_summary": "The model favors Luke Riley (54%). What it weighs most toward Luke Riley: (1) the age gap, 2.6 years younger (27.4 vs 30.0); (2) the rating gap, a 108-point rating edge (1,628 vs 1,519); (3) significant-strike defense, relative to what was expected against those opponents, recent fights weighted most: +7 pts vs -5 pts. What it weighs most toward Gabriel Santos: takedowns per 15 minutes, relative to what was expected against those opponents, recent fights weighted most: +1.32 vs -0.56."
+    },
+    {
+      "bout_id": "wb0ba4bcbad9874b6a",
+      "order": 3,
+      "weight_class": "Welterweight",
+      "fighter_a": {
+        "name": "Levan Chokheli",
+        "ref": "a69a7120cf26669d",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Islam Dulatov",
+        "ref": "e803242fb2e41112",
+        "provisional": false,
+        "wikipedia_page": "Islam Dulatov"
+      },
+      "prediction_id": 56,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "944c5ef31d7d8c352b2cfa8aa66da3df331aa695955d4b6f77c275e7f84cf416",
+      "p_fighter_a": 0.5534230513334023,
+      "p_fighter_b": 0.4465769486665977,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Levan Chokheli (55%). What it weighs most toward Levan Chokheli: (1) significant-strike defense, relative to what was expected against those opponents, recent fights weighted most: +45 pts vs -6 pts; (2) share of cage time controlled by opponents, recent fights weighted most: 0% vs 24%; (3) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +0.23 vs +0.06. What it weighs most toward Islam Dulatov: the age gap, 1.8 years younger (28.3 vs 30.2)."
+    },
+    {
+      "bout_id": "wbcfdd4ab2686199cf",
+      "order": 4,
+      "weight_class": "Lightweight",
+      "fighter_a": {
+        "name": "Mairon Santos",
+        "ref": "480779d7f9a424d3",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Akbar Abdullaev",
+        "ref": "24cb8f04de1310cb",
+        "provisional": false,
+        "wikipedia_page": "Akbar Abdullaev"
+      },
+      "prediction_id": 57,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "3410ded2eafbd54fa554f26c518f678a656a8b804f68517646bf70ab3f7cfa0d",
+      "p_fighter_a": 0.7702216334209687,
+      "p_fighter_b": 0.22977836657903128,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [
+        "debut: Akbar Abdullaev has no earlier UFC bout in the dataset",
+        "attribute gap: no stance for Akbar Abdullaev"
+      ],
+      "why_summary": "The model favors Mairon Santos (77%). What it weighs most toward Mairon Santos: (1) the rating gap, a 170-point rating edge (1,670 vs 1,500); (2) the age gap, 2.7 years younger (26.5 vs 29.2); (3) recent activity, fights in the last two years: 3 vs 0. What it weighs most toward Akbar Abdullaev: the height difference, 5 cm taller (175 vs 170 cm)."
+    },
+    {
+      "bout_id": "wb278e7a7a0a57eb34",
+      "order": 5,
+      "weight_class": "Light Heavyweight",
+      "fighter_a": {
+        "name": "Magomed Tuchalov",
+        "ref": "bc5a51159ec2fdf2",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Ion Cuțelaba",
+        "ref": "cd13728ae1151f46",
+        "provisional": false,
+        "wikipedia_page": "Ion Cuțelaba"
+      },
+      "prediction_id": 86,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "ec54155998aeb1ecdf7c8710eafbc15559ffab47258fdb547d523612f68dc07a",
+      "p_fighter_a": 0.6701833442994016,
+      "p_fighter_b": 0.32981665570059837,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [
+        "attribute gap: no height, reach, stance for Magomed Tuchalov"
+      ],
+      "why_summary": "The model favors Magomed Tuchalov (67%). What it weighs most toward Magomed Tuchalov: (1) the age gap, 6.0 years younger (26.9 vs 33.0); (2) damage absorbed so far, head strikes absorbed per minute, recent fights weighted most: 1.71 vs 2.52; (3) significant-strike defense, relative to what was expected against those opponents, recent fights weighted most: +10 pts vs -10 pts. What it weighs most toward Ion Cuțelaba: the opposition faced, past opponents rated 145 points higher on average (1,566 vs 1,421)."
+    },
+    {
+      "bout_id": "wb0d3d9a1aae836521",
+      "order": 6,
+      "weight_class": "Light Heavyweight",
+      "fighter_a": {
+        "name": "Uran Satybaldiev",
+        "ref": "02f484417a6fa69d",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Ivan Gnizditskiy",
+        "ref": "057a241e4ba90c4d",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 60,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "ad2eb2c0e6e2cbb76e8084e866a5fe77581eeed99351fa0b7778ca4a878caf7b",
+      "p_fighter_a": 0.5157938923305804,
+      "p_fighter_b": 0.4842061076694196,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [
+        "debut: Ivan Gnizditskiy has no earlier UFC bout in the dataset",
+        "attribute gap: no height, reach, stance for Ivan Gnizditskiy"
+      ],
+      "why_summary": "The model favors Uran Satybaldiev (52%). What it weighs most toward Uran Satybaldiev: (1) the rating gap, a 19-point rating edge (1,519 vs 1,500); (2) recent activity, fights in the last two years: 2 vs 0; (3) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -0.30 vs no data. What it weighs most toward Ivan Gnizditskiy: the age gap, 1.7 years younger (30.6 vs 32.3)."
+    },
+    {
+      "bout_id": "wb1b963aaa89885c90",
+      "order": 7,
+      "weight_class": "Bantamweight",
+      "fighter_a": {
+        "name": "Abdul Hussein",
+        "ref": "0e6bc8d1d6c0ad90",
+        "provisional": false,
+        "wikipedia_page": "Abdul Hussein (fighter)"
+      },
+      "fighter_b": {
+        "name": "Hecher Sosa",
+        "ref": "ec3bd30378d63dd1",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 64,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "4068ea0c59e4fe81406307742142fd786d04ee6a4055dea57bf17fc90595a8fb",
+      "p_fighter_a": 0.6215318872293503,
+      "p_fighter_b": 0.37846811277064973,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Abdul Hussein (62%). What it weighs most toward Abdul Hussein: (1) the age gap, 1.9 years younger (29.3 vs 31.3); (2) significant-strike accuracy, relative to what was expected against those opponents, recent fights weighted most: +23 pts vs -3 pts; (3) share of cage time controlled by opponents, recent fights weighted most: 10% vs 21%. What it weighs most toward Hecher Sosa: the opposition faced, past opponents rated 49 points higher on average (1,461 vs 1,412)."
+    },
+    {
+      "bout_id": "wbe384b0dc834caecb",
+      "order": 8,
+      "weight_class": "Lightweight",
+      "fighter_a": {
+        "name": "Mateusz Rębecki",
+        "ref": "849c5d9979df5357",
+        "provisional": false,
+        "wikipedia_page": "Mateusz Rębecki"
+      },
+      "fighter_b": {
+        "name": "Elves Brener",
+        "ref": "48a9a128784d53d1",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 89,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "c81f0339415a6dfa00220d62f2438eb78e8a6062e502821af2700ccdb4cd2deb",
+      "p_fighter_a": 0.5653304689431334,
+      "p_fighter_b": 0.43466953105686656,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Mateusz Rębecki (57%). What it weighs most toward Mateusz Rębecki: (1) takedowns per 15 minutes, relative to what was expected against those opponents, recent fights weighted most: +1.10 vs -0.86; (2) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: +0.53 vs +1.10; (3) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +1.69 vs +0.83. What it weighs most toward Elves Brener: the age gap, 4.9 years younger (29.2 vs 34.1)."
+    },
+    {
+      "bout_id": "wba0feff1fe2c23e30",
+      "order": 9,
+      "weight_class": "Middleweight",
+      "fighter_a": {
+        "name": "Modestino Rodrigues",
+        "ref": "48e43b65f7838878",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Matthieu Letho Duclos",
+        "ref": "ec322adbabbfa6e7",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 63,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "1b175b7ed64a98de09d2685d90830597939e1842b777e1244273dd26c508a4d2",
+      "p_fighter_a": 0.4726953062809618,
+      "p_fighter_b": 0.5273046937190382,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [
+        "debut: Modestino Rodrigues has no earlier UFC bout in the dataset",
+        "attribute gap: no height, reach, stance for Modestino Rodrigues"
+      ],
+      "why_summary": "The model favors Matthieu Letho Duclos (53%). What it weighs most toward Matthieu Letho Duclos: (1) the rating gap, a 63-point rating edge (1,563 vs 1,500); (2) recent activity, fights in the last two years: 1 vs 0; (3) damage absorbed so far, knockdowns absorbed per 15 minutes, last 5 fights: 0.27 vs no data. What it weighs most toward Modestino Rodrigues: the age gap, 8.5 years younger (23.2 vs 31.7)."
+    },
+    {
+      "bout_id": "wbd9e4d5f78cf4c4d1",
+      "order": 10,
+      "weight_class": "Flyweight",
+      "fighter_a": {
+        "name": "Bruno Gustavo da Silva",
+        "ref": "294aa73dbf37d281",
+        "provisional": false,
+        "wikipedia_page": "Bruno Gustavo da Silva"
+      },
+      "fighter_b": {
+        "name": "Jafel Filho",
+        "ref": "65adf3856c4d9256",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 59,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "2f1cbe9a7892531a6734df1d96ad3576f804b5fc6569e5e69163c0db2538f954",
+      "p_fighter_a": 0.4237272835381922,
+      "p_fighter_b": 0.5762727164618078,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Jafel Filho (58%). What it weighs most toward Jafel Filho: (1) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -1.02 vs +0.86; (2) the age gap, 3.1 years younger (33.6 vs 36.7); (3) damage absorbed so far, head strikes absorbed per minute, recent fights weighted most: 1.21 vs 3.40. What it weighs most toward Bruno Gustavo da Silva: significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +0.38 vs -1.22."
+    },
+    {
+      "bout_id": "wbb61dedeacae5bd88",
+      "order": 11,
+      "weight_class": "Bantamweight",
+      "fighter_a": {
+        "name": "Pavel Andrusca",
+        "ref": "93f9c19ae41d2a97",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Mehemmedeli Osmanli",
+        "ref": "2bbdbc925f4323ac",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 62,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "bc4dda172966b51eb4febe00a295553c8ec5499674442da4b33dc065507d18f4",
+      "p_fighter_a": 0.7475405004518739,
+      "p_fighter_b": 0.2524594995481261,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [
+        "attribute gap: no height, reach, stance for Mehemmedeli Osmanli"
+      ],
+      "why_summary": "The model favors Pavel Andrusca (75%). What it weighs most toward Pavel Andrusca: (1) the rating gap, a 107-point rating edge (1,565 vs 1,458); (2) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -1.70 vs -0.12; (3) takedowns per 15 minutes, relative to what was expected against those opponents, recent fights weighted most: +1.43 vs -0.19. What it weighs most toward Mehemmedeli Osmanli: the age gap, 2.2 years younger (22.3 vs 24.6)."
+    },
+    {
+      "bout_id": "wb814f363b43e7d23e",
+      "order": 12,
+      "weight_class": "Middleweight",
+      "fighter_a": {
+        "name": "Marco Tulio",
+        "ref": "9384e71bca6c409d",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Park Jun-yong",
+        "ref": "285ae0b4a68221f4",
+        "provisional": false,
+        "wikipedia_page": "Jun Yong Park"
+      },
+      "prediction_id": 88,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "f968cd47086b324c30ecf6f717f4607db76b20fe814b8acedcaac3eb4ae7313b",
+      "p_fighter_a": 0.5858692487649672,
+      "p_fighter_b": 0.41413075123503285,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Marco Tulio (59%). What it weighs most toward Marco Tulio: (1) the age gap, 3.3 years younger (32.5 vs 35.8); (2) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -0.66 vs +0.42; (3) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +1.34 vs +1.05. What it weighs most toward Park Jun-yong: the rating gap, a 103-point rating edge (1,621 vs 1,518)."
+    },
+    {
+      "bout_id": "wbe403f99a2f27a857",
+      "order": 13,
+      "weight_class": "Middleweight",
+      "fighter_a": {
+        "name": "Anvarbek Daniyalbekov",
+        "ref": "859e0dafd04fe1ca",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Robert Bryczek",
+        "ref": "f96856f9d69fd7e4",
+        "provisional": false,
+        "wikipedia_page": "Robert Bryczek"
+      },
+      "prediction_id": 117,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-12-03T18:14:33Z",
+      "inputs_sha256": "fa959b7e8a4f6337b32c69f951ee9acdb4f062aeecb0ad597aac4e5005227dfb",
+      "p_fighter_a": 0.5820991517443938,
+      "p_fighter_b": 0.41790084825560625,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [
+        "debut: Anvarbek Daniyalbekov has no earlier UFC bout in the dataset",
+        "attribute gap: no height, reach, stance for Anvarbek Daniyalbekov"
+      ],
+      "why_summary": "The model favors Anvarbek Daniyalbekov (58%). What it weighs most toward Anvarbek Daniyalbekov: (1) the age gap, 4.9 years younger (31.5 vs 36.4); (2) the rating gap, a 29-point rating edge (1,500 vs 1,471); (3) the UFC record, UFC losses: 0 vs 3. What it weighs most toward Robert Bryczek: recent activity, fights in the last two years: 3 vs 0."
+    }
+  ],
+  "unresolved_bouts": []
+}

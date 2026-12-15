@@ -1,0 +1,1480 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-14T00:51:56Z",
+  "kind": "upcoming",
+  "model": {
+    "version": "xgboost-a586af7b-609ecab1",
+    "status": "production refit; no held-out test; recipe validated by the candidate",
+    "parent": "xgboost-ed7a4d35-852c380d"
+  },
+  "dataset": {
+    "source_commit": "32a944381ee622963a979cc40fa6a9c12d401f4e",
+    "last_event": "2026-12-12"
+  },
+  "staleness": {
+    "status": "current",
+    "dataset_last_event": "2026-12-12",
+    "missing_events": []
+  },
+  "events": [
+    {
+      "event_key": "wp:84446476",
+      "name": "UFC Fight Night: Rodríguez vs. Garcia",
+      "date": "2027-01-16",
+      "wikipedia_page": "UFC Fight Night: Rodríguez vs. Garcia",
+      "wikipedia_revision": 1387605195,
+      "card_checked_at": "2026-12-14T00:51:56Z",
+      "bouts": [
+        {
+          "bout_id": "wb90963d1865875927",
+          "order": 0,
+          "segment": "Fight card",
+          "weight_class": "Featherweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Yair Rodríguez",
+            "ref": "cbf5e6f231b55443",
+            "provisional": false,
+            "wikipedia_page": "Yair Rodríguez"
+          },
+          "fighter_b": {
+            "name": "Steve Garcia",
+            "ref": "97cf1a2c7c5e7889",
+            "provisional": false,
+            "wikipedia_page": "Steve Garcia"
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.53129471875987,
+          "p_fighter_b": 0.46870528124013,
+          "predicted_winner": "fighter_a",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wb90963d1865875927.json"
+        },
+        {
+          "bout_id": "wb558c26197a34d774",
+          "order": 1,
+          "segment": "Fight card",
+          "weight_class": "Welterweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Daniel Rodriguez",
+            "ref": "8a1f3b5c526cd6e6",
+            "provisional": false,
+            "wikipedia_page": "Daniel Rodriguez (fighter)"
+          },
+          "fighter_b": {
+            "name": "Roberto Soldić",
+            "ref": "5a229cbd9cdd28ca",
+            "provisional": false,
+            "wikipedia_page": "Roberto Soldić"
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.2946365748226384,
+          "p_fighter_b": 0.7053634251773616,
+          "predicted_winner": "fighter_b",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": true,
+          "limited_data_reasons": [
+            "attribute gap: no stance for Roberto Soldić"
+          ],
+          "stale_stats": false,
+          "detail": "bouts/wb558c26197a34d774.json"
+        },
+        {
+          "bout_id": "wb439cd0cb5412654b",
+          "order": 2,
+          "segment": "Fight card",
+          "weight_class": "Welterweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Geoff Neal",
+            "ref": "b997be68943010fc",
+            "provisional": false,
+            "wikipedia_page": "Geoff Neal"
+          },
+          "fighter_b": {
+            "name": "Chris Curtis",
+            "ref": "5442f1bc4b47eaf3",
+            "provisional": false,
+            "wikipedia_page": "Chris Curtis (fighter)"
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.7161651635434734,
+          "p_fighter_b": 0.28383483645652663,
+          "predicted_winner": "fighter_a",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wb439cd0cb5412654b.json"
+        },
+        {
+          "bout_id": "wb5b16afbd41f640f4",
+          "order": 3,
+          "segment": "Fight card",
+          "weight_class": "Welterweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Chidi Njokuani",
+            "ref": "c68c68efaa5ca6ef",
+            "provisional": false,
+            "wikipedia_page": "Chidi Njokuani"
+          },
+          "fighter_b": {
+            "name": "Ignacio Bahamondes",
+            "ref": "e4a47b07044ddd72",
+            "provisional": false,
+            "wikipedia_page": "Ignacio Bahamondes"
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.3130761187672354,
+          "p_fighter_b": 0.6869238812327646,
+          "predicted_winner": "fighter_b",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wb5b16afbd41f640f4.json"
+        },
+        {
+          "bout_id": "wb36d5e55b34b7414e",
+          "order": 4,
+          "segment": "Fight card",
+          "weight_class": "Heavyweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Ryan Spann",
+            "ref": "a67f5afa8d6a1b80",
+            "provisional": false,
+            "wikipedia_page": "Ryan Spann"
+          },
+          "fighter_b": {
+            "name": "Louie Sutherland",
+            "ref": "cdb7b38b1b357f26",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.3179717781250292,
+          "p_fighter_b": 0.6820282218749708,
+          "predicted_winner": "fighter_b",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wb36d5e55b34b7414e.json"
+        },
+        {
+          "bout_id": "wb4e6b1c950ffe817c",
+          "order": 5,
+          "segment": "Fight card",
+          "weight_class": "Heavyweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Kennedy Nzechukwu",
+            "ref": "8667caa0451d245b",
+            "provisional": false,
+            "wikipedia_page": "Kennedy Nzechukwu"
+          },
+          "fighter_b": {
+            "name": "Elisha Ellison",
+            "ref": "87e4a3a5080ee7ce",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.6932248798886437,
+          "p_fighter_b": 0.3067751201113563,
+          "predicted_winner": "fighter_a",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wb4e6b1c950ffe817c.json"
+        },
+        {
+          "bout_id": "wb0a26e9b1f976bd38",
+          "order": 6,
+          "segment": "Fight card",
+          "weight_class": "Middleweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Gilbert Urbina",
+            "ref": "b12fb759e02378de",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "fighter_b": {
+            "name": "Robert Valentin",
+            "ref": "0cd0456d6029cec2",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.6553669021135523,
+          "p_fighter_b": 0.3446330978864477,
+          "predicted_winner": "fighter_a",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wb0a26e9b1f976bd38.json"
+        },
+        {
+          "bout_id": "wb47f32d12f0a00c14",
+          "order": 7,
+          "segment": "Fight card",
+          "weight_class": "Flyweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Alden Coria",
+            "ref": "5e9ca8dd7d783a75",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "fighter_b": {
+            "name": "Michael Aljarouj",
+            "ref": "22e3458965d5d08a",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.7181679834996201,
+          "p_fighter_b": 0.2818320165003799,
+          "predicted_winner": "fighter_a",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": true,
+          "limited_data_reasons": [
+            "attribute gap: no height, reach, stance for Michael Aljarouj"
+          ],
+          "stale_stats": false,
+          "detail": "bouts/wb47f32d12f0a00c14.json"
+        },
+        {
+          "bout_id": "wb815d846678f891a9",
+          "order": 8,
+          "segment": "Fight card",
+          "weight_class": "Lightweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Carlos Diego Ferreira",
+            "ref": "f53d4f21d1b5f2dc",
+            "provisional": false,
+            "wikipedia_page": "Carlos Diego Ferreira"
+          },
+          "fighter_b": {
+            "name": "MarQuel Mederos",
+            "ref": "e2be0c1a9b886d92",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.45453941073156934,
+          "p_fighter_b": 0.5454605892684307,
+          "predicted_winner": "fighter_b",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:35:17Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wb815d846678f891a9.json"
+        },
+        {
+          "bout_id": "wb7e7ddc67d9701946",
+          "order": 9,
+          "segment": "Fight card",
+          "weight_class": "Lightweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Magomed Zaynukov",
+            "ref": "04ff3a711504d6b3",
+            "provisional": false,
+            "wikipedia_page": "Magomed Zaynukov"
+          },
+          "fighter_b": {
+            "name": "Piero Guaylupo",
+            "ref": "b4e8867d60ef0e69",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.4620210360807028,
+          "p_fighter_b": 0.5379789639192972,
+          "predicted_winner": "fighter_b",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-11-24T22:23:05Z",
+          "limited_data": true,
+          "limited_data_reasons": [
+            "debut: Piero Guaylupo has no earlier UFC bout in the dataset",
+            "attribute gap: no height, reach, stance for Piero Guaylupo"
+          ],
+          "stale_stats": false,
+          "detail": "bouts/wb7e7ddc67d9701946.json"
+        },
+        {
+          "bout_id": "wb9fd1238cb62fded3",
+          "order": 10,
+          "segment": "Fight card",
+          "weight_class": "Bantamweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "John Garza",
+            "ref": "a54b961a1f8be1d5",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "fighter_b": {
+            "name": "Toshiomi Kazama",
+            "ref": "148bb103cfbf123e",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.8199585488417226,
+          "p_fighter_b": 0.1800414511582774,
+          "predicted_winner": "fighter_a",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wb9fd1238cb62fded3.json"
+        },
+        {
+          "bout_id": "wb5a31621297443d51",
+          "order": 11,
+          "segment": "Fight card",
+          "weight_class": "Heavyweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Steven Asplund",
+            "ref": "e56cee1ad697db04",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "fighter_b": {
+            "name": "Gökhan Saricam",
+            "ref": "1a97a3ef4c758fae",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.7033637361113494,
+          "p_fighter_b": 0.2966362638886506,
+          "predicted_winner": "fighter_a",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": true,
+          "limited_data_reasons": [
+            "attribute gap: no height, reach, stance for Gökhan Saricam"
+          ],
+          "stale_stats": false,
+          "detail": "bouts/wb5a31621297443d51.json"
+        },
+        {
+          "bout_id": "wba496117b82e2af2f",
+          "order": 12,
+          "segment": "Fight card",
+          "weight_class": "Women's Strawweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Sam Hughes",
+            "ref": "e94085e821bd81de",
+            "provisional": false,
+            "wikipedia_page": "Sam Hughes (fighter)"
+          },
+          "fighter_b": {
+            "name": "Karolina Kowalkiewicz",
+            "ref": "d7c3816669784109",
+            "provisional": false,
+            "wikipedia_page": "Karolina Kowalkiewicz"
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.8603651142211004,
+          "p_fighter_b": 0.1396348857788996,
+          "predicted_winner": "fighter_a",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-11-24T22:23:05Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wba496117b82e2af2f.json"
+        }
+      ],
+      "unresolved_bouts": []
+    },
+    {
+      "event_key": "wp:84648370",
+      "name": "UFC Fight Night: Bonfim vs. Brady",
+      "date": "2027-01-23",
+      "wikipedia_page": "UFC Fight Night: Bonfim vs. Brady",
+      "wikipedia_revision": 1391316797,
+      "card_checked_at": "2026-12-14T00:51:56Z",
+      "bouts": [
+        {
+          "bout_id": "wbb50335753cd48565",
+          "order": 0,
+          "segment": "Fight card",
+          "weight_class": "Welterweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Gabriel Bonfim",
+            "ref": "01641ba5df0c69b0",
+            "provisional": false,
+            "wikipedia_page": "Gabriel Bonfim"
+          },
+          "fighter_b": {
+            "name": "Sean Brady",
+            "ref": "45f7cb591c3ab00b",
+            "provisional": false,
+            "wikipedia_page": "Sean Brady (fighter)"
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.4343953774526832,
+          "p_fighter_b": 0.5656046225473168,
+          "predicted_winner": "fighter_b",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wbb50335753cd48565.json"
+        },
+        {
+          "bout_id": "wb748d401f8890300b",
+          "order": 1,
+          "segment": "Fight card",
+          "weight_class": "Featherweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Pat Sabatini",
+            "ref": "b8bbdeff718dbb7d",
+            "provisional": false,
+            "wikipedia_page": "Pat Sabatini"
+          },
+          "fighter_b": {
+            "name": "Vinicius Oliveira",
+            "ref": "18d01f7f8338ae72",
+            "provisional": false,
+            "wikipedia_page": "Vinicius Oliveira"
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.506382354475602,
+          "p_fighter_b": 0.493617645524398,
+          "predicted_winner": "fighter_a",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wb748d401f8890300b.json"
+        },
+        {
+          "bout_id": "wb789c5f3e46853c0f",
+          "order": 2,
+          "segment": "Fight card",
+          "weight_class": "Welterweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Neil Magny",
+            "ref": "84b3e7d38f2d2ec5",
+            "provisional": false,
+            "wikipedia_page": "Neil Magny"
+          },
+          "fighter_b": {
+            "name": "Daniil Donchenko",
+            "ref": "70dd69b6a703257e",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.16927003285199793,
+          "p_fighter_b": 0.8307299671480021,
+          "predicted_winner": "fighter_b",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wb789c5f3e46853c0f.json"
+        },
+        {
+          "bout_id": "wbcca72f991b02c3a4",
+          "order": 3,
+          "segment": "Fight card",
+          "weight_class": "Middleweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Azamat Bekoev",
+            "ref": "3bc3f60b21cddc6a",
+            "provisional": false,
+            "wikipedia_page": "Azamat Bekoev"
+          },
+          "fighter_b": {
+            "name": "Eric McConico",
+            "ref": "9508cc6184cb2450",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.59998937997647,
+          "p_fighter_b": 0.40001062002353005,
+          "predicted_winner": "fighter_a",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wbcca72f991b02c3a4.json"
+        },
+        {
+          "bout_id": "wb7a2fe5ec97e915fd",
+          "order": 4,
+          "segment": "Fight card",
+          "weight_class": "Featherweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Yadier del Valle",
+            "ref": "70380ccdc81915b8",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "fighter_b": {
+            "name": "Ezra Elliott",
+            "ref": "b852ad2b35354fcb",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.3243537528894834,
+          "p_fighter_b": 0.6756462471105166,
+          "predicted_winner": "fighter_b",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wb7a2fe5ec97e915fd.json"
+        },
+        {
+          "bout_id": "wbe247826f8c8f154f",
+          "order": 5,
+          "segment": "Fight card",
+          "weight_class": "Middleweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Trent Miller",
+            "ref": "2b6a37a97541a4fd",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "fighter_b": {
+            "name": "Nick Klein",
+            "ref": "7eaa5e31c2dd86aa",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.7274958149218629,
+          "p_fighter_b": 0.2725041850781371,
+          "predicted_winner": "fighter_a",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": true,
+          "limited_data_reasons": [
+            "debut: Trent Miller has no earlier UFC bout in the dataset"
+          ],
+          "stale_stats": false,
+          "detail": "bouts/wbe247826f8c8f154f.json"
+        },
+        {
+          "bout_id": "wb5e5fb789eba4c0bb",
+          "order": 6,
+          "segment": "Fight card",
+          "weight_class": "Featherweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Ramon Taveras",
+            "ref": "c5ccd878231c5407",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "fighter_b": {
+            "name": "Roman Puga",
+            "ref": "44f95ae20a6238e5",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.40417800092907663,
+          "p_fighter_b": 0.5958219990709234,
+          "predicted_winner": "fighter_b",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": true,
+          "limited_data_reasons": [
+            "debut: Roman Puga has no earlier UFC bout in the dataset",
+            "attribute gap: no height, reach, stance for Roman Puga"
+          ],
+          "stale_stats": false,
+          "detail": "bouts/wb5e5fb789eba4c0bb.json"
+        },
+        {
+          "bout_id": "wb67f16f8e015b05ed",
+          "order": 7,
+          "segment": "Fight card",
+          "weight_class": "Featherweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Jamall Emmers",
+            "ref": "e00a3dee329a51f7",
+            "provisional": false,
+            "wikipedia_page": "Jamall Emmers"
+          },
+          "fighter_b": {
+            "name": "Ramiro Jiménez",
+            "ref": "1c02b964466c10e4",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.5048809454139844,
+          "p_fighter_b": 0.4951190545860156,
+          "predicted_winner": "fighter_a",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": true,
+          "limited_data_reasons": [
+            "debut: Ramiro Jiménez has no earlier UFC bout in the dataset"
+          ],
+          "stale_stats": false,
+          "detail": "bouts/wb67f16f8e015b05ed.json"
+        },
+        {
+          "bout_id": "wbbd77e876f4356549",
+          "order": 8,
+          "segment": "Fight card",
+          "weight_class": "Women's Strawweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Anna Melisano",
+            "ref": "40a7ec5d1ad6ffa8",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "fighter_b": {
+            "name": "Marina Spasić",
+            "ref": "5847c1a960bb23af",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.47861008036931263,
+          "p_fighter_b": 0.5213899196306874,
+          "predicted_winner": "fighter_b",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-03T18:14:33Z",
+          "limited_data": true,
+          "limited_data_reasons": [
+            "attribute gap: no height, reach, stance for Marina Spasić"
+          ],
+          "stale_stats": false,
+          "detail": "bouts/wbbd77e876f4356549.json"
+        },
+        {
+          "bout_id": "wbcf1f6e75eb8ab0a7",
+          "order": 9,
+          "segment": "Fight card",
+          "weight_class": "Women's Bantamweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Smilla Sundell",
+            "ref": "b6a871a01c66438a",
+            "provisional": false,
+            "wikipedia_page": "Smilla Sundell"
+          },
+          "fighter_b": {
+            "name": "Melissa Mullins",
+            "ref": "bd532e9a2b93870c",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.676951482904074,
+          "p_fighter_b": 0.32304851709592597,
+          "predicted_winner": "fighter_a",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-03T18:14:33Z",
+          "limited_data": true,
+          "limited_data_reasons": [
+            "debut: Smilla Sundell has no earlier UFC bout in the dataset",
+            "attribute gap: no reach, stance for Smilla Sundell"
+          ],
+          "stale_stats": false,
+          "detail": "bouts/wbcf1f6e75eb8ab0a7.json"
+        }
+      ],
+      "unresolved_bouts": []
+    },
+    {
+      "event_key": "wp:84550271",
+      "name": "UFC 336: Van vs. Kape",
+      "date": "2027-01-30",
+      "wikipedia_page": "UFC 336",
+      "wikipedia_revision": 1391243401,
+      "card_checked_at": "2026-12-14T00:51:56Z",
+      "bouts": [
+        {
+          "bout_id": "wb4116dc377e90df0f",
+          "order": 0,
+          "segment": "Fight card",
+          "weight_class": "Flyweight",
+          "title_bout": true,
+          "fighter_a": {
+            "name": "Joshua Van",
+            "ref": "17e97649403ba428",
+            "provisional": false,
+            "wikipedia_page": "Joshua Van"
+          },
+          "fighter_b": {
+            "name": "Manel Kape",
+            "ref": "5d1b7e3dd9e11074",
+            "provisional": false,
+            "wikipedia_page": "Manel Kape"
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.6755134130997823,
+          "p_fighter_b": 0.3244865869002177,
+          "predicted_winner": "fighter_a",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wb4116dc377e90df0f.json"
+        },
+        {
+          "bout_id": "wb453b81fcbb36737c",
+          "order": 1,
+          "segment": "Fight card",
+          "weight_class": "Welterweight",
+          "title_bout": true,
+          "fighter_a": {
+            "name": "Carlos Prates",
+            "ref": "7ee0fd831c0fe7c3",
+            "provisional": false,
+            "wikipedia_page": "Carlos Prates"
+          },
+          "fighter_b": {
+            "name": "Michael Morales",
+            "ref": "c32aeb1a59e6272d",
+            "provisional": false,
+            "wikipedia_page": "Michael Morales (fighter)"
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.3498080696247444,
+          "p_fighter_b": 0.6501919303752556,
+          "predicted_winner": "fighter_b",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wb453b81fcbb36737c.json"
+        },
+        {
+          "bout_id": "wb0dd0443137d69803",
+          "order": 2,
+          "segment": "Fight card",
+          "weight_class": "Lightweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Lance Gibson Jr.",
+            "ref": "07bc580bdf3eb9c8",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "fighter_b": {
+            "name": "Michael Johnson",
+            "ref": "511e82663651438d",
+            "provisional": false,
+            "wikipedia_page": "Michael Johnson (fighter)"
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.8044742100462084,
+          "p_fighter_b": 0.19552578995379155,
+          "predicted_winner": "fighter_a",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": true,
+          "limited_data_reasons": [
+            "attribute gap: no height, reach, stance for Lance Gibson Jr."
+          ],
+          "stale_stats": false,
+          "detail": "bouts/wb0dd0443137d69803.json"
+        },
+        {
+          "bout_id": "wb2ca60162dbc2b095",
+          "order": 4,
+          "segment": "Fight card",
+          "weight_class": "Middleweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Marc-André Barriault",
+            "ref": "8e9eb3fc86db0f7d",
+            "provisional": false,
+            "wikipedia_page": "Marc-André Barriault"
+          },
+          "fighter_b": {
+            "name": "Tresean Gore",
+            "ref": "147e70aa6cc48cfc",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.33121339330318644,
+          "p_fighter_b": 0.6687866066968136,
+          "predicted_winner": "fighter_b",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wb2ca60162dbc2b095.json"
+        },
+        {
+          "bout_id": "wb38f4d04c9c2634ae",
+          "order": 5,
+          "segment": "Fight card",
+          "weight_class": "Heavyweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Gable Steveson",
+            "ref": "f7e856a73c96048e",
+            "provisional": false,
+            "wikipedia_page": "Gable Steveson"
+          },
+          "fighter_b": {
+            "name": "Terrance Chatman",
+            "ref": "23a81656507b56a3",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.48466942574998306,
+          "p_fighter_b": 0.5153305742500169,
+          "predicted_winner": "fighter_b",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": true,
+          "limited_data_reasons": [
+            "attribute gap: no height, reach, date of birth, stance for Terrance Chatman"
+          ],
+          "stale_stats": false,
+          "detail": "bouts/wb38f4d04c9c2634ae.json"
+        },
+        {
+          "bout_id": "wbf81370dd890618e9",
+          "order": 6,
+          "segment": "Fight card",
+          "weight_class": "Bantamweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Serhiy Sidey",
+            "ref": "1a2bf44edb8055b6",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "fighter_b": {
+            "name": "Louis Lee Scott",
+            "ref": "4327506eb9ee342f",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.5957094525803422,
+          "p_fighter_b": 0.40429054741965775,
+          "predicted_winner": "fighter_a",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": true,
+          "limited_data_reasons": [
+            "debut: Louis Lee Scott has no earlier UFC bout in the dataset"
+          ],
+          "stale_stats": false,
+          "detail": "bouts/wbf81370dd890618e9.json"
+        },
+        {
+          "bout_id": "wb1de3179e6370da59",
+          "order": 7,
+          "segment": "Fight card",
+          "weight_class": "Welterweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Cameron Nelson",
+            "ref": "34d4cae19105eb68",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "fighter_b": {
+            "name": "Sean Clancy Jr.",
+            "ref": "c02862a5f6d3fbd0",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.5331564517755809,
+          "p_fighter_b": 0.4668435482244191,
+          "predicted_winner": "fighter_a",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-11-18T00:21:57Z",
+          "limited_data": true,
+          "limited_data_reasons": [
+            "debut: Sean Clancy Jr. has no earlier UFC bout in the dataset"
+          ],
+          "stale_stats": false,
+          "detail": "bouts/wb1de3179e6370da59.json"
+        },
+        {
+          "bout_id": "wb4efa2ce610b4ba7f",
+          "order": 8,
+          "segment": "Fight card",
+          "weight_class": "Middleweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Julien Leblanc",
+            "ref": "cd0dfd9846bd03b9",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "fighter_b": {
+            "name": "Vlasto Čepo",
+            "ref": "025c1ee70b2cedf4",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.48332041288972527,
+          "p_fighter_b": 0.5166795871102747,
+          "predicted_winner": "fighter_b",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wb4efa2ce610b4ba7f.json"
+        }
+      ],
+      "unresolved_bouts": [
+        {
+          "bout_id": "wbc15c26eba2a0afdb",
+          "order": 3,
+          "segment": "Fight card",
+          "weight_class": "Heavyweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Tanner Boser",
+            "ref": null,
+            "provisional": false,
+            "wikipedia_page": "Tanner Boser"
+          },
+          "fighter_b": {
+            "name": "José Montanha",
+            "ref": null,
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "unresolved",
+          "reason": "José Montanha: ambiguous-name ('José Montanha' is shared by 2 profiles and the weight class 'Heavyweight' does not settle it)"
+        }
+      ]
+    },
+    {
+      "event_key": "wp:84610758",
+      "name": "UFC Fight Night: Salkilld vs. Saint Denis",
+      "date": "2027-02-07",
+      "wikipedia_page": "UFC Fight Night: Salkilld vs. Saint Denis",
+      "wikipedia_revision": 1390110991,
+      "card_checked_at": "2026-12-14T00:51:56Z",
+      "bouts": [
+        {
+          "bout_id": "wbe24f9593f170b21d",
+          "order": 0,
+          "segment": "Main card",
+          "weight_class": "Lightweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Quillan Salkilld",
+            "ref": "17734443a833cdf7",
+            "provisional": false,
+            "wikipedia_page": "Quillan Salkilld"
+          },
+          "fighter_b": {
+            "name": "Benoît Saint Denis",
+            "ref": "c2299ec916bc7c56",
+            "provisional": false,
+            "wikipedia_page": "Benoît Saint Denis"
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.6472228292688234,
+          "p_fighter_b": 0.35277717073117665,
+          "predicted_winner": "fighter_a",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wbe24f9593f170b21d.json"
+        },
+        {
+          "bout_id": "wb4c56f11a829f8d10",
+          "order": 1,
+          "segment": "Main card",
+          "weight_class": "Light Heavyweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Bogdan Guskov",
+            "ref": "ef5dcb10d2bd4b0f",
+            "provisional": false,
+            "wikipedia_page": "Bogdan Guskov"
+          },
+          "fighter_b": {
+            "name": "Robert Whittaker",
+            "ref": "e1147d3d2dabe1ce",
+            "provisional": false,
+            "wikipedia_page": "Robert Whittaker (fighter)"
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.3509393969469834,
+          "p_fighter_b": 0.6490606030530166,
+          "predicted_winner": "fighter_b",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wb4c56f11a829f8d10.json"
+        },
+        {
+          "bout_id": "wbd6a4f7c33a8e56e2",
+          "order": 2,
+          "segment": "Main card",
+          "weight_class": "Welterweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Jonathan Micallef",
+            "ref": "f782f953bfe7b5f2",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "fighter_b": {
+            "name": "Sam Patterson",
+            "ref": "8b6e5dc2ba1edbe7",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.47023940459687874,
+          "p_fighter_b": 0.5297605954031213,
+          "predicted_winner": "fighter_b",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wbd6a4f7c33a8e56e2.json"
+        },
+        {
+          "bout_id": "wb3467102f1f748b04",
+          "order": 3,
+          "segment": "Main card",
+          "weight_class": "Featherweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Marwan Rahiki",
+            "ref": "6eedb757f13b9978",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "fighter_b": {
+            "name": "Yoo Joo-sang",
+            "ref": "a44020ea2e8cd026",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.682893979276177,
+          "p_fighter_b": 0.317106020723823,
+          "predicted_winner": "fighter_a",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": true,
+          "limited_data_reasons": [
+            "attribute gap: no height, reach, date of birth, stance for Marwan Rahiki"
+          ],
+          "stale_stats": false,
+          "detail": "bouts/wb3467102f1f748b04.json"
+        },
+        {
+          "bout_id": "wb674f81a4c27168a6",
+          "order": 4,
+          "segment": "Main card",
+          "weight_class": "Featherweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Kaan Ofli",
+            "ref": "7facc9c45d792985",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "fighter_b": {
+            "name": "Joanderson Brito",
+            "ref": "791c8437b341fba5",
+            "provisional": false,
+            "wikipedia_page": "Joanderson Brito"
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.12783843371927084,
+          "p_fighter_b": 0.8721615662807292,
+          "predicted_winner": "fighter_b",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wb674f81a4c27168a6.json"
+        }
+      ],
+      "unresolved_bouts": []
+    },
+    {
+      "event_key": "wp:84803444",
+      "name": "UFC Fight Night: Pyfer vs. Nickal",
+      "date": "2027-02-13",
+      "wikipedia_page": "UFC Fight Night: Pyfer vs. Nickal",
+      "wikipedia_revision": 1391372563,
+      "card_checked_at": "2026-12-14T00:51:56Z",
+      "bouts": [
+        {
+          "bout_id": "wb727abcb97f54b56c",
+          "order": 0,
+          "segment": "Fight card",
+          "weight_class": "Middleweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Joe Pyfer",
+            "ref": "c1085e1701b13eca",
+            "provisional": false,
+            "wikipedia_page": "Joe Pyfer"
+          },
+          "fighter_b": {
+            "name": "Bo Nickal",
+            "ref": "35673bf5204524ee",
+            "provisional": false,
+            "wikipedia_page": "Bo Nickal"
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.47114864944812285,
+          "p_fighter_b": 0.5288513505518772,
+          "predicted_winner": "fighter_b",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wb727abcb97f54b56c.json"
+        },
+        {
+          "bout_id": "wb14c86a17c0eca3d6",
+          "order": 1,
+          "segment": "Fight card",
+          "weight_class": "Bantamweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Cody Garbrandt",
+            "ref": "d8c7c61b176e3994",
+            "provisional": false,
+            "wikipedia_page": "Cody Garbrandt"
+          },
+          "fighter_b": {
+            "name": "Carlos Vera",
+            "ref": "07f959e6596307bb",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.6842856582409669,
+          "p_fighter_b": 0.3157143417590331,
+          "predicted_winner": "fighter_a",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wb14c86a17c0eca3d6.json"
+        },
+        {
+          "bout_id": "wbb435a7e964044c4a",
+          "order": 2,
+          "segment": "Fight card",
+          "weight_class": "Heavyweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Jovan Leka",
+            "ref": "182a73d5b4e57871",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "fighter_b": {
+            "name": "Thomas Petersen",
+            "ref": "764d39074a352e33",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.6078377103241411,
+          "p_fighter_b": 0.39216228967585887,
+          "predicted_winner": "fighter_a",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": true,
+          "limited_data_reasons": [
+            "attribute gap: no height, reach, stance for Jovan Leka"
+          ],
+          "stale_stats": false,
+          "detail": "bouts/wbb435a7e964044c4a.json"
+        },
+        {
+          "bout_id": "wb5c54b3bce123195d",
+          "order": 3,
+          "segment": "Fight card",
+          "weight_class": "Featherweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Taner Trembley",
+            "ref": "00b8dd0fbe2fbfd9",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "fighter_b": {
+            "name": "Manolo Zecchini",
+            "ref": "fd7ab338e4953644",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.6075254394678865,
+          "p_fighter_b": 0.3924745605321135,
+          "predicted_winner": "fighter_a",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-10T01:16:36Z",
+          "limited_data": true,
+          "limited_data_reasons": [
+            "debut: Taner Trembley has no earlier UFC bout in the dataset",
+            "attribute gap: no height, reach, stance for Taner Trembley"
+          ],
+          "stale_stats": false,
+          "detail": "bouts/wb5c54b3bce123195d.json"
+        },
+        {
+          "bout_id": "wbb7f21973d9efee34",
+          "order": 4,
+          "segment": "Fight card",
+          "weight_class": "Flyweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Mitch Raposo",
+            "ref": "0be6776db31d98ec",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "fighter_b": {
+            "name": "Alex Perez",
+            "ref": "ab2b4ff41d6ebe0f",
+            "provisional": false,
+            "wikipedia_page": "Alex Perez (fighter)"
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.4948606216632627,
+          "p_fighter_b": 0.5051393783367373,
+          "predicted_winner": "fighter_b",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wbb7f21973d9efee34.json"
+        },
+        {
+          "bout_id": "wb42447c959f53a90e",
+          "order": 5,
+          "segment": "Fight card",
+          "weight_class": "Featherweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Sean King III",
+            "ref": "41523699f37d400c",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "fighter_b": {
+            "name": "Ollie Schmid",
+            "ref": "b701f095e6ccb149",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.7681752379564674,
+          "p_fighter_b": 0.23182476204353264,
+          "predicted_winner": "fighter_a",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wb42447c959f53a90e.json"
+        },
+        {
+          "bout_id": "wb3383a5e338d6e29e",
+          "order": 6,
+          "segment": "Fight card",
+          "weight_class": "Middleweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Cezary Oleksiejczuk",
+            "ref": "084532da3d25f3b8",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "fighter_b": {
+            "name": "Ryan Loder",
+            "ref": "d5bab53a1a603aac",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.8287349007834659,
+          "p_fighter_b": 0.1712650992165341,
+          "predicted_winner": "fighter_a",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wb3383a5e338d6e29e.json"
+        },
+        {
+          "bout_id": "wbb7e5f0b0006ae649",
+          "order": 7,
+          "segment": "Fight card",
+          "weight_class": "Women's Flyweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Miranda Maverick",
+            "ref": "f29a6350c69f4a33",
+            "provisional": false,
+            "wikipedia_page": "Miranda Maverick"
+          },
+          "fighter_b": {
+            "name": "Eduarda Moura",
+            "ref": "de594b35c45c2e9a",
+            "provisional": false,
+            "wikipedia_page": null
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.6112192078355358,
+          "p_fighter_b": 0.38878079216446415,
+          "predicted_winner": "fighter_a",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-13T20:05:36Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wbb7e5f0b0006ae649.json"
+        }
+      ],
+      "unresolved_bouts": []
+    },
+    {
+      "event_key": "wp:84803893",
+      "name": "UFC 337: Strickland vs. Imavov 2",
+      "date": "2027-02-20",
+      "wikipedia_page": "UFC 337",
+      "wikipedia_revision": 1391372399,
+      "card_checked_at": "2026-12-14T00:51:56Z",
+      "bouts": [
+        {
+          "bout_id": "wb66983ce75d0751f4",
+          "order": 0,
+          "segment": "Fight card",
+          "weight_class": "Middleweight",
+          "title_bout": true,
+          "fighter_a": {
+            "name": "Sean Strickland",
+            "ref": "0d8011111be000b2",
+            "provisional": false,
+            "wikipedia_page": "Sean Strickland"
+          },
+          "fighter_b": {
+            "name": "Nassourdine Imavov",
+            "ref": "881bf86d4cba8578",
+            "provisional": false,
+            "wikipedia_page": "Nassourdine Imavov"
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.3437151911564572,
+          "p_fighter_b": 0.6562848088435428,
+          "predicted_winner": "fighter_b",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-14T00:30:10Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wb66983ce75d0751f4.json"
+        },
+        {
+          "bout_id": "wb1fc6d48ce543870d",
+          "order": 1,
+          "segment": "Fight card",
+          "weight_class": "Welterweight",
+          "title_bout": false,
+          "fighter_a": {
+            "name": "Jorge Masvidal",
+            "ref": "47b9e0e7703a4868",
+            "provisional": false,
+            "wikipedia_page": "Jorge Masvidal"
+          },
+          "fighter_b": {
+            "name": "Mike Perry",
+            "ref": "f2b6fdb20675b11c",
+            "provisional": false,
+            "wikipedia_page": "Mike Perry (fighter)"
+          },
+          "status": "predicted",
+          "p_fighter_a": 0.5963195126959864,
+          "p_fighter_b": 0.4036804873040136,
+          "predicted_winner": "fighter_a",
+          "model_version": "xgboost-a586af7b-609ecab1",
+          "predicted_at": "2026-12-14T00:30:10Z",
+          "limited_data": false,
+          "limited_data_reasons": [],
+          "stale_stats": false,
+          "detail": "bouts/wb1fc6d48ce543870d.json"
+        }
+      ],
+      "unresolved_bouts": []
+    }
+  ],
+  "attribution": "Fight cards and some fighter attributes: English Wikipedia, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Fight statistics: Greco1899/scrape_ufc_stats, derived from ufcstats.com."
+}

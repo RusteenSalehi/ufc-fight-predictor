@@ -1,0 +1,204 @@
+{
+  "schema_version": 2,
+  "kind": "prediction_archive",
+  "published_at": "2026-12-10T01:16:36Z",
+  "event": {
+    "event_key": "wp:84803444",
+    "name": "UFC Fight Night: Pyfer vs. Nickal",
+    "date": "2027-02-13",
+    "wikipedia_page": "UFC Fight Night: Pyfer vs. Nickal",
+    "wikipedia_revision": 1390556029
+  },
+  "model_version": "xgboost-a586af7b-609ecab1",
+  "content_sha256": "f736ec21c4c163c0e05d80fd026e8280bc6da1957890732ac41243eaecec8998",
+  "bouts": [
+    {
+      "bout_id": "wb727abcb97f54b56c",
+      "order": 0,
+      "weight_class": "Middleweight",
+      "fighter_a": {
+        "name": "Joe Pyfer",
+        "ref": "c1085e1701b13eca",
+        "provisional": false,
+        "wikipedia_page": "Joe Pyfer"
+      },
+      "fighter_b": {
+        "name": "Bo Nickal",
+        "ref": "35673bf5204524ee",
+        "provisional": false,
+        "wikipedia_page": "Bo Nickal"
+      },
+      "prediction_id": 84,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "39511f7bde8efab51bc42609f7b9bf4987cf6baf82bda9681f3d49b8ee2f4841",
+      "p_fighter_a": 0.47207584183990225,
+      "p_fighter_b": 0.5279241581600977,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Bo Nickal (53%). What it weighs most toward Bo Nickal: (1) significant-strike accuracy, relative to what was expected against those opponents, recent fights weighted most: +11 pts vs +1 pts; (2) takedowns per 15 minutes, last 5 fights: 2.04 vs 0.93; (3) significant-strike defense, relative to what was expected against those opponents, recent fights weighted most: +9 pts vs -3 pts. What it weighs most toward Joe Pyfer: the rating gap, a 63-point rating edge (1,743 vs 1,680)."
+    },
+    {
+      "bout_id": "wb14c86a17c0eca3d6",
+      "order": 1,
+      "weight_class": "Bantamweight",
+      "fighter_a": {
+        "name": "Cody Garbrandt",
+        "ref": "d8c7c61b176e3994",
+        "provisional": false,
+        "wikipedia_page": "Cody Garbrandt"
+      },
+      "fighter_b": {
+        "name": "Carlos Vera",
+        "ref": "07f959e6596307bb",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 135,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-12-10T01:16:36Z",
+      "inputs_sha256": "21f4f1af22371ea9158350140054da3e7b29e00f4c797b39634fef1a51737625",
+      "p_fighter_a": 0.6842856582409669,
+      "p_fighter_b": 0.3157143417590331,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Cody Garbrandt (68%). What it weighs most toward Cody Garbrandt: (1) the rating gap, a 53-point rating edge (1,580 vs 1,527); (2) the age gap, 3.7 years younger (35.6 vs 39.3); (3) share of cage time controlled by opponents, recent fights weighted most: 11% vs 67%. What it weighs most toward Carlos Vera: significant-strike accuracy, relative to what was expected against those opponents, recent fights weighted most: +13 pts vs -2 pts."
+    },
+    {
+      "bout_id": "wbb435a7e964044c4a",
+      "order": 2,
+      "weight_class": "Heavyweight",
+      "fighter_a": {
+        "name": "Jovan Leka",
+        "ref": "182a73d5b4e57871",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Thomas Petersen",
+        "ref": "764d39074a352e33",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 136,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-12-10T01:16:36Z",
+      "inputs_sha256": "8ece9cf76e847021979a70c0e7b107195dba3ad08564328d85702b631b68e72c",
+      "p_fighter_a": 0.6078377103241411,
+      "p_fighter_b": 0.39216228967585887,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [
+        "attribute gap: no height, reach, stance for Jovan Leka"
+      ],
+      "why_summary": "The model favors Jovan Leka (61%). What it weighs most toward Jovan Leka: (1) the age gap, 7.0 years younger (24.9 vs 31.9); (2) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +0.08 vs -0.44; (3) significant-strike defense, relative to what was expected against those opponents, recent fights weighted most: +0 pts vs -4 pts. What it weighs most toward Thomas Petersen: takedowns per 15 minutes, last 5 fights: 2.56 vs 1.06."
+    },
+    {
+      "bout_id": "wb5c54b3bce123195d",
+      "order": 3,
+      "weight_class": "Featherweight",
+      "fighter_a": {
+        "name": "Taner Trembley",
+        "ref": "00b8dd0fbe2fbfd9",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Manolo Zecchini",
+        "ref": "fd7ab338e4953644",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 137,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-12-10T01:16:36Z",
+      "inputs_sha256": "79261fc1f07d4bb47afe9cc0d0867e9f2729aaef4cc6abfeec59518abf5bf7fc",
+      "p_fighter_a": 0.6075254394678865,
+      "p_fighter_b": 0.3924745605321135,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [
+        "debut: Taner Trembley has no earlier UFC bout in the dataset",
+        "attribute gap: no height, reach, stance for Taner Trembley"
+      ],
+      "why_summary": "The model favors Taner Trembley (61%). What it weighs most toward Taner Trembley: (1) the rating gap, a 101-point rating edge (1,500 vs 1,399); (2) damage absorbed so far, KO/TKO losses: 0 vs 2; (3) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: no data vs +1.79. What it weighs most toward Manolo Zecchini: the age gap, 1.8 years younger (30.3 vs 32.1)."
+    },
+    {
+      "bout_id": "wbb7f21973d9efee34",
+      "order": 4,
+      "weight_class": "Flyweight",
+      "fighter_a": {
+        "name": "Mitch Raposo",
+        "ref": "0be6776db31d98ec",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Alex Perez",
+        "ref": "ab2b4ff41d6ebe0f",
+        "provisional": false,
+        "wikipedia_page": "Alex Perez (fighter)"
+      },
+      "prediction_id": 138,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-12-10T01:16:36Z",
+      "inputs_sha256": "d3c512559fdfc9fd13ee54752e5e574f708c852a448af93f28b772b04a44f1c8",
+      "p_fighter_a": 0.4948606216632627,
+      "p_fighter_b": 0.5051393783367373,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Alex Perez (51%). What it weighs most toward Alex Perez: (1) the opposition faced, past opponents rated 82 points higher on average (1,601 vs 1,519); (2) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +0.29 vs -0.40; (3) takedowns per 15 minutes, last 5 fights: 2.52 vs 1.63. What it weighs most toward Mitch Raposo: the age gap, 6.6 years younger (28.3 vs 34.9)."
+    },
+    {
+      "bout_id": "wb42447c959f53a90e",
+      "order": 5,
+      "weight_class": "Featherweight",
+      "fighter_a": {
+        "name": "Sean King III",
+        "ref": "41523699f37d400c",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Ollie Schmid",
+        "ref": "b701f095e6ccb149",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 139,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-12-10T01:16:36Z",
+      "inputs_sha256": "58f4c80a5337b88681f3af1db62a416c227db794769c4e34b68f2dec5c8a4cfd",
+      "p_fighter_a": 0.7681752379564674,
+      "p_fighter_b": 0.23182476204353264,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Sean King III (77%). What it weighs most toward Sean King III: (1) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: +0.05 vs +1.45; (2) the age gap, 2.8 years younger (23.3 vs 26.1); (3) damage absorbed so far, head strikes absorbed per minute, recent fights weighted most: 2.31 vs 2.96. What it weighs most toward Ollie Schmid: takedown accuracy, last 3 fights: 17% vs 100%."
+    },
+    {
+      "bout_id": "wb3383a5e338d6e29e",
+      "order": 6,
+      "weight_class": "Middleweight",
+      "fighter_a": {
+        "name": "Cezary Oleksiejczuk",
+        "ref": "084532da3d25f3b8",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Ryan Loder",
+        "ref": "d5bab53a1a603aac",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 140,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-12-10T01:16:36Z",
+      "inputs_sha256": "03db646b2ba87d23f7f04a23fa3ebd09e675350ca3c38c02bc4356f1ee4b0b7e",
+      "p_fighter_a": 0.8287349007834659,
+      "p_fighter_b": 0.1712650992165341,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Cezary Oleksiejczuk (83%). What it weighs most toward Cezary Oleksiejczuk: (1) the age gap, 8.6 years younger (27.1 vs 35.7); (2) the rating gap, a 99-point rating edge (1,552 vs 1,453); (3) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -1.39 vs -0.08. What it weighs most toward Ryan Loder: significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +0.41 vs -0.86."
+    }
+  ],
+  "unresolved_bouts": []
+}

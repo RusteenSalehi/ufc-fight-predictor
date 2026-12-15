@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "kind": "prediction_archive",
+  "published_at": "2026-11-18T05:18:16Z",
+  "event": {
+    "event_key": "wp:84648370",
+    "name": "UFC Fight Night: Bonfim vs. Brady",
+    "date": "2027-01-23",
+    "wikipedia_page": "UFC Fight Night: Bonfim vs. Brady",
+    "wikipedia_revision": 1386178892
+  },
+  "model_version": "xgboost-a586af7b-609ecab1",
+  "content_sha256": "84387c3691686c0bed7275d11d904ffec439a76a20ef2ee19acb8fb45244686a",
+  "bouts": [
+    {
+      "bout_id": "wbb50335753cd48565",
+      "order": 0,
+      "weight_class": "Welterweight",
+      "fighter_a": {
+        "name": "Gabriel Bonfim",
+        "ref": "01641ba5df0c69b0",
+        "provisional": false,
+        "wikipedia_page": "Gabriel Bonfim"
+      },
+      "fighter_b": {
+        "name": "Sean Brady",
+        "ref": "45f7cb591c3ab00b",
+        "provisional": false,
+        "wikipedia_page": "Sean Brady (fighter)"
+      },
+      "prediction_id": 74,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "9ab144c58c1fe6e36ea7fe926cd12c70e74146f529249c37883b6b4d4a004f69",
+      "p_fighter_a": 0.4343953774526832,
+      "p_fighter_b": 0.5656046225473168,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [],
+      "why_summary": "The model favours Sean Brady (57%). What it weighs most toward Sean Brady: (1) the opposition faced, past opponents rated 45 points higher on average (1,689 vs 1,643); (2) significant-strike accuracy, relative to what was expected against those opponents, recent fights weighted most: +8 pts vs +2 pts; (3) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +0.80 vs +0.52. What it weighs most toward Gabriel Bonfim: the age gap, 4.7 years younger (29.4 vs 34.2)."
+    }
+  ],
+  "unresolved_bouts": []
+}

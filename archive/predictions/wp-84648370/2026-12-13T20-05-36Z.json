@@ -1,0 +1,289 @@
+{
+  "schema_version": 2,
+  "kind": "prediction_archive",
+  "published_at": "2026-12-13T20:05:36Z",
+  "event": {
+    "event_key": "wp:84648370",
+    "name": "UFC Fight Night: Bonfim vs. Brady",
+    "date": "2027-01-23",
+    "wikipedia_page": "UFC Fight Night: Bonfim vs. Brady",
+    "wikipedia_revision": 1391316797
+  },
+  "model_version": "xgboost-a586af7b-609ecab1",
+  "content_sha256": "0a9cbaf74d59f03ddc0f468e5eec7b14bec3e052696b790db85c8b86501a8e1b",
+  "bouts": [
+    {
+      "bout_id": "wbb50335753cd48565",
+      "order": 0,
+      "weight_class": "Welterweight",
+      "fighter_a": {
+        "name": "Gabriel Bonfim",
+        "ref": "01641ba5df0c69b0",
+        "provisional": false,
+        "wikipedia_page": "Gabriel Bonfim"
+      },
+      "fighter_b": {
+        "name": "Sean Brady",
+        "ref": "45f7cb591c3ab00b",
+        "provisional": false,
+        "wikipedia_page": "Sean Brady (fighter)"
+      },
+      "prediction_id": 152,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-12-13T20:05:36Z",
+      "inputs_sha256": "76e81237fd36f183bba9d605cb1ce4b1d73681d3572b234920c67e5d01a26061",
+      "p_fighter_a": 0.4343953774526832,
+      "p_fighter_b": 0.5656046225473168,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Sean Brady (57%). What it weighs most toward Sean Brady: (1) the opposition faced, past opponents rated 45 points higher on average (1,689 vs 1,643); (2) significant-strike accuracy, relative to what was expected against those opponents, recent fights weighted most: +8 pts vs +2 pts; (3) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +0.80 vs +0.52. What it weighs most toward Gabriel Bonfim: the age gap, 4.7 years younger (29.4 vs 34.2)."
+    },
+    {
+      "bout_id": "wb748d401f8890300b",
+      "order": 1,
+      "weight_class": "Featherweight",
+      "fighter_a": {
+        "name": "Pat Sabatini",
+        "ref": "b8bbdeff718dbb7d",
+        "provisional": false,
+        "wikipedia_page": "Pat Sabatini"
+      },
+      "fighter_b": {
+        "name": "Vinicius Oliveira",
+        "ref": "18d01f7f8338ae72",
+        "provisional": false,
+        "wikipedia_page": "Vinicius Oliveira"
+      },
+      "prediction_id": 153,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-12-13T20:05:36Z",
+      "inputs_sha256": "d9c3983373ad1680f22a8890c3d63db0b5ef6549948e2d76e121724f1babac6c",
+      "p_fighter_a": 0.506382354475602,
+      "p_fighter_b": 0.493617645524398,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Pat Sabatini (51%). What it weighs most toward Pat Sabatini: (1) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -2.05 vs -0.93; (2) takedowns per 15 minutes, relative to what was expected against those opponents, recent fights weighted most: +2.36 vs -0.19; (3) the opposition faced, past opponents rated 49 points lower on average (1,573 vs 1,622). What it weighs most toward Vinicius Oliveira: the age gap, 5.1 years younger (31.1 vs 36.2)."
+    },
+    {
+      "bout_id": "wb789c5f3e46853c0f",
+      "order": 2,
+      "weight_class": "Welterweight",
+      "fighter_a": {
+        "name": "Neil Magny",
+        "ref": "84b3e7d38f2d2ec5",
+        "provisional": false,
+        "wikipedia_page": "Neil Magny"
+      },
+      "fighter_b": {
+        "name": "Daniil Donchenko",
+        "ref": "70dd69b6a703257e",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 154,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-12-13T20:05:36Z",
+      "inputs_sha256": "53d422b42b8b623ad9a14392c042cf403c74199b9348becdcf5e42c4f77415b3",
+      "p_fighter_a": 0.16927003285199793,
+      "p_fighter_b": 0.8307299671480021,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Daniil Donchenko (83%). What it weighs most toward Daniil Donchenko: (1) the age gap, 14.0 years younger (25.5 vs 39.5); (2) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +2.23 vs -0.44; (3) share of cage time controlled by opponents, recent fights weighted most: 12% vs 39%. What it weighs most toward Neil Magny: the opposition faced, past opponents rated 90 points higher on average (1,625 vs 1,535)."
+    },
+    {
+      "bout_id": "wbcca72f991b02c3a4",
+      "order": 3,
+      "weight_class": "Middleweight",
+      "fighter_a": {
+        "name": "Azamat Bekoev",
+        "ref": "3bc3f60b21cddc6a",
+        "provisional": false,
+        "wikipedia_page": "Azamat Bekoev"
+      },
+      "fighter_b": {
+        "name": "Eric McConico",
+        "ref": "9508cc6184cb2450",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 155,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-12-13T20:05:36Z",
+      "inputs_sha256": "a925a10bd25e7c2bbb118d9f93b286ed6a41ce4230b2541a00d4d372ce859b9d",
+      "p_fighter_a": 0.59998937997647,
+      "p_fighter_b": 0.40001062002353005,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Azamat Bekoev (60%). What it weighs most toward Azamat Bekoev: (1) the age gap, 5.6 years younger (31.1 vs 36.7); (2) takedowns per 15 minutes, last 5 fights: 2.82 vs 0.82; (3) share of cage time controlled by opponents, last 3 fights: 19% vs 34%. What it weighs most toward Eric McConico: significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -0.17 vs +1.73."
+    },
+    {
+      "bout_id": "wb7a2fe5ec97e915fd",
+      "order": 4,
+      "weight_class": "Featherweight",
+      "fighter_a": {
+        "name": "Yadier del Valle",
+        "ref": "70380ccdc81915b8",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Ezra Elliott",
+        "ref": "b852ad2b35354fcb",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 156,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-12-13T20:05:36Z",
+      "inputs_sha256": "f7144bd30b77ca8dd5a93867c90d5eb6211f4812b37ecce7dfda45ac0fa3ea5b",
+      "p_fighter_a": 0.3243537528894834,
+      "p_fighter_b": 0.6756462471105166,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Ezra Elliott (68%). What it weighs most toward Ezra Elliott: (1) takedowns per 15 minutes, relative to what was expected against those opponents, career: +5.25 vs -0.46; (2) the age gap, 3.8 years younger (26.7 vs 30.5); (3) share of cage time controlled by opponents, last 3 fights: 5% vs 43%. What it weighs most toward Yadier del Valle: the rating gap, a 50-point rating edge (1,592 vs 1,542)."
+    },
+    {
+      "bout_id": "wbe247826f8c8f154f",
+      "order": 5,
+      "weight_class": "Middleweight",
+      "fighter_a": {
+        "name": "Trent Miller",
+        "ref": "2b6a37a97541a4fd",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Nick Klein",
+        "ref": "7eaa5e31c2dd86aa",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 157,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-12-13T20:05:36Z",
+      "inputs_sha256": "56c0363120e11d9fb04d9480235d0c9c4a8f0ebfc90029ee536b91578e0fd09a",
+      "p_fighter_a": 0.7274958149218629,
+      "p_fighter_b": 0.2725041850781371,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [
+        "debut: Trent Miller has no earlier UFC bout in the dataset"
+      ],
+      "why_summary": "The model favors Trent Miller (73%). What it weighs most toward Trent Miller: (1) the rating gap, a 139-point rating edge (1,500 vs 1,361); (2) damage absorbed so far, KO/TKO losses: 0 vs 2; (3) the age gap, 0.1 years younger (31.2 vs 31.4). What it weighs most toward Nick Klein: the reach difference, 13 cm longer (196 vs 183 cm)."
+    },
+    {
+      "bout_id": "wb5e5fb789eba4c0bb",
+      "order": 6,
+      "weight_class": "Featherweight",
+      "fighter_a": {
+        "name": "Ramon Taveras",
+        "ref": "c5ccd878231c5407",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Roman Puga",
+        "ref": "44f95ae20a6238e5",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 158,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-12-13T20:05:36Z",
+      "inputs_sha256": "49a16091a87fe44e1dbb9fd136b9940eb9519622623ee00e40f66fc14fc7a278",
+      "p_fighter_a": 0.40417800092907663,
+      "p_fighter_b": 0.5958219990709234,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [
+        "debut: Roman Puga has no earlier UFC bout in the dataset",
+        "attribute gap: no height, reach, stance for Roman Puga"
+      ],
+      "why_summary": "The model favors Roman Puga (60%). What it weighs most toward Roman Puga: (1) the age gap, 2.7 years younger (30.3 vs 33.0); (2) the rating gap, a 41-point rating edge (1,500 vs 1,459); (3) significant-strike accuracy, relative to what was expected against those opponents, career: no data vs -3 pts. What it weighs most toward Ramon Taveras: recent activity, fights in the last two years: 1 vs 0."
+    },
+    {
+      "bout_id": "wb67f16f8e015b05ed",
+      "order": 7,
+      "weight_class": "Featherweight",
+      "fighter_a": {
+        "name": "Jamall Emmers",
+        "ref": "e00a3dee329a51f7",
+        "provisional": false,
+        "wikipedia_page": "Jamall Emmers"
+      },
+      "fighter_b": {
+        "name": "Ramiro Jiménez",
+        "ref": "1c02b964466c10e4",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 159,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-12-13T20:05:36Z",
+      "inputs_sha256": "12fbb6cfabc1faf4096cc64aac1ae2a4f6975ea658a857061b6bbdf31dad5a38",
+      "p_fighter_a": 0.5048809454139844,
+      "p_fighter_b": 0.4951190545860156,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [
+        "debut: Ramiro Jiménez has no earlier UFC bout in the dataset"
+      ],
+      "why_summary": "The model favors Jamall Emmers (50%). What it weighs most toward Jamall Emmers: (1) the rating gap, a 80-point rating edge (1,580 vs 1,500); (2) recent activity, fights in the last two years: 3 vs 0; (3) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -0.84 vs no data. What it weighs most toward Ramiro Jiménez: the age gap, 9.5 years younger (28.0 vs 37.5)."
+    },
+    {
+      "bout_id": "wbbd77e876f4356549",
+      "order": 8,
+      "weight_class": "Women's Strawweight",
+      "fighter_a": {
+        "name": "Anna Melisano",
+        "ref": "40a7ec5d1ad6ffa8",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Marina Spasić",
+        "ref": "5847c1a960bb23af",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 128,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-12-03T18:14:33Z",
+      "inputs_sha256": "1c0206e8cd83ab5e9cd06f5667c5ec017716283cbdb953cd6a100fec27134bd1",
+      "p_fighter_a": 0.47861008036931263,
+      "p_fighter_b": 0.5213899196306874,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [
+        "attribute gap: no height, reach, stance for Marina Spasić"
+      ],
+      "why_summary": "The model favors Marina Spasić (52%). What it weighs most toward Marina Spasić: (1) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +0.66 vs -0.42; (2) significant-strike accuracy, relative to what was expected against those opponents, recent fights weighted most: +9 pts vs -5 pts; (3) share of cage time controlled by opponents, last 3 fights: 13% vs 86%. What it weighs most toward Anna Melisano: the age gap, 2.9 years younger (29.7 vs 32.5)."
+    },
+    {
+      "bout_id": "wbcf1f6e75eb8ab0a7",
+      "order": 9,
+      "weight_class": "Women's Bantamweight",
+      "fighter_a": {
+        "name": "Smilla Sundell",
+        "ref": "b6a871a01c66438a",
+        "provisional": false,
+        "wikipedia_page": "Smilla Sundell"
+      },
+      "fighter_b": {
+        "name": "Melissa Mullins",
+        "ref": "bd532e9a2b93870c",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 130,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-12-03T18:14:33Z",
+      "inputs_sha256": "2756394c7f5bc2b38426d0ab80c4b7b1035199fca6fc744aeb6965acb92f6981",
+      "p_fighter_a": 0.676951482904074,
+      "p_fighter_b": 0.32304851709592597,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [
+        "debut: Smilla Sundell has no earlier UFC bout in the dataset",
+        "attribute gap: no reach, stance for Smilla Sundell"
+      ],
+      "why_summary": "The model favors Smilla Sundell (68%). What it weighs most toward Smilla Sundell: (1) the age gap, 13.3 years younger (22.2 vs 35.5); (2) the height difference, 8 cm taller (178 vs 170 cm); (3) the rating gap, a 10-point rating edge (1,500 vs 1,490). What it weighs most toward Melissa Mullins: recent activity, fights in the last two years: 2 vs 0."
+    }
+  ],
+  "unresolved_bouts": []
+}

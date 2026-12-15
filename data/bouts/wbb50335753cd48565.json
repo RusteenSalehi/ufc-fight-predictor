@@ -1,0 +1,699 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-14T00:51:56Z",
+  "kind": "bout",
+  "bout_id": "wbb50335753cd48565",
+  "event": {
+    "event_key": "wp:84648370",
+    "name": "UFC Fight Night: Bonfim vs. Brady",
+    "date": "2027-01-23",
+    "wikipedia_page": "UFC Fight Night: Bonfim vs. Brady",
+    "wikipedia_revision": 1391316797
+  },
+  "order": 0,
+  "segment": "Fight card",
+  "weight_class": "Welterweight",
+  "title_bout": false,
+  "fighter_a": {
+    "name": "Gabriel Bonfim",
+    "ref": "01641ba5df0c69b0",
+    "provisional": false,
+    "wikipedia_page": "Gabriel Bonfim",
+    "resolution": "name"
+  },
+  "fighter_b": {
+    "name": "Sean Brady",
+    "ref": "45f7cb591c3ab00b",
+    "provisional": false,
+    "wikipedia_page": "Sean Brady (fighter)",
+    "resolution": "name"
+  },
+  "prediction": {
+    "prediction_id": 152,
+    "model_version": "xgboost-a586af7b-609ecab1",
+    "predicted_at": "2026-12-13T20:05:36Z",
+    "p_fighter_a": 0.4343953774526832,
+    "p_fighter_b": 0.5656046225473168,
+    "predicted_winner": "fighter_b",
+    "fair_moneyline": {
+      "fighter_a": 130.21,
+      "fighter_b": -130.21
+    },
+    "fair_moneyline_note": "American odds with no bookmaker margin, from the calibrated probability. A conversion of the model's number, not a price and not betting advice."
+  },
+  "limited_data": {
+    "limited": false,
+    "reasons": [],
+    "stale_stats": false
+  },
+  "why": {
+    "favored": "fighter_b",
+    "favored_name": "Sean Brady",
+    "for": [
+      {
+        "reason": "rating",
+        "component": "opposition",
+        "title": "the opposition faced",
+        "toward": "fighter_b",
+        "detail": "past opponents rated 45 points higher on average (1,689 vs 1,643)",
+        "log_odds": 0.255300491116941,
+        "inputs": [
+          "d_elo",
+          "d_opp_elo_career",
+          "d_opp_elo_decay",
+          "d_opp_elo_l3",
+          "d_opp_elo_l5",
+          "lvl_elo"
+        ]
+      },
+      {
+        "reason": "sig_acc",
+        "component": null,
+        "title": "significant-strike accuracy",
+        "toward": "fighter_b",
+        "detail": "relative to what was expected against those opponents, recent fights weighted most: +8 pts vs +2 pts",
+        "log_odds": 0.1141801294797915,
+        "inputs": [
+          "d_adj_sig_acc_career",
+          "d_adj_sig_acc_decay",
+          "d_sig_acc_career",
+          "d_sig_acc_decay",
+          "d_sig_acc_l3",
+          "d_sig_acc_l5"
+        ]
+      },
+      {
+        "reason": "slpm",
+        "component": null,
+        "title": "significant strikes landed per minute",
+        "toward": "fighter_b",
+        "detail": "relative to what was expected against those opponents, recent fights weighted most: +0.80 vs +0.52",
+        "log_odds": 0.09271652185270796,
+        "inputs": [
+          "d_adj_slpm_career",
+          "d_adj_slpm_decay",
+          "d_slpm_career",
+          "d_slpm_decay",
+          "d_slpm_l3",
+          "d_slpm_l5"
+        ]
+      }
+    ],
+    "against": {
+      "reason": "age_experience",
+      "component": "age",
+      "title": "the age gap",
+      "toward": "fighter_a",
+      "detail": "4.7 years younger (29.4 vs 34.2)",
+      "log_odds": 0.3037151831231313,
+      "inputs": [
+        "d_age",
+        "d_age_past_32",
+        "d_age_past_class_median",
+        "d_cage_min",
+        "d_debut",
+        "d_n_fights",
+        "lvl_age",
+        "lvl_age_rel_class",
+        "lvl_n_fights"
+      ]
+    },
+    "summary": "The model favors Sean Brady (57%). What it weighs most toward Sean Brady: (1) the opposition faced, past opponents rated 45 points higher on average (1,689 vs 1,643); (2) significant-strike accuracy, relative to what was expected against those opponents, recent fights weighted most: +8 pts vs +2 pts; (3) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +0.80 vs +0.52. What it weighs most toward Gabriel Bonfim: the age gap, 4.7 years younger (29.4 vs 34.2).",
+    "method": "TreeSHAP contributions to the model's log-odds before calibration, averaged over both orientations of the bout (contribution toward A = (phi(A, B) - phi(B, A)) / 2), summed within each reason. They show what the model weighs, not what causes a result."
+  },
+  "top_factors": {
+    "fighter_a": [
+      {
+        "reason": "age_experience",
+        "component": "age",
+        "title": "the age gap",
+        "toward": "fighter_a",
+        "detail": "4.7 years younger (29.4 vs 34.2)",
+        "log_odds": 0.3037151831231313,
+        "inputs": [
+          "d_age",
+          "d_age_past_32",
+          "d_age_past_class_median",
+          "d_cage_min",
+          "d_debut",
+          "d_n_fights",
+          "lvl_age",
+          "lvl_age_rel_class",
+          "lvl_n_fights"
+        ]
+      },
+      {
+        "reason": "sig_def",
+        "component": null,
+        "title": "significant-strike defense",
+        "toward": "fighter_a",
+        "detail": "relative to what was expected against those opponents, recent fights weighted most: +10 pts vs +3 pts",
+        "log_odds": 0.05916535048163496,
+        "inputs": [
+          "d_adj_sig_def_career",
+          "d_adj_sig_def_decay",
+          "d_sig_def_career",
+          "d_sig_def_decay",
+          "d_sig_def_l3",
+          "d_sig_def_l5"
+        ]
+      },
+      {
+        "reason": "height",
+        "component": null,
+        "title": "the height difference",
+        "toward": "fighter_a",
+        "detail": "8 cm taller (185 vs 178 cm)",
+        "log_odds": 0.03044887725263834,
+        "inputs": [
+          "d_height_cm"
+        ]
+      },
+      {
+        "reason": "activity",
+        "component": null,
+        "title": "recent activity",
+        "toward": "fighter_a",
+        "detail": "fights in the last two years: 4 vs 3",
+        "log_odds": 0.02579100916045718,
+        "inputs": [
+          "d_days_since_last",
+          "d_fights_last_2y"
+        ]
+      },
+      {
+        "reason": "strike_mix",
+        "component": null,
+        "title": "where each fighter's strikes land",
+        "toward": "fighter_a",
+        "detail": "share of strikes landed on the ground: 1% vs 24%",
+        "log_odds": 0.024073497021163348,
+        "inputs": [
+          "d_body_share",
+          "d_clinch_share",
+          "d_distance_share",
+          "d_ground_share",
+          "d_head_share",
+          "d_leg_share"
+        ]
+      }
+    ],
+    "fighter_b": [
+      {
+        "reason": "rating",
+        "component": "opposition",
+        "title": "the opposition faced",
+        "toward": "fighter_b",
+        "detail": "past opponents rated 45 points higher on average (1,689 vs 1,643)",
+        "log_odds": 0.255300491116941,
+        "inputs": [
+          "d_elo",
+          "d_opp_elo_career",
+          "d_opp_elo_decay",
+          "d_opp_elo_l3",
+          "d_opp_elo_l5",
+          "lvl_elo"
+        ]
+      },
+      {
+        "reason": "sig_acc",
+        "component": null,
+        "title": "significant-strike accuracy",
+        "toward": "fighter_b",
+        "detail": "relative to what was expected against those opponents, recent fights weighted most: +8 pts vs +2 pts",
+        "log_odds": 0.1141801294797915,
+        "inputs": [
+          "d_adj_sig_acc_career",
+          "d_adj_sig_acc_decay",
+          "d_sig_acc_career",
+          "d_sig_acc_decay",
+          "d_sig_acc_l3",
+          "d_sig_acc_l5"
+        ]
+      },
+      {
+        "reason": "slpm",
+        "component": null,
+        "title": "significant strikes landed per minute",
+        "toward": "fighter_b",
+        "detail": "relative to what was expected against those opponents, recent fights weighted most: +0.80 vs +0.52",
+        "log_odds": 0.09271652185270796,
+        "inputs": [
+          "d_adj_slpm_career",
+          "d_adj_slpm_decay",
+          "d_slpm_career",
+          "d_slpm_decay",
+          "d_slpm_l3",
+          "d_slpm_l5"
+        ]
+      },
+      {
+        "reason": "td_per15",
+        "component": null,
+        "title": "takedowns per 15 minutes",
+        "toward": "fighter_b",
+        "detail": "last 5 fights: 3.90 vs 2.00",
+        "log_odds": 0.07398677806486376,
+        "inputs": [
+          "d_adj_td_per15_career",
+          "d_adj_td_per15_decay",
+          "d_td_per15_career",
+          "d_td_per15_decay",
+          "d_td_per15_l3",
+          "d_td_per15_l5"
+        ]
+      },
+      {
+        "reason": "sapm",
+        "component": null,
+        "title": "significant strikes absorbed per minute",
+        "toward": "fighter_b",
+        "detail": "relative to what was expected against those opponents, recent fights weighted most: -1.07 vs -0.74",
+        "log_odds": 0.07220370246795937,
+        "inputs": [
+          "d_adj_sapm_career",
+          "d_adj_sapm_decay",
+          "d_sapm_career",
+          "d_sapm_decay",
+          "d_sapm_l3",
+          "d_sapm_l5"
+        ]
+      }
+    ],
+    "method": "TreeSHAP contributions to the model's log-odds before calibration, averaged over both orientations of the bout (contribution toward A = (phi(A, B) - phi(B, A)) / 2), summed within each reason. They show what the model weighs, not what causes a result."
+  },
+  "stats": {
+    "note": "As of the event date, from UFC bouts in the dataset only (no other promotions). Per-minute rates are shrunk toward the weight-class average by the stated number of cage minutes (DECISIONS D33), as the model reads them. Height, reach and date of birth may come from Wikipedia where the dataset has none (attribute_sources).",
+    "shrink_minutes": 15.0,
+    "stance": {
+      "fighter_a": "Orthodox",
+      "fighter_b": "Orthodox"
+    },
+    "attribute_sources": {
+      "fighter_a": {
+        "dob": "upstream",
+        "height_cm": "upstream",
+        "reach_cm": "upstream",
+        "stance": "upstream"
+      },
+      "fighter_b": {
+        "dob": "upstream",
+        "height_cm": "upstream",
+        "reach_cm": "upstream",
+        "stance": "upstream"
+      }
+    },
+    "rows": [
+      {
+        "key": "age",
+        "group": "physical",
+        "label": "age",
+        "kind": "years",
+        "fighter_a": 29.426420260095824,
+        "fighter_b": 34.16563997262149,
+        "shrunk": false
+      },
+      {
+        "key": "height_cm",
+        "group": "physical",
+        "label": "height",
+        "kind": "cm",
+        "fighter_a": 185.42,
+        "fighter_b": 177.8,
+        "shrunk": false
+      },
+      {
+        "key": "reach_cm",
+        "group": "physical",
+        "label": "reach",
+        "kind": "cm",
+        "fighter_a": 182.88,
+        "fighter_b": 182.88,
+        "shrunk": false
+      },
+      {
+        "key": "n_fights",
+        "group": "record",
+        "label": "UFC fights",
+        "kind": "count",
+        "fighter_a": 8.0,
+        "fighter_b": 11.0,
+        "shrunk": false
+      },
+      {
+        "key": "wins",
+        "group": "record",
+        "label": "UFC wins",
+        "kind": "count",
+        "fighter_a": 7.0,
+        "fighter_b": 9.0,
+        "shrunk": false
+      },
+      {
+        "key": "losses",
+        "group": "record",
+        "label": "UFC losses",
+        "kind": "count",
+        "fighter_a": 1.0,
+        "fighter_b": 2.0,
+        "shrunk": false
+      },
+      {
+        "key": "win_streak",
+        "group": "record",
+        "label": "current win streak",
+        "kind": "count",
+        "fighter_a": 5.0,
+        "fighter_b": 1.0,
+        "shrunk": false
+      },
+      {
+        "key": "loss_streak",
+        "group": "record",
+        "label": "current losing streak",
+        "kind": "count",
+        "fighter_a": 0.0,
+        "fighter_b": 0.0,
+        "shrunk": false
+      },
+      {
+        "key": "ko_wins",
+        "group": "record",
+        "label": "KO/TKO wins",
+        "kind": "count",
+        "fighter_a": 1.0,
+        "fighter_b": 0.0,
+        "shrunk": false
+      },
+      {
+        "key": "sub_wins",
+        "group": "record",
+        "label": "submission wins",
+        "kind": "count",
+        "fighter_a": 3.0,
+        "fighter_b": 4.0,
+        "shrunk": false
+      },
+      {
+        "key": "ko_losses",
+        "group": "record",
+        "label": "KO/TKO losses",
+        "kind": "count",
+        "fighter_a": 1.0,
+        "fighter_b": 2.0,
+        "shrunk": false
+      },
+      {
+        "key": "title_fights",
+        "group": "record",
+        "label": "title fights",
+        "kind": "count",
+        "fighter_a": 0.0,
+        "fighter_b": 0.0,
+        "shrunk": false
+      },
+      {
+        "key": "elo",
+        "group": "rating",
+        "label": "rating",
+        "kind": "elo",
+        "fighter_a": 1743.998427080158,
+        "fighter_b": 1780.528669540554,
+        "shrunk": false
+      },
+      {
+        "key": "opp_elo_career",
+        "group": "rating",
+        "label": "average opponent rating, career",
+        "kind": "elo",
+        "fighter_a": 1643.1317720699005,
+        "fighter_b": 1688.5399293426638,
+        "shrunk": false
+      },
+      {
+        "key": "days_since_last",
+        "group": "activity",
+        "label": "days since the last fight",
+        "kind": "days",
+        "fighter_a": 231.0,
+        "fighter_b": 259.0,
+        "shrunk": false
+      },
+      {
+        "key": "fights_last_2y",
+        "group": "activity",
+        "label": "fights in the last two years",
+        "kind": "count",
+        "fighter_a": 4.0,
+        "fighter_b": 3.0,
+        "shrunk": false
+      },
+      {
+        "key": "slpm_career",
+        "group": "striking",
+        "label": "significant strikes landed per minute, career",
+        "kind": "rate",
+        "fighter_a": 4.478098460864696,
+        "fighter_b": 4.008797675818727,
+        "shrunk": true
+      },
+      {
+        "key": "sapm_career",
+        "group": "striking",
+        "label": "significant strikes absorbed per minute, career",
+        "kind": "rate",
+        "fighter_a": 3.5210307534151797,
+        "fighter_b": 2.8225140798965764,
+        "shrunk": true
+      },
+      {
+        "key": "sig_acc_career",
+        "group": "striking",
+        "label": "significant-strike accuracy, career",
+        "kind": "pct",
+        "fighter_a": 0.4773561811505508,
+        "fighter_b": 0.5324444444444445,
+        "shrunk": false
+      },
+      {
+        "key": "sig_def_career",
+        "group": "striking",
+        "label": "significant-strike defense, career",
+        "kind": "pct",
+        "fighter_a": 0.642512077294686,
+        "fighter_b": 0.5986193293885602,
+        "shrunk": false
+      },
+      {
+        "key": "kd_per15_career",
+        "group": "striking",
+        "label": "knockdowns scored per 15 minutes, career",
+        "kind": "rate",
+        "fighter_a": 0.20460131784739116,
+        "fighter_b": 0.12415977407833138,
+        "shrunk": true
+      },
+      {
+        "key": "td_per15_career",
+        "group": "grappling",
+        "label": "takedowns per 15 minutes, career",
+        "kind": "rate",
+        "fighter_a": 2.3747941758165734,
+        "fighter_b": 3.387360938944194,
+        "shrunk": true
+      },
+      {
+        "key": "td_acc_career",
+        "group": "grappling",
+        "label": "takedown accuracy, career",
+        "kind": "pct",
+        "fighter_a": 0.5185185185185185,
+        "fighter_b": 0.5147058823529411,
+        "shrunk": false
+      },
+      {
+        "key": "td_def_career",
+        "group": "grappling",
+        "label": "takedown defense, career",
+        "kind": "pct",
+        "fighter_a": 0.7894736842105263,
+        "fighter_b": 0.8666666666666667,
+        "shrunk": false
+      },
+      {
+        "key": "sub_att_per15_career",
+        "group": "grappling",
+        "label": "submission attempts per 15 minutes, career",
+        "kind": "rate",
+        "fighter_a": 0.8466670987825063,
+        "fighter_b": 0.7918246538075697,
+        "shrunk": true
+      },
+      {
+        "key": "ctrl_share_career",
+        "group": "grappling",
+        "label": "share of cage time in control, career",
+        "kind": "pct",
+        "fighter_a": 0.14620468656118565,
+        "fighter_b": 0.4742934967654069,
+        "shrunk": false
+      }
+    ]
+  },
+  "recent_bouts": {
+    "note": "A description of past fights, not a model input. Deserved-win probability: how likely the fighter was to win on the judges' criteria, estimated from the bout's in-fight statistics by the M4.6 performance model (fitted on 2022-and-earlier decisions). The prediction model does not read it. Null where the bout has no recorded statistics.",
+    "performance_model": {
+      "train_end": "2022-12-31",
+      "n_decisions": 3115,
+      "decisions": "decisions with a winner, judged winner as label (D63)"
+    },
+    "fighter_a": [
+      {
+        "date": "2026-06-06",
+        "event": "UFC Fight Night: Muhammad vs. Bonfim",
+        "opponent": "Belal Muhammad",
+        "opponent_id": "b1b0729d27936f2f",
+        "result": "win",
+        "method": "Decision - Unanimous",
+        "end_round": 5,
+        "end_time": "5:00",
+        "weight_class": "Welterweight",
+        "title_bout": false,
+        "deserved_win_probability": 0.8882768417486104
+      },
+      {
+        "date": "2025-11-08",
+        "event": "UFC Fight Night: Bonfim vs. Brown",
+        "opponent": "Randy Brown",
+        "opponent_id": "c6aee362c7a7d482",
+        "result": "win",
+        "method": "KO/TKO",
+        "end_round": 2,
+        "end_time": "1:40",
+        "weight_class": "Welterweight",
+        "title_bout": false,
+        "deserved_win_probability": 0.8642919516348601
+      },
+      {
+        "date": "2025-07-12",
+        "event": "UFC Fight Night: Lewis vs. Teixeira",
+        "opponent": "Stephen Thompson",
+        "opponent_id": "4a28cb716c19157a",
+        "result": "win",
+        "method": "Decision - Split",
+        "end_round": 3,
+        "end_time": "5:00",
+        "weight_class": "Welterweight",
+        "title_bout": false,
+        "deserved_win_probability": 0.8681262993615617
+      },
+      {
+        "date": "2025-02-15",
+        "event": "UFC Fight Night: Cannonier vs. Rodrigues",
+        "opponent": "Khaos Williams",
+        "opponent_id": "2558ae2e5671e318",
+        "result": "win",
+        "method": "Submission",
+        "end_round": 2,
+        "end_time": "4:58",
+        "weight_class": "Welterweight",
+        "title_bout": false,
+        "deserved_win_probability": 0.9745816214713189
+      },
+      {
+        "date": "2024-07-13",
+        "event": "UFC Fight Night: Namajunas vs. Cortez",
+        "opponent": "Ange Loosa",
+        "opponent_id": "1497e735d9f2560a",
+        "result": "win",
+        "method": "Decision - Unanimous",
+        "end_round": 3,
+        "end_time": "5:00",
+        "weight_class": "Welterweight",
+        "title_bout": false,
+        "deserved_win_probability": 0.9341048896393412
+      }
+    ],
+    "fighter_b": [
+      {
+        "date": "2026-05-09",
+        "event": "UFC 328: Chimaev vs. Strickland",
+        "opponent": "Joaquin Buckley",
+        "opponent_id": "b9437600497350f3",
+        "result": "win",
+        "method": "Decision - Unanimous",
+        "end_round": 3,
+        "end_time": "5:00",
+        "weight_class": "Welterweight",
+        "title_bout": false,
+        "deserved_win_probability": 0.9997903593123226
+      },
+      {
+        "date": "2025-11-15",
+        "event": "UFC 322: Della Maddalena vs. Makhachev",
+        "opponent": "Michael Morales",
+        "opponent_id": "c32aeb1a59e6272d",
+        "result": "loss",
+        "method": "KO/TKO",
+        "end_round": 1,
+        "end_time": "3:27",
+        "weight_class": "Welterweight",
+        "title_bout": false,
+        "deserved_win_probability": 0.004265950396242567
+      },
+      {
+        "date": "2025-03-22",
+        "event": "UFC Fight Night: Edwards vs. Brady",
+        "opponent": "Leon Edwards",
+        "opponent_id": "f1fac969a1d70b08",
+        "result": "win",
+        "method": "Submission",
+        "end_round": 4,
+        "end_time": "1:39",
+        "weight_class": "Welterweight",
+        "title_bout": false,
+        "deserved_win_probability": 0.9953298817418803
+      },
+      {
+        "date": "2024-09-07",
+        "event": "UFC Fight Night: Burns vs. Brady",
+        "opponent": "Gilbert Burns",
+        "opponent_id": "23024fdfc966410a",
+        "result": "win",
+        "method": "Decision - Unanimous",
+        "end_round": 5,
+        "end_time": "5:00",
+        "weight_class": "Welterweight",
+        "title_bout": false,
+        "deserved_win_probability": 0.9942992370619236
+      },
+      {
+        "date": "2023-12-02",
+        "event": "UFC Fight Night: Dariush vs. Tsarukyan",
+        "opponent": "Kelvin Gastelum",
+        "opponent_id": "8c0580d4fff106c1",
+        "result": "win",
+        "method": "Submission",
+        "end_round": 3,
+        "end_time": "1:43",
+        "weight_class": "Welterweight",
+        "title_bout": false,
+        "deserved_win_probability": 0.9835597553818918
+      }
+    ]
+  },
+  "market": {
+    "source": null,
+    "bookmaker": null,
+    "captured_at": null,
+    "fighter_a_american": null,
+    "fighter_b_american": null,
+    "p_fighter_a_no_vig": null,
+    "p_fighter_b_no_vig": null,
+    "no_vig_moneyline": null,
+    "model_minus_market_fighter_a": null,
+    "model_minus_market_fighter_b": null,
+    "unavailable": "no_pinnacle_price: no Pinnacle moneyline in 20261214T003109Z.json"
+  },
+  "attribution": "Fight cards and some fighter attributes: English Wikipedia, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Fight statistics: Greco1899/scrape_ufc_stats, derived from ufcstats.com."
+}

@@ -1,0 +1,2449 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-14T00:51:56Z",
+  "kind": "performance",
+  "model": {
+    "version": "xgboost-a586af7b-609ecab1",
+    "status": "production refit; no held-out test; recipe validated by the candidate",
+    "parent": "xgboost-ed7a4d35-852c380d"
+  },
+  "separation": "Backtest numbers were produced after the fact on bouts the model did not train on. Live numbers come only from predictions published before each event. The two are reported separately and never pooled.",
+  "backtest": {
+    "label": "Backtest: scored after the fact, on bouts the model was not fitted on",
+    "reports": "data/reports/m45",
+    "commands": [
+      "uv run python -m ufc.models evaluate --reports data/reports/m45"
+    ],
+    "candidate_version": "xgboost-ed7a4d35-852c380d",
+    "production_version": "xgboost-a586af7b-609ecab1",
+    "production_note": "xgboost-a586af7b-609ecab1 is a production refit of xgboost-ed7a4d35-852c380d on every completed bout (DECISIONS D47). A refit has no held-out test: the numbers here measure the candidate's recipe, and the refit's only out-of-sample evidence is the live record.",
+    "test_period": {
+      "candidate_version": "xgboost-ed7a4d35-852c380d",
+      "first_date": "2025-01-11",
+      "last_date": "2026-11-14",
+      "n_scored": 1013,
+      "n_no_result": 13,
+      "already_seen": true,
+      "already_seen_note": "the test period was evaluated before for the versions listed; it has been looked at, and these numbers are not a held-out result",
+      "metrics": {
+        "model": {
+          "n": 1013,
+          "log_loss": 0.6227674907260721,
+          "brier": 0.21651133771124684,
+          "accuracy": 0.6510365251727542,
+          "ece": 0.045126191649680486,
+          "log_loss_low": 0.6024310199853204,
+          "log_loss_high": 0.642766658501557
+        },
+        "elo": {
+          "n": 1013,
+          "log_loss": 0.6787983788391757,
+          "brier": 0.2428730797167827,
+          "accuracy": 0.5621915103652517,
+          "ece": 0.03764764747941282,
+          "log_loss_low": 0.6661682875339353,
+          "log_loss_high": 0.6916065010700577
+        },
+        "logistic": {
+          "n": 1013,
+          "log_loss": 0.6256832664569796,
+          "brier": 0.21776052421273265,
+          "accuracy": 0.6579466929911155,
+          "ece": 0.0395642155579268,
+          "log_loss_low": 0.6069358343265835,
+          "log_loss_high": 0.644579279522819
+        }
+      },
+      "calibration": [
+        {
+          "low": 0.5,
+          "high": 0.55,
+          "n": 217,
+          "mean_confidence": 0.5256610085406372,
+          "favorite_win_rate": 0.46774193548387094,
+          "win_rate_low": 0.40249249672744464,
+          "win_rate_high": 0.5341136499405744,
+          "log_loss": 0.6977394485187808
+        },
+        {
+          "low": 0.55,
+          "high": 0.6,
+          "n": 190,
+          "mean_confidence": 0.5728293954258553,
+          "favorite_win_rate": 0.6263157894736842,
+          "win_rate_low": 0.55566102662904,
+          "win_rate_high": 0.6919638382090545,
+          "log_loss": 0.6645405081398096
+        },
+        {
+          "low": 0.6,
+          "high": 0.65,
+          "n": 187,
+          "mean_confidence": 0.6250795086589418,
+          "favorite_win_rate": 0.6417112299465241,
+          "win_rate_low": 0.5707679725026781,
+          "win_rate_high": 0.7069492547685248,
+          "log_loss": 0.6586948720793434
+        },
+        {
+          "low": 0.65,
+          "high": 0.7,
+          "n": 133,
+          "mean_confidence": 0.6757385424470074,
+          "favorite_win_rate": 0.7142857142857143,
+          "win_rate_low": 0.6323395003303361,
+          "win_rate_high": 0.7842004992019699,
+          "log_loss": 0.6069010990174106
+        },
+        {
+          "low": 0.7,
+          "high": 0.8,
+          "n": 221,
+          "mean_confidence": 0.7432001569007499,
+          "favorite_win_rate": 0.7601809954751131,
+          "win_rate_low": 0.6997480589784175,
+          "win_rate_high": 0.8117231278482195,
+          "log_loss": 0.5570857191210956
+        },
+        {
+          "low": 0.8,
+          "high": 1.0,
+          "n": 65,
+          "mean_confidence": 0.8385964512819072,
+          "favorite_win_rate": 0.8615384615384616,
+          "win_rate_low": 0.7573167852534054,
+          "win_rate_high": 0.9254099381231576,
+          "log_loss": 0.40279353933010553
+        }
+      ],
+      "calibration_buckets": "the favored fighter's probability"
+    },
+    "walk_forward": {
+      "schedule": "fit through Y-3; trees and calibrator on Y-2 and Y-1; scored on Y",
+      "folds": [
+        {
+          "year": 2013,
+          "in_test_period": false,
+          "n_scored": 376,
+          "metrics": {
+            "model": {
+              "n": 376,
+              "log_loss": 0.6555748148841875,
+              "brier": 0.23173177287599478,
+              "accuracy": 0.6143617021276596,
+              "ece": 0.039270524674929155,
+              "log_loss_low": null,
+              "log_loss_high": null
+            },
+            "elo": {
+              "n": 376,
+              "log_loss": 0.6830109953268536,
+              "brier": 0.24503674232184153,
+              "accuracy": 0.5611702127659575,
+              "ece": 0.053624286273790706,
+              "log_loss_low": null,
+              "log_loss_high": null
+            },
+            "logistic": {
+              "n": 376,
+              "log_loss": 0.6699609848019802,
+              "brier": 0.23626804133981963,
+              "accuracy": 0.601063829787234,
+              "ece": 0.04426798316322207,
+              "log_loss_low": null,
+              "log_loss_high": null
+            }
+          }
+        },
+        {
+          "year": 2014,
+          "in_test_period": false,
+          "n_scored": 494,
+          "metrics": {
+            "model": {
+              "n": 494,
+              "log_loss": 0.6788233312674673,
+              "brier": 0.24302695561828302,
+              "accuracy": 0.5647773279352226,
+              "ece": 0.03627456315785284,
+              "log_loss_low": null,
+              "log_loss_high": null
+            },
+            "elo": {
+              "n": 494,
+              "log_loss": 0.6718879649219726,
+              "brier": 0.23970750700117516,
+              "accuracy": 0.5819838056680162,
+              "ece": 0.03655666739169845,
+              "log_loss_low": null,
+              "log_loss_high": null
+            },
+            "logistic": {
+              "n": 494,
+              "log_loss": 0.689225691755973,
+              "brier": 0.2461125130764307,
+              "accuracy": 0.5910931174089069,
+              "ece": 0.058605977937763565,
+              "log_loss_low": null,
+              "log_loss_high": null
+            }
+          }
+        },
+        {
+          "year": 2015,
+          "in_test_period": false,
+          "n_scored": 464,
+          "metrics": {
+            "model": {
+              "n": 464,
+              "log_loss": 0.6766881066272175,
+              "brier": 0.24164658399394645,
+              "accuracy": 0.5625,
+              "ece": 0.04419352450089841,
+              "log_loss_low": null,
+              "log_loss_high": null
+            },
+            "elo": {
+              "n": 464,
+              "log_loss": 0.6863802212701194,
+              "brier": 0.2463900431329392,
+              "accuracy": 0.5668103448275862,
+              "ece": 0.027548001555749317,
+              "log_loss_low": null,
+              "log_loss_high": null
+            },
+            "logistic": {
+              "n": 464,
+              "log_loss": 0.6908165309498043,
+              "brier": 0.2476492175201745,
+              "accuracy": 0.5948275862068966,
+              "ece": 0.08005798521087011,
+              "log_loss_low": null,
+              "log_loss_high": null
+            }
+          }
+        },
+        {
+          "year": 2016,
+          "in_test_period": false,
+          "n_scored": 483,
+          "metrics": {
+            "model": {
+              "n": 483,
+              "log_loss": 0.6660446640651979,
+              "brier": 0.23675124540621637,
+              "accuracy": 0.5734989648033126,
+              "ece": 0.032308373373441744,
+              "log_loss_low": null,
+              "log_loss_high": null
+            },
+            "elo": {
+              "n": 483,
+              "log_loss": 0.6730311390452528,
+              "brier": 0.2401733640011033,
+              "accuracy": 0.5848861283643892,
+              "ece": 0.028358444477696716,
+              "log_loss_low": null,
+              "log_loss_high": null
+            },
+            "logistic": {
+              "n": 483,
+              "log_loss": 0.6588859190143761,
+              "brier": 0.23298150932369618,
+              "accuracy": 0.6045548654244306,
+              "ece": 0.04450196428264884,
+              "log_loss_low": null,
+              "log_loss_high": null
+            }
+          }
+        },
+        {
+          "year": 2017,
+          "in_test_period": false,
+          "n_scored": 446,
+          "metrics": {
+            "model": {
+              "n": 446,
+              "log_loss": 0.6596819367602121,
+              "brier": 0.23387807753945572,
+              "accuracy": 0.6165919282511211,
+              "ece": 0.049472419008024904,
+              "log_loss_low": null,
+              "log_loss_high": null
+            },
+            "elo": {
+              "n": 446,
+              "log_loss": 0.6864376299272859,
+              "brier": 0.24646488313731485,
+              "accuracy": 0.547085201793722,
+              "ece": 0.035533030678924805,
+              "log_loss_low": null,
+              "log_loss_high": null
+            },
+            "logistic": {
+              "n": 446,
+              "log_loss": 0.6686295946481567,
+              "brier": 0.23734401948091458,
+              "accuracy": 0.5986547085201793,
+              "ece": 0.03449951127879228,
+              "log_loss_low": null,
+              "log_loss_high": null
+            }
+          }
+        },
+        {
+          "year": 2018,
+          "in_test_period": false,
+          "n_scored": 469,
+          "metrics": {
+            "model": {
+              "n": 469,
+              "log_loss": 0.6615575771853162,
+              "brier": 0.23412980824178595,
+              "accuracy": 0.6162046908315565,
+              "ece": 0.04063228006332647,
+              "log_loss_low": null,
+              "log_loss_high": null
+            },
+            "elo": {
+              "n": 469,
+              "log_loss": 0.6827071440148925,
+              "brier": 0.24481265951872802,
+              "accuracy": 0.5447761194029851,
+              "ece": 0.04931589933326193,
+              "log_loss_low": null,
+              "log_loss_high": null
+            },
+            "logistic": {
+              "n": 469,
+              "log_loss": 0.6489897297343171,
+              "brier": 0.2285653360160294,
+              "accuracy": 0.6247334754797441,
+              "ece": 0.02867082993591763,
+              "log_loss_low": null,
+              "log_loss_high": null
+            }
+          }
+        },
+        {
+          "year": 2019,
+          "in_test_period": false,
+          "n_scored": 506,
+          "metrics": {
+            "model": {
+              "n": 506,
+              "log_loss": 0.6836564915649724,
+              "brier": 0.24522801153940527,
+              "accuracy": 0.5444664031620553,
+              "ece": 0.07338105114086631,
+              "log_loss_low": null,
+              "log_loss_high": null
+            },
+            "elo": {
+              "n": 506,
+              "log_loss": 0.7048111065494578,
+              "brier": 0.2555772938758464,
+              "accuracy": 0.5009881422924901,
+              "ece": 0.0889416530342995,
+              "log_loss_low": null,
+              "log_loss_high": null
+            },
+            "logistic": {
+              "n": 506,
+              "log_loss": 0.6715598456005186,
+              "brier": 0.23942931358443337,
+              "accuracy": 0.575098814229249,
+              "ece": 0.05129012499603263,
+              "log_loss_low": null,
+              "log_loss_high": null
+            }
+          }
+        },
+        {
+          "year": 2020,
+          "in_test_period": false,
+          "n_scored": 444,
+          "metrics": {
+            "model": {
+              "n": 444,
+              "log_loss": 0.6550222633164143,
+              "brier": 0.23131156885604612,
+              "accuracy": 0.6238738738738738,
+              "ece": 0.03186376967026417,
+              "log_loss_low": null,
+              "log_loss_high": null
+            },
+            "elo": {
+              "n": 444,
+              "log_loss": 0.6777118904106605,
+              "brier": 0.24220014214963553,
+              "accuracy": 0.5743243243243243,
+              "ece": 0.02477586971286347,
+              "log_loss_low": null,
+              "log_loss_high": null
+            },
+            "logistic": {
+              "n": 444,
+              "log_loss": 0.6689056397906376,
+              "brier": 0.23672840219885008,
+              "accuracy": 0.6171171171171171,
+              "ece": 0.06152797912303351,
+              "log_loss_low": null,
+              "log_loss_high": null
+            }
+          }
+        },
+        {
+          "year": 2021,
+          "in_test_period": false,
+          "n_scored": 497,
+          "metrics": {
+            "model": {
+              "n": 497,
+              "log_loss": 0.6591652584358939,
+              "brier": 0.2334534085792589,
+              "accuracy": 0.6056338028169014,
+              "ece": 0.028016252984722496,
+              "log_loss_low": null,
+              "log_loss_high": null
+            },
+            "elo": {
+              "n": 497,
+              "log_loss": 0.681929345889541,
+              "brier": 0.24441208195241573,
+              "accuracy": 0.5845070422535211,
+              "ece": 0.053081407332291254,
+              "log_loss_low": null,
+              "log_loss_high": null
+            },
+            "logistic": {
+              "n": 497,
+              "log_loss": 0.6911937619853787,
+              "brier": 0.2468991106226171,
+              "accuracy": 0.5814889336016097,
+              "ece": 0.0693343955878029,
+              "log_loss_low": null,
+              "log_loss_high": null
+            }
+          }
+        },
+        {
+          "year": 2022,
+          "in_test_period": false,
+          "n_scored": 506,
+          "metrics": {
+            "model": {
+              "n": 506,
+              "log_loss": 0.6530714109138981,
+              "brier": 0.23116997125191027,
+              "accuracy": 0.5988142292490118,
+              "ece": 0.024592014692620102,
+              "log_loss_low": null,
+              "log_loss_high": null
+            },
+            "elo": {
+              "n": 506,
+              "log_loss": 0.6728293030783515,
+              "brier": 0.24007484787050115,
+              "accuracy": 0.567193675889328,
+              "ece": 0.026235980569728718,
+              "log_loss_low": null,
+              "log_loss_high": null
+            },
+            "logistic": {
+              "n": 506,
+              "log_loss": 0.6707415722657076,
+              "brier": 0.2390108370013372,
+              "accuracy": 0.5988142292490118,
+              "ece": 0.07064533716565544,
+              "log_loss_low": null,
+              "log_loss_high": null
+            }
+          }
+        },
+        {
+          "year": 2023,
+          "in_test_period": false,
+          "n_scored": 504,
+          "metrics": {
+            "model": {
+              "n": 504,
+              "log_loss": 0.6477560736460097,
+              "brier": 0.22836331561263845,
+              "accuracy": 0.6041666666666666,
+              "ece": 0.07327140638832653,
+              "log_loss_low": null,
+              "log_loss_high": null
+            },
+            "elo": {
+              "n": 504,
+              "log_loss": 0.6817948116117988,
+              "brier": 0.2445269326805848,
+              "accuracy": 0.5525793650793651,
+              "ece": 0.029386983144391168,
+              "log_loss_low": null,
+              "log_loss_high": null
+            },
+            "logistic": {
+              "n": 504,
+              "log_loss": 0.6525912143853,
+              "brier": 0.23085713742088082,
+              "accuracy": 0.5833333333333334,
+              "ece": 0.05889360113852198,
+              "log_loss_low": null,
+              "log_loss_high": null
+            }
+          }
+        },
+        {
+          "year": 2024,
+          "in_test_period": false,
+          "n_scored": 513,
+          "metrics": {
+            "model": {
+              "n": 513,
+              "log_loss": 0.6322082764859502,
+              "brier": 0.22101973664604568,
+              "accuracy": 0.6276803118908382,
+              "ece": 0.0454404986777127,
+              "log_loss_low": null,
+              "log_loss_high": null
+            },
+            "elo": {
+              "n": 513,
+              "log_loss": 0.6743686067042975,
+              "brier": 0.24103015339720082,
+              "accuracy": 0.5555555555555556,
+              "ece": 0.03176291813024434,
+              "log_loss_low": null,
+              "log_loss_high": null
+            },
+            "logistic": {
+              "n": 513,
+              "log_loss": 0.6229826107714,
+              "brier": 0.21683508000911714,
+              "accuracy": 0.6510721247563352,
+              "ece": 0.029117076928104564,
+              "log_loss_low": null,
+              "log_loss_high": null
+            }
+          }
+        },
+        {
+          "year": 2025,
+          "in_test_period": true,
+          "n_scored": 513,
+          "metrics": {
+            "model": {
+              "n": 513,
+              "log_loss": 0.6125275378969534,
+              "brier": 0.2117897455769483,
+              "accuracy": 0.6686159844054581,
+              "ece": 0.03850974988525378,
+              "log_loss_low": null,
+              "log_loss_high": null
+            },
+            "elo": {
+              "n": 513,
+              "log_loss": 0.6741879080927933,
+              "brier": 0.24081374180107692,
+              "accuracy": 0.5682261208576999,
+              "ece": 0.03463491313598811,
+              "log_loss_low": null,
+              "log_loss_high": null
+            },
+            "logistic": {
+              "n": 513,
+              "log_loss": 0.6198413503694399,
+              "brier": 0.215059034325783,
+              "accuracy": 0.6627680311890838,
+              "ece": 0.04137584375414987,
+              "log_loss_low": null,
+              "log_loss_high": null
+            }
+          }
+        },
+        {
+          "year": 2026,
+          "in_test_period": true,
+          "n_scored": 500,
+          "metrics": {
+            "model": {
+              "n": 500,
+              "log_loss": 0.6296224115804413,
+              "brier": 0.2190485211396455,
+              "accuracy": 0.653,
+              "ece": 0.06041856014874014,
+              "log_loss_low": null,
+              "log_loss_high": null
+            },
+            "elo": {
+              "n": 500,
+              "log_loss": 0.6837383544077023,
+              "brier": 0.2449979083770915,
+              "accuracy": 0.556,
+              "ece": 0.04275324402437032,
+              "log_loss_low": null,
+              "log_loss_high": null
+            },
+            "logistic": {
+              "n": 500,
+              "log_loss": 0.6306172535144686,
+              "brier": 0.22005993211615466,
+              "accuracy": 0.653,
+              "ece": 0.0427212402592014,
+              "log_loss_low": null,
+              "log_loss_high": null
+            }
+          }
+        }
+      ],
+      "pooled_before_test_period": {
+        "years": [
+          2013,
+          2024
+        ],
+        "metrics": {
+          "model": {
+            "n": 5702,
+            "log_loss": 0.6607537007576969,
+            "brier": 0.2343111413058168,
+            "accuracy": 0.5954051210101718,
+            "ece": 0.01665723969769199,
+            "log_loss_low": null,
+            "log_loss_high": null
+          },
+          "elo": {
+            "n": 5702,
+            "log_loss": 0.6813582562339277,
+            "brier": 0.24418067483752276,
+            "accuracy": 0.5599789547527183,
+            "ece": 0.01949572376310327,
+            "log_loss_low": null,
+            "log_loss_high": null
+          },
+          "logistic": {
+            "n": 5702,
+            "log_loss": 0.6667777176966199,
+            "brier": 0.2364790642359123,
+            "accuracy": 0.6017186951946686,
+            "ece": 0.0261165290125154,
+            "log_loss_low": null,
+            "log_loss_high": null
+          }
+        }
+      },
+      "pooled_test_period": {
+        "years": [
+          2025,
+          2026
+        ],
+        "metrics": {
+          "model": {
+            "n": 1013,
+            "log_loss": 0.6209652840388526,
+            "brier": 0.21537255681223816,
+            "accuracy": 0.6609081934846989,
+            "ece": 0.03531798354518593,
+            "log_loss_low": null,
+            "log_loss_high": null
+          },
+          "elo": {
+            "n": 1013,
+            "log_loss": 0.6789018500053842,
+            "brier": 0.242878977031094,
+            "accuracy": 0.5621915103652517,
+            "ece": 0.034856947041675156,
+            "log_loss_low": null,
+            "log_loss_high": null
+          },
+          "logistic": {
+            "n": 1013,
+            "log_loss": 0.6251601574499082,
+            "brier": 0.21752739453820727,
+            "accuracy": 0.6579466929911155,
+            "ece": 0.03400057529879584,
+            "log_loss_low": null,
+            "log_loss_high": null
+          }
+        }
+      }
+    }
+  },
+  "backtest_unavailable": null,
+  "era_shift_caveat": {
+    "text": "The test period (2025 onward) scored better than every earlier backtest year: log loss 0.6210, against 0.6608 pooled over 2013 to 2024 (single years 0.6322 to 0.6837). The era-shift diagnostic found no leak but did not establish the cause (DECISIONS D45, docs/MODEL_REPORT.md). Expect live results somewhere between the backtest and the test figure; the live record is the real measurement.",
+    "backtest_years": [
+      2013,
+      2024
+    ],
+    "backtest_log_loss": 0.6607537007576969,
+    "backtest_year_range": [
+      0.6322082764859502,
+      0.6836564915649724
+    ],
+    "test_period_log_loss": 0.6209652840388526
+  },
+  "live": {
+    "label": "Live: published before the event, scored after it",
+    "rules": [
+      "A prediction is live only if it was created before the event's first bout. Start times are not in the data, so the cut-off is 10:00 UTC on the day before the event date (midnight at UTC+14, the earliest any date begins).",
+      "Of the live predictions for a bout, the latest one is scored; it is the one the published card showed at the cut-off. A bout taken off the card before the cut-off is not scored.",
+      "Results come from the dataset: the completed bout between the same two fighters (by dataset ID) on the event date.",
+      "While the dataset does not have the event (upstream stopped updating after 2026-11-22), the result is read from the event's Wikipedia page, matched by the same fighters. Each bout names its result source. Wikipedia results are used for scoring only, never for model inputs.",
+      "Once the dataset has the event, its result is used. If it disagrees with Wikipedia on the winner or on draw/no contest, the bout is disputed and not scored until a person confirms the dataset's result.",
+      "Draws and no contests are counted as no result and not scored.",
+      "Live results are never pooled with backtest results."
+    ],
+    "counts": {
+      "scored": 37,
+      "no_result": 1,
+      "pending": 0,
+      "cancelled": 3,
+      "no_live_prediction": 0,
+      "not_found": 0,
+      "unlinked": 0,
+      "disputed": 0
+    },
+    "result_sources": {
+      "upstream": 37,
+      "wikipedia": 1
+    },
+    "metrics": {
+      "n": 37,
+      "log_loss": 0.6137295122462405,
+      "brier": 0.21190309628009246,
+      "accuracy": 0.6756756756756757,
+      "ece": 0.09350674884872108,
+      "log_loss_low": null,
+      "log_loss_high": null
+    },
+    "metrics_without_limited_data": {
+      "n": 24,
+      "log_loss": 0.6596726016807569,
+      "brier": 0.2333313437183946,
+      "accuracy": 0.5416666666666666,
+      "ece": 0.21293020883256594,
+      "log_loss_low": null,
+      "log_loss_high": null
+    },
+    "by_model_version": {
+      "xgboost-a586af7b-609ecab1": {
+        "n": 37,
+        "log_loss": 0.6137295122462405,
+        "brier": 0.21190309628009246,
+        "accuracy": 0.6756756756756757,
+        "ece": 0.09350674884872108,
+        "log_loss_low": null,
+        "log_loss_high": null
+      }
+    },
+    "calibration": [
+      {
+        "low": 0.5,
+        "high": 0.55,
+        "n": 9,
+        "mean_confidence": 0.5232711099078539,
+        "favorite_win_rate": 0.5555555555555556,
+        "win_rate_low": 0.26664734574402965,
+        "win_rate_high": 0.8112245705280859,
+        "log_loss": 0.6990856547853062
+      },
+      {
+        "low": 0.55,
+        "high": 0.6,
+        "n": 9,
+        "mean_confidence": 0.5702250052183008,
+        "favorite_win_rate": 0.5555555555555556,
+        "win_rate_low": 0.26664734574402965,
+        "win_rate_high": 0.8112245705280859,
+        "log_loss": 0.6921119877607295
+      },
+      {
+        "low": 0.6,
+        "high": 0.65,
+        "n": 5,
+        "mean_confidence": 0.6246704464115954,
+        "favorite_win_rate": 0.8,
+        "win_rate_low": 0.37552826411853885,
+        "win_rate_high": 0.9637768390302125,
+        "log_loss": 0.5709339741318574
+      },
+      {
+        "low": 0.65,
+        "high": 0.7,
+        "n": 5,
+        "mean_confidence": 0.6708031909568772,
+        "favorite_win_rate": 0.6,
+        "win_rate_low": 0.23071993220883702,
+        "win_rate_high": 0.8823817688407467,
+        "log_loss": 0.6996703930470574
+      },
+      {
+        "low": 0.7,
+        "high": 0.8,
+        "n": 5,
+        "mean_confidence": 0.7524194665193932,
+        "favorite_win_rate": 1.0,
+        "win_rate_low": 0.565508505247919,
+        "win_rate_high": 1.0000000000000002,
+        "log_loss": 0.28458016072624404
+      },
+      {
+        "low": 0.8,
+        "high": 1.0,
+        "n": 4,
+        "mean_confidence": 0.8448216945834557,
+        "favorite_win_rate": 0.75,
+        "win_rate_low": 0.30063605244263664,
+        "win_rate_high": 0.9544139373553638,
+        "log_loss": 0.6028226326676962
+      }
+    ],
+    "calibration_buckets": "the favored fighter's probability, in the backtest's confidence buckets",
+    "bouts": [
+      {
+        "bout_id": "wb14f318064265e1bf",
+        "event_key": "wp:84260126",
+        "event_name": "UFC Fight Night: Procházka vs. Stirling",
+        "event_date": "2026-11-21",
+        "fighter_a": "Jake Matthews",
+        "fighter_b": "Tahir Abdullayev",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 50,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-18T00:21:57Z",
+        "p_fighter_a": 0.5368190089307525,
+        "limited_data": false,
+        "result_bout_id": "16abc15d8c49da5c",
+        "result_source": "upstream",
+        "outcome": "fighter_b",
+        "log_loss": 0.7696373918442715,
+        "brier": 0.2881746483493953,
+        "correct": 0.0
+      },
+      {
+        "bout_id": "wb50f296efdbee58b6",
+        "event_key": "wp:84260126",
+        "event_name": "UFC Fight Night: Procházka vs. Stirling",
+        "event_date": "2026-11-21",
+        "fighter_a": "Kyoji Horiguchi",
+        "fighter_b": "Asu Almabayev",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 45,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-18T00:21:57Z",
+        "p_fighter_a": 0.5071443156886188,
+        "limited_data": false,
+        "result_bout_id": "c74522e1edb21972",
+        "result_source": "upstream",
+        "outcome": "fighter_a",
+        "log_loss": 0.6789596695663973,
+        "brier": 0.2429067255580398,
+        "correct": 1.0
+      },
+      {
+        "bout_id": "wb51b9a3b838ce7698",
+        "event_key": "wp:84260126",
+        "event_name": "UFC Fight Night: Procházka vs. Stirling",
+        "event_date": "2026-11-21",
+        "fighter_a": "Diyar Nurgozhay",
+        "fighter_b": "Alik Lorenz",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 52,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-18T00:21:57Z",
+        "p_fighter_a": 0.5052886976450363,
+        "limited_data": true,
+        "result_bout_id": "c3fa8091bc2428d7",
+        "result_source": "upstream",
+        "outcome": "fighter_a",
+        "log_loss": 0.6826253345476603,
+        "brier": 0.24473927267774437,
+        "correct": 1.0
+      },
+      {
+        "bout_id": "wb7294e2e15456f7c7",
+        "event_key": "wp:84260126",
+        "event_name": "UFC Fight Night: Procházka vs. Stirling",
+        "event_date": "2026-11-21",
+        "fighter_a": "Jared Cannonier",
+        "fighter_b": "Ikram Aliskerov",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 46,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-18T00:21:57Z",
+        "p_fighter_a": 0.09465574057269532,
+        "limited_data": false,
+        "result_bout_id": "7ba7765e1a7cd03f",
+        "result_source": "upstream",
+        "outcome": "fighter_b",
+        "log_loss": 0.09944001045762398,
+        "brier": 0.008959709223365399,
+        "correct": 1.0
+      },
+      {
+        "bout_id": "wb7dc965cdcfe2f9c7",
+        "event_key": "wp:84260126",
+        "event_name": "UFC Fight Night: Procházka vs. Stirling",
+        "event_date": "2026-11-21",
+        "fighter_a": "Dan Hooker",
+        "fighter_b": "Brian Ortega",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 44,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-18T00:21:57Z",
+        "p_fighter_a": 0.4410535657715636,
+        "limited_data": false,
+        "result_bout_id": "739aaa5e3a1e5ed1",
+        "result_source": "upstream",
+        "outcome": "fighter_a",
+        "log_loss": 0.8185889465768746,
+        "brier": 0.31242111633668374,
+        "correct": 0.0
+      },
+      {
+        "bout_id": "wb8ac1566d2d3e5b51",
+        "event_key": "wp:84260126",
+        "event_name": "UFC Fight Night: Procházka vs. Stirling",
+        "event_date": "2026-11-21",
+        "fighter_a": "Jiří Procházka",
+        "fighter_b": "Navajo Stirling",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 42,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-18T00:21:57Z",
+        "p_fighter_a": 0.25290768301903055,
+        "limited_data": false,
+        "result_bout_id": "7de3df8199eafe71",
+        "result_source": "upstream",
+        "outcome": "fighter_b",
+        "log_loss": 0.2915665178426196,
+        "brier": 0.06396229613005443,
+        "correct": 1.0
+      },
+      {
+        "bout_id": "wb9bc38e83195eeeff",
+        "event_key": "wp:84260126",
+        "event_name": "UFC Fight Night: Procházka vs. Stirling",
+        "event_date": "2026-11-21",
+        "fighter_a": "Aljamain Sterling",
+        "fighter_b": "Kevin Vallejos",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 43,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-18T00:21:57Z",
+        "p_fighter_a": 0.43651393786747716,
+        "limited_data": false,
+        "result_bout_id": "07ea5460ba2f04c6",
+        "result_source": "upstream",
+        "outcome": "fighter_b",
+        "log_loss": 0.5736126802669073,
+        "brier": 0.1905444179525717,
+        "correct": 1.0
+      },
+      {
+        "bout_id": "wba442e3d099b8c557",
+        "event_key": "wp:84260126",
+        "event_name": "UFC Fight Night: Procházka vs. Stirling",
+        "event_date": "2026-11-21",
+        "fighter_a": "Nikolas Motta",
+        "fighter_b": "Dom Mar Fan",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 51,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-18T00:21:57Z",
+        "p_fighter_a": 0.17863615171590685,
+        "limited_data": false,
+        "result_bout_id": "0488c8d91361ad0f",
+        "result_source": "upstream",
+        "outcome": "fighter_b",
+        "log_loss": 0.19678909074369463,
+        "brier": 0.03191087469986849,
+        "correct": 1.0
+      },
+      {
+        "bout_id": "wba4dae62c164939c3",
+        "event_key": "wp:84260126",
+        "event_name": "UFC Fight Night: Procházka vs. Stirling",
+        "event_date": "2026-11-21",
+        "fighter_a": "Amir Albazi",
+        "fighter_b": "Alessandro Costa",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 49,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-18T00:21:57Z",
+        "p_fighter_a": 0.48629700981153223,
+        "limited_data": false,
+        "result_bout_id": "70a8f7eec6ea77ab",
+        "result_source": "upstream",
+        "outcome": "fighter_a",
+        "log_loss": 0.7209357104468797,
+        "brier": 0.263890762128573,
+        "correct": 0.0
+      },
+      {
+        "bout_id": "wba9e57d69a3e6a480",
+        "event_key": "wp:84260126",
+        "event_name": "UFC Fight Night: Procházka vs. Stirling",
+        "event_date": "2026-11-21",
+        "fighter_a": "Shamil Gaziev",
+        "fighter_b": "Tallison Teixeira",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 48,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-18T00:21:57Z",
+        "p_fighter_a": 0.19717041488860643,
+        "limited_data": false,
+        "result_bout_id": "351ea63e6b4b119a",
+        "result_source": "upstream",
+        "outcome": "fighter_b",
+        "log_loss": 0.2196128103331656,
+        "brier": 0.038876172507345194,
+        "correct": 1.0
+      },
+      {
+        "bout_id": "wbdf1637a142246ae8",
+        "event_key": "wp:84260126",
+        "event_name": "UFC Fight Night: Procházka vs. Stirling",
+        "event_date": "2026-11-21",
+        "fighter_a": "Aleksandre Topuria",
+        "fighter_b": "Santiago Luna",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 47,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-18T00:21:57Z",
+        "p_fighter_a": 0.26313945080945345,
+        "limited_data": false,
+        "result_bout_id": "2b56b3fec86892ef",
+        "result_source": "upstream",
+        "outcome": "fighter_b",
+        "log_loss": 0.30535661882014004,
+        "brier": 0.06924237057230077,
+        "correct": 1.0
+      },
+      {
+        "bout_id": "wb0ba4bcbad9874b6a",
+        "event_key": "wp:84365112",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Levan Chokheli",
+        "fighter_b": "Islam Dulatov",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 56,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-18T00:21:57Z",
+        "p_fighter_a": 0.5534230513334023,
+        "limited_data": false,
+        "result_bout_id": "9c85598e900044bd",
+        "result_source": "upstream",
+        "outcome": "fighter_a",
+        "log_loss": 0.5916325584791031,
+        "brier": 0.19943097108036903,
+        "correct": 1.0
+      },
+      {
+        "bout_id": "wb0d3d9a1aae836521",
+        "event_key": "wp:84365112",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Uran Satybaldiev",
+        "fighter_b": "Ivan Gnizditskiy",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 60,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-18T00:21:57Z",
+        "p_fighter_a": 0.5157938923305804,
+        "limited_data": true,
+        "result_bout_id": "0e287c6363802ad6",
+        "result_source": "upstream",
+        "outcome": "fighter_a",
+        "log_loss": 0.6620480267632386,
+        "brier": 0.2344555547043696,
+        "correct": 1.0
+      },
+      {
+        "bout_id": "wb0d800c7d555f3512",
+        "event_key": "wp:84365112",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Israel Adesanya",
+        "fighter_b": "Roman Kopylov",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 116,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-12-03T18:14:33Z",
+        "p_fighter_a": 0.5806113567818131,
+        "limited_data": false,
+        "result_bout_id": "87d213d3fe0bfe05",
+        "result_source": "upstream",
+        "outcome": "fighter_b",
+        "log_loss": 0.8689572395214205,
+        "brier": 0.33710954762401785,
+        "correct": 0.0
+      },
+      {
+        "bout_id": "wb1451c66f8fde0085",
+        "event_key": "wp:84365112",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Ian Machado Garry",
+        "fighter_b": "Yaroslav Amosov",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 54,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-18T00:21:57Z",
+        "p_fighter_a": 0.6358656178313511,
+        "limited_data": true,
+        "result_bout_id": "31241b65fa0fe5a4",
+        "result_source": "upstream",
+        "outcome": "fighter_a",
+        "log_loss": 0.45276803068546756,
+        "brier": 0.13259384827734366,
+        "correct": 1.0
+      },
+      {
+        "bout_id": "wb1b963aaa89885c90",
+        "event_key": "wp:84365112",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Abdul Hussein",
+        "fighter_b": "Hecher Sosa",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 64,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-18T00:21:57Z",
+        "p_fighter_a": 0.6215318872293503,
+        "limited_data": false,
+        "result_bout_id": "7cd50b27802ceefd",
+        "result_source": "upstream",
+        "outcome": "fighter_a",
+        "log_loss": 0.47556806246200517,
+        "brier": 0.14323811238417725,
+        "correct": 1.0
+      },
+      {
+        "bout_id": "wb278e7a7a0a57eb34",
+        "event_key": "wp:84365112",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Magomed Tuchalov",
+        "fighter_b": "Ion Cuțelaba",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 86,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-24T22:23:05Z",
+        "p_fighter_a": 0.6701833442994016,
+        "limited_data": true,
+        "result_bout_id": "4f2e049d02f26379",
+        "result_source": "upstream",
+        "outcome": "fighter_a",
+        "log_loss": 0.4002039558239049,
+        "brier": 0.10877902637752705,
+        "correct": 1.0
+      },
+      {
+        "bout_id": "wb408c97096b5c3895",
+        "event_key": "wp:84365112",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Serghei Spivac",
+        "fighter_b": "Mário Pinto",
+        "status": "cancelled",
+        "detail": "off the card before the cut-off (bout cancelled)",
+        "prediction_id": 55,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-18T00:21:57Z",
+        "p_fighter_a": 0.14499546748541647,
+        "limited_data": false,
+        "result_bout_id": null,
+        "result_source": null,
+        "outcome": null,
+        "log_loss": null,
+        "brier": null,
+        "correct": null
+      },
+      {
+        "bout_id": "wb814f363b43e7d23e",
+        "event_key": "wp:84365112",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Marco Tulio",
+        "fighter_b": "Park Jun-yong",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 88,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-24T22:23:05Z",
+        "p_fighter_a": 0.5858692487649672,
+        "limited_data": false,
+        "result_bout_id": "6c09b1accf47db44",
+        "result_source": "upstream",
+        "outcome": "fighter_b",
+        "log_loss": 0.8815735307795898,
+        "brier": 0.34324277664842695,
+        "correct": 0.0
+      },
+      {
+        "bout_id": "wba0feff1fe2c23e30",
+        "event_key": "wp:84365112",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Modestino Rodrigues",
+        "fighter_b": "Matthieu Letho Duclos",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 63,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-18T00:21:57Z",
+        "p_fighter_a": 0.4726953062809618,
+        "limited_data": true,
+        "result_bout_id": null,
+        "result_source": "wikipedia",
+        "outcome": "fighter_b",
+        "log_loss": 0.6399767310648141,
+        "brier": 0.22344085258005228,
+        "correct": 1.0
+      },
+      {
+        "bout_id": "wba304bdc0dd00b5e8",
+        "event_key": "wp:84365112",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Luke Riley",
+        "fighter_b": "Gabriel Santos",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 87,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-24T22:23:05Z",
+        "p_fighter_a": 0.5390617876465033,
+        "limited_data": true,
+        "result_bout_id": "c66e44b14d9e423e",
+        "result_source": "upstream",
+        "outcome": "fighter_a",
+        "log_loss": 0.6179250807905872,
+        "brier": 0.21246403560763727,
+        "correct": 1.0
+      },
+      {
+        "bout_id": "wbb61dedeacae5bd88",
+        "event_key": "wp:84365112",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Pavel Andrusca",
+        "fighter_b": "Mehemmedeli Osmanli",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 62,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-18T00:21:57Z",
+        "p_fighter_a": 0.7475405004518739,
+        "limited_data": true,
+        "result_bout_id": "51fbfbf4cf03da44",
+        "result_source": "upstream",
+        "outcome": "fighter_a",
+        "log_loss": 0.2909667939785238,
+        "brier": 0.06373579891209027,
+        "correct": 1.0
+      },
+      {
+        "bout_id": "wbcfdd4ab2686199cf",
+        "event_key": "wp:84365112",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Mairon Santos",
+        "fighter_b": "Akbar Abdullaev",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 57,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-18T00:21:57Z",
+        "p_fighter_a": 0.7702216334209687,
+        "limited_data": true,
+        "result_bout_id": "dc9ec2aea2e29241",
+        "result_source": "upstream",
+        "outcome": "fighter_a",
+        "log_loss": 0.2610769699394822,
+        "brier": 0.05279809774772768,
+        "correct": 1.0
+      },
+      {
+        "bout_id": "wbd9e4d5f78cf4c4d1",
+        "event_key": "wp:84365112",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Bruno Gustavo da Silva",
+        "fighter_b": "Jafel Filho",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 59,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-18T00:21:57Z",
+        "p_fighter_a": 0.4237272835381922,
+        "limited_data": false,
+        "result_bout_id": "c9ebf0a49e7c2d75",
+        "result_source": "upstream",
+        "outcome": "fighter_b",
+        "log_loss": 0.5511742642564162,
+        "brier": 0.17954481081465554,
+        "correct": 1.0
+      },
+      {
+        "bout_id": "wbe384b0dc834caecb",
+        "event_key": "wp:84365112",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Mateusz Rębecki",
+        "fighter_b": "Elves Brener",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 89,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-24T22:23:05Z",
+        "p_fighter_a": 0.5653304689431334,
+        "limited_data": false,
+        "result_bout_id": "35d00e4a77a19584",
+        "result_source": "upstream",
+        "outcome": "fighter_b",
+        "log_loss": 0.833169235330607,
+        "brier": 0.31959853911546315,
+        "correct": 0.0
+      },
+      {
+        "bout_id": "wbe403f99a2f27a857",
+        "event_key": "wp:84365112",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Anvarbek Daniyalbekov",
+        "fighter_b": "Robert Bryczek",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 117,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-12-03T18:14:33Z",
+        "p_fighter_a": 0.5820991517443938,
+        "limited_data": true,
+        "result_bout_id": "2845a7f09fd15062",
+        "result_source": "upstream",
+        "outcome": "fighter_a",
+        "log_loss": 0.5411144819389848,
+        "brier": 0.17464111897275525,
+        "correct": 1.0
+      },
+      {
+        "bout_id": "wbf4e85cca7404a4ce",
+        "event_key": "wp:84365112",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Israel Adesanya",
+        "fighter_b": "Sharabutdin Magomedov",
+        "status": "cancelled",
+        "detail": "off the card before the cut-off (bout cancelled)",
+        "prediction_id": 85,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-24T22:23:05Z",
+        "p_fighter_a": 0.4780498853514604,
+        "limited_data": false,
+        "result_bout_id": null,
+        "result_source": null,
+        "outcome": null,
+        "log_loss": null,
+        "brier": null,
+        "correct": null
+      },
+      {
+        "bout_id": "wb110c21c1869bca03",
+        "event_key": "wp:84043308",
+        "event_name": "UFC 335: Oliveira vs. Lopes",
+        "event_date": "2026-12-12",
+        "fighter_a": "Chris Gutiérrez",
+        "fighter_b": "Cody Haddon",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 120,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-12-03T18:14:33Z",
+        "p_fighter_a": 0.35744863894264145,
+        "limited_data": false,
+        "result_bout_id": "1672a6875687af02",
+        "result_source": "upstream",
+        "outcome": "fighter_b",
+        "log_loss": 0.44230852601885995,
+        "brier": 0.12776952948194684,
+        "correct": 1.0
+      },
+      {
+        "bout_id": "wb249ebd7391749999",
+        "event_key": "wp:84043308",
+        "event_name": "UFC 335: Oliveira vs. Lopes",
+        "event_date": "2026-12-12",
+        "fighter_a": "King Green",
+        "fighter_b": "Jared Gordon",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 133,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-12-10T01:16:36Z",
+        "p_fighter_a": 0.6677685168203207,
+        "limited_data": false,
+        "result_bout_id": "25bb8c9f2ed3db5a",
+        "result_source": "upstream",
+        "outcome": "fighter_b",
+        "log_loss": 1.10192331453047,
+        "brier": 0.4459147920564109,
+        "correct": 0.0
+      },
+      {
+        "bout_id": "wb2a92d2d7bc88d6bb",
+        "event_key": "wp:84043308",
+        "event_name": "UFC 335: Oliveira vs. Lopes",
+        "event_date": "2026-12-12",
+        "fighter_a": "Angela Hill",
+        "fighter_b": "Shanelle Dyer",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 134,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-12-10T01:16:36Z",
+        "p_fighter_a": 0.15025091448896855,
+        "limited_data": false,
+        "result_bout_id": "fe91bf61d1bfa9b1",
+        "result_source": "upstream",
+        "outcome": "fighter_a",
+        "log_loss": 1.8954486191363005,
+        "brier": 0.7220735083268343,
+        "correct": 0.0
+      },
+      {
+        "bout_id": "wb4077350f19362201",
+        "event_key": "wp:84043308",
+        "event_name": "UFC 335: Oliveira vs. Lopes",
+        "event_date": "2026-12-12",
+        "fighter_a": "Quentin Pasley",
+        "fighter_b": "Junior Tafa",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 69,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-18T00:21:57Z",
+        "p_fighter_a": 0.6226204043341487,
+        "limited_data": true,
+        "result_bout_id": "2b9718094cda9645",
+        "result_source": "upstream",
+        "outcome": "fighter_b",
+        "log_loss": 0.9745037130475659,
+        "brier": 0.3876561678932188,
+        "correct": 0.0
+      },
+      {
+        "bout_id": "wb4147b2387bc4bb9c",
+        "event_key": "wp:84043308",
+        "event_name": "UFC 335: Oliveira vs. Lopes",
+        "event_date": "2026-12-12",
+        "fighter_a": "Damian Pinas",
+        "fighter_b": "Baisangur Susurkaev",
+        "status": "cancelled",
+        "detail": "off the card before the cut-off (bout cancelled)",
+        "prediction_id": 70,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-18T00:21:57Z",
+        "p_fighter_a": 0.49250889819696275,
+        "limited_data": false,
+        "result_bout_id": null,
+        "result_source": null,
+        "outcome": null,
+        "log_loss": null,
+        "brier": null,
+        "correct": null
+      },
+      {
+        "bout_id": "wb52e38733addd57e3",
+        "event_key": "wp:84043308",
+        "event_name": "UFC 335: Oliveira vs. Lopes",
+        "event_date": "2026-12-12",
+        "fighter_a": "Charles Oliveira",
+        "fighter_b": "Diego Lopes",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 90,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-24T22:23:05Z",
+        "p_fighter_a": 0.541462596206574,
+        "limited_data": false,
+        "result_bout_id": "fc11508eb5ae83b0",
+        "result_source": "upstream",
+        "outcome": "fighter_b",
+        "log_loss": 0.7797134120013554,
+        "brier": 0.2931817430907634,
+        "correct": 0.0
+      },
+      {
+        "bout_id": "wb56889c79ab15e45b",
+        "event_key": "wp:84043308",
+        "event_name": "UFC 335: Oliveira vs. Lopes",
+        "event_date": "2026-12-12",
+        "fighter_a": "Malcolm Wellmaker",
+        "fighter_b": "John Yannis",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 132,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-12-07T17:49:46Z",
+        "p_fighter_a": 0.33628270122721604,
+        "limited_data": false,
+        "result_bout_id": "85c24307662b6ee2",
+        "result_source": "upstream",
+        "outcome": "fighter_b",
+        "log_loss": 0.4098989750253022,
+        "brier": 0.11308605514467304,
+        "correct": 1.0
+      },
+      {
+        "bout_id": "wb7199cd0bc907a9cf",
+        "event_key": "wp:84043308",
+        "event_name": "UFC 335: Oliveira vs. Lopes",
+        "event_date": "2026-12-12",
+        "fighter_a": "Damian Pinas",
+        "fighter_b": "Christopher Ewert",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 131,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-12-06T20:31:40Z",
+        "p_fighter_a": 0.7603823325526069,
+        "limited_data": true,
+        "result_bout_id": "117c4334392795ef",
+        "result_source": "upstream",
+        "outcome": "fighter_a",
+        "log_loss": 0.27393390305045456,
+        "brier": 0.05741662655292947,
+        "correct": 1.0
+      },
+      {
+        "bout_id": "wb871991cc1f0c7c1b",
+        "event_key": "wp:84043308",
+        "event_name": "UFC 335: Oliveira vs. Lopes",
+        "event_date": "2026-12-12",
+        "fighter_a": "Brandon Moreno",
+        "fighter_b": "Charles Johnson",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 92,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-24T22:23:05Z",
+        "p_fighter_a": 0.6616765753422865,
+        "limited_data": false,
+        "result_bout_id": "01751a4065e30e97",
+        "result_source": "upstream",
+        "outcome": "fighter_a",
+        "log_loss": 0.4129783993126923,
+        "brier": 0.11446273967212353,
+        "correct": 1.0
+      },
+      {
+        "bout_id": "wb88ad4876316443e2",
+        "event_key": "wp:84043308",
+        "event_name": "UFC 335: Oliveira vs. Lopes",
+        "event_date": "2026-12-12",
+        "fighter_a": "Roque Conceição Jr.",
+        "fighter_b": "Nilson Rojas",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 94,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-24T22:23:05Z",
+        "p_fighter_a": 0.6007829616057683,
+        "limited_data": true,
+        "result_bout_id": "ec9714f18c5015fc",
+        "result_source": "upstream",
+        "outcome": "fighter_a",
+        "log_loss": 0.5095215384453887,
+        "brier": 0.15937424374426148,
+        "correct": 1.0
+      },
+      {
+        "bout_id": "wbb770c0ed0e760519",
+        "event_key": "wp:84043308",
+        "event_name": "UFC 335: Oliveira vs. Lopes",
+        "event_date": "2026-12-12",
+        "fighter_a": "Alex Pereira",
+        "fighter_b": "Sergei Pavlovich",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 118,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-12-03T18:14:33Z",
+        "p_fighter_a": 0.4771379931848876,
+        "limited_data": false,
+        "result_bout_id": "5a4802117b3f5fc3",
+        "result_source": "upstream",
+        "outcome": "fighter_a",
+        "log_loss": 0.739949536042551,
+        "brier": 0.27338467817072665,
+        "correct": 0.0
+      },
+      {
+        "bout_id": "wbc4897c56c0435209",
+        "event_key": "wp:84043308",
+        "event_name": "UFC 335: Oliveira vs. Lopes",
+        "event_date": "2026-12-12",
+        "fighter_a": "Jacqueline Cavalcanti",
+        "fighter_b": "Michelle Montague",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 93,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-24T22:23:05Z",
+        "p_fighter_a": 0.6906702195495937,
+        "limited_data": false,
+        "result_bout_id": "0bd7e99a90215a2e",
+        "result_source": "upstream",
+        "outcome": "fighter_b",
+        "log_loss": 1.173347320542917,
+        "brier": 0.477025352172684,
+        "correct": 0.0
+      },
+      {
+        "bout_id": "wbc72e71a815029abb",
+        "event_key": "wp:84043308",
+        "event_name": "UFC 335: Oliveira vs. Lopes",
+        "event_date": "2026-12-12",
+        "fighter_a": "Chase Hooper",
+        "fighter_b": "Chris Padilla",
+        "status": "no_result",
+        "detail": "nc",
+        "prediction_id": 119,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-12-03T18:14:33Z",
+        "p_fighter_a": 0.3768919058454634,
+        "limited_data": false,
+        "result_bout_id": "63022bcd62a4239d",
+        "result_source": "upstream",
+        "outcome": "nc",
+        "log_loss": null,
+        "brier": null,
+        "correct": null
+      },
+      {
+        "bout_id": "wbf1cace51f17dd4d4",
+        "event_key": "wp:84043308",
+        "event_name": "UFC 335: Oliveira vs. Lopes",
+        "event_date": "2026-12-12",
+        "fighter_a": "Kyler Phillips",
+        "fighter_b": "Ethyn Ewing",
+        "status": "scored",
+        "detail": null,
+        "prediction_id": 68,
+        "model_version": "xgboost-a586af7b-609ecab1",
+        "predicted_at": "2026-11-18T00:21:57Z",
+        "p_fighter_a": 0.4340134434257691,
+        "limited_data": true,
+        "result_bout_id": "5943397217cca7ae",
+        "result_source": "upstream",
+        "outcome": "fighter_b",
+        "log_loss": 0.5691849526966631,
+        "brier": 0.18836766907429325,
+        "correct": 1.0
+      }
+    ]
+  },
+  "model_vs_market": {
+    "label": "Live: the model's live predictions against the closing market",
+    "disclaimer": "This is a simulation of fixed rules on past bouts, not betting advice. No money was staked. With a small number of bets the totals are mostly noise: read the interval, not the sign.",
+    "rules": [
+      "Reference price: Pinnacle's moneyline. A bout without one in the closing snapshot is excluded, never priced from another book.",
+      "Closing line: the last odds snapshot taken at or before the card's first bout, and at most 24 hours before it; otherwise the bout is excluded.",
+      "Market probability: each implied probability divided by their sum (proportional vig removal).",
+      "Flat $100 per bet at the closing price. Draws and no contests refund the stake and are counted separately.",
+      "Model probability: the live prediction scored in the live record.",
+      "ROI interval: 95% percentile bootstrap over bouts, 10,000 draws, seed 0.",
+      "These rules were fixed on 2026-11-18, before any odds results existed (DECISIONS D62)."
+    ],
+    "source": "The Odds API",
+    "reference_book": "pinnacle",
+    "unavailable": null,
+    "sample": {
+      "settled_live_bouts": 38,
+      "bouts": 11,
+      "scored": 11,
+      "refunded": 0
+    },
+    "exclusions": {
+      "unmatched": 3,
+      "ambiguous": 0,
+      "no_snapshot_before_start": 0,
+      "stale_snapshot": 24,
+      "no_pinnacle_price": 0
+    },
+    "average_overround": 0.033744523031324185,
+    "metrics": {
+      "model": {
+        "n": 11,
+        "log_loss": 0.5343494666583586,
+        "brier": 0.1744539693362314,
+        "accuracy": 0.9090909090909091,
+        "ece": 0.30014747763444233,
+        "log_loss_low": null,
+        "log_loss_high": null
+      },
+      "market": {
+        "n": 11,
+        "log_loss": 0.6819140719230204,
+        "brier": 0.24303066813179636,
+        "accuracy": 0.7272727272727273,
+        "ece": 0.2513644146919846,
+        "log_loss_low": null,
+        "log_loss_high": null
+      }
+    },
+    "strategies": [
+      {
+        "key": "market_favourite",
+        "name": "Market favorite",
+        "rule": "Bet the fighter with the higher vig-free market probability; no bet on an exact tie.",
+        "bets": 11,
+        "wins": 8,
+        "losses": 3,
+        "refunds": 0,
+        "no_bet": 0,
+        "staked": 1100.0,
+        "profit": 239.08742495328872,
+        "roi": 0.21735220450298975,
+        "roi_low": -0.2576252285702546,
+        "roi_high": 0.6329956796293367,
+        "hit_rate": 0.7272727272727273
+      },
+      {
+        "key": "model_pick",
+        "name": "Model pick",
+        "rule": "Bet the fighter the model gives more than 50%, at that fighter's closing price.",
+        "bets": 11,
+        "wins": 10,
+        "losses": 1,
+        "refunds": 0,
+        "no_bet": 0,
+        "staked": 1100.0,
+        "profit": 833.0874249532886,
+        "roi": 0.7573522045029897,
+        "roi_low": 0.2898760947131476,
+        "roi_high": 1.2440701070864437,
+        "hit_rate": 0.9090909090909091
+      },
+      {
+        "key": "model_edge",
+        "name": "Model edge",
+        "rule": "Bet a fighter only when the model's probability is at least 5 percentage points above the market's.",
+        "bets": 6,
+        "wins": 4,
+        "losses": 2,
+        "refunds": 0,
+        "no_bet": 5,
+        "staked": 600.0,
+        "profit": 339.59024492799324,
+        "roi": 0.5659837415466554,
+        "roi_low": -0.445916114790287,
+        "roi_high": 1.6261258278145696,
+        "hit_rate": 0.6666666666666666
+      }
+    ],
+    "bouts": [
+      {
+        "bout_id": "wb0ba4bcbad9874b6a",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Levan Chokheli",
+        "fighter_b": "Islam Dulatov",
+        "closing_snapshot_at": "2026-12-04T22:39:05Z",
+        "p_model_fighter_a": 0.5534230513334023,
+        "p_market_fighter_a": 0.4117884537747275,
+        "outcome": "fighter_a",
+        "bets": {
+          "market_favourite": {
+            "side": "fighter_b",
+            "profit": -100.0
+          },
+          "model_pick": {
+            "side": "fighter_a",
+            "profit": 135.0
+          },
+          "model_edge": {
+            "side": "fighter_a",
+            "profit": 135.0
+          }
+        },
+        "running_profit": {
+          "market_favourite": -100.0,
+          "model_pick": 135.0,
+          "model_edge": 135.0
+        }
+      },
+      {
+        "bout_id": "wb0d3d9a1aae836521",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Uran Satybaldiev",
+        "fighter_b": "Ivan Gnizditskiy",
+        "closing_snapshot_at": "2026-12-04T22:39:05Z",
+        "p_model_fighter_a": 0.5157938923305804,
+        "p_market_fighter_a": 0.5808885163453478,
+        "outcome": "fighter_a",
+        "bets": {
+          "market_favourite": {
+            "side": "fighter_a",
+            "profit": 66.66666666666667
+          },
+          "model_pick": {
+            "side": "fighter_a",
+            "profit": 66.66666666666667
+          },
+          "model_edge": {
+            "side": "fighter_b",
+            "profit": -100.0
+          }
+        },
+        "running_profit": {
+          "market_favourite": -33.33333333333333,
+          "model_pick": 201.66666666666669,
+          "model_edge": 35.0
+        }
+      },
+      {
+        "bout_id": "wb0d800c7d555f3512",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Israel Adesanya",
+        "fighter_b": "Roman Kopylov",
+        "closing_snapshot_at": "2026-12-04T22:39:05Z",
+        "p_model_fighter_a": 0.5806113567818131,
+        "p_market_fighter_a": 0.6130403968816442,
+        "outcome": "fighter_b",
+        "bets": {
+          "market_favourite": {
+            "side": "fighter_a",
+            "profit": -100.0
+          },
+          "model_pick": {
+            "side": "fighter_a",
+            "profit": -100.0
+          },
+          "model_edge": null
+        },
+        "running_profit": {
+          "market_favourite": -133.33333333333331,
+          "model_pick": 101.66666666666669,
+          "model_edge": 35.0
+        }
+      },
+      {
+        "bout_id": "wb1451c66f8fde0085",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Ian Machado Garry",
+        "fighter_b": "Yaroslav Amosov",
+        "closing_snapshot_at": "2026-12-04T22:39:05Z",
+        "p_model_fighter_a": 0.6358656178313511,
+        "p_market_fighter_a": 0.5815341524816192,
+        "outcome": "fighter_a",
+        "bets": {
+          "market_favourite": {
+            "side": "fighter_a",
+            "profit": 66.2251655629139
+          },
+          "model_pick": {
+            "side": "fighter_a",
+            "profit": 66.2251655629139
+          },
+          "model_edge": {
+            "side": "fighter_a",
+            "profit": 66.2251655629139
+          }
+        },
+        "running_profit": {
+          "market_favourite": -67.10816777041941,
+          "model_pick": 167.8918322295806,
+          "model_edge": 101.2251655629139
+        }
+      },
+      {
+        "bout_id": "wb278e7a7a0a57eb34",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Magomed Tuchalov",
+        "fighter_b": "Ion Cuțelaba",
+        "closing_snapshot_at": "2026-12-04T22:39:05Z",
+        "p_model_fighter_a": 0.6701833442994016,
+        "p_market_fighter_a": 0.6206404242300633,
+        "outcome": "fighter_a",
+        "bets": {
+          "market_favourite": {
+            "side": "fighter_a",
+            "profit": 55.865921787709496
+          },
+          "model_pick": {
+            "side": "fighter_a",
+            "profit": 55.865921787709496
+          },
+          "model_edge": null
+        },
+        "running_profit": {
+          "market_favourite": -11.242245982709917,
+          "model_pick": 223.7577540172901,
+          "model_edge": 101.2251655629139
+        }
+      },
+      {
+        "bout_id": "wba0feff1fe2c23e30",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Modestino Rodrigues",
+        "fighter_b": "Matthieu Letho Duclos",
+        "closing_snapshot_at": "2026-12-04T22:39:05Z",
+        "p_model_fighter_a": 0.4726953062809618,
+        "p_market_fighter_a": 0.4690272965435646,
+        "outcome": "fighter_b",
+        "bets": {
+          "market_favourite": {
+            "side": "fighter_b",
+            "profit": 81.9672131147541
+          },
+          "model_pick": {
+            "side": "fighter_b",
+            "profit": 81.9672131147541
+          },
+          "model_edge": null
+        },
+        "running_profit": {
+          "market_favourite": 70.72496713204418,
+          "model_pick": 305.7249671320442,
+          "model_edge": 101.2251655629139
+        }
+      },
+      {
+        "bout_id": "wba304bdc0dd00b5e8",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Luke Riley",
+        "fighter_b": "Gabriel Santos",
+        "closing_snapshot_at": "2026-12-04T22:39:05Z",
+        "p_model_fighter_a": 0.5390617876465033,
+        "p_market_fighter_a": 0.5321785307877102,
+        "outcome": "fighter_a",
+        "bets": {
+          "market_favourite": {
+            "side": "fighter_a",
+            "profit": 81.9672131147541
+          },
+          "model_pick": {
+            "side": "fighter_a",
+            "profit": 81.9672131147541
+          },
+          "model_edge": null
+        },
+        "running_profit": {
+          "market_favourite": 152.69218024679827,
+          "model_pick": 387.6921802467983,
+          "model_edge": 101.2251655629139
+        }
+      },
+      {
+        "bout_id": "wbb61dedeacae5bd88",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Pavel Andrusca",
+        "fighter_b": "Mehemmedeli Osmanli",
+        "closing_snapshot_at": "2026-12-04T22:39:05Z",
+        "p_model_fighter_a": 0.7475405004518739,
+        "p_market_fighter_a": 0.5393395841826336,
+        "outcome": "fighter_a",
+        "bets": {
+          "market_favourite": {
+            "side": "fighter_a",
+            "profit": 79.36507936507937
+          },
+          "model_pick": {
+            "side": "fighter_a",
+            "profit": 79.36507936507937
+          },
+          "model_edge": {
+            "side": "fighter_a",
+            "profit": 79.36507936507937
+          }
+        },
+        "running_profit": {
+          "market_favourite": 232.05725961187764,
+          "model_pick": 467.0572596118776,
+          "model_edge": 180.59024492799327
+        }
+      },
+      {
+        "bout_id": "wbcfdd4ab2686199cf",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Mairon Santos",
+        "fighter_b": "Akbar Abdullaev",
+        "closing_snapshot_at": "2026-12-04T22:39:05Z",
+        "p_model_fighter_a": 0.7702216334209687,
+        "p_market_fighter_a": 0.26937845367546814,
+        "outcome": "fighter_a",
+        "bets": {
+          "market_favourite": {
+            "side": "fighter_b",
+            "profit": -100.0
+          },
+          "model_pick": {
+            "side": "fighter_a",
+            "profit": 259.0
+          },
+          "model_edge": {
+            "side": "fighter_a",
+            "profit": 259.0
+          }
+        },
+        "running_profit": {
+          "market_favourite": 132.05725961187764,
+          "model_pick": 726.0572596118776,
+          "model_edge": 439.59024492799324
+        }
+      },
+      {
+        "bout_id": "wbd9e4d5f78cf4c4d1",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Bruno Gustavo da Silva",
+        "fighter_b": "Jafel Filho",
+        "closing_snapshot_at": "2026-12-04T22:39:05Z",
+        "p_model_fighter_a": 0.4237272835381922,
+        "p_market_fighter_a": 0.43757666746004137,
+        "outcome": "fighter_b",
+        "bets": {
+          "market_favourite": {
+            "side": "fighter_b",
+            "profit": 71.94244604316546
+          },
+          "model_pick": {
+            "side": "fighter_b",
+            "profit": 71.94244604316546
+          },
+          "model_edge": null
+        },
+        "running_profit": {
+          "market_favourite": 203.9997056550431,
+          "model_pick": 797.999705655043,
+          "model_edge": 439.59024492799324
+        }
+      },
+      {
+        "bout_id": "wbe403f99a2f27a857",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Anvarbek Daniyalbekov",
+        "fighter_b": "Robert Bryczek",
+        "closing_snapshot_at": "2026-12-04T22:39:05Z",
+        "p_model_fighter_a": 0.5820991517443938,
+        "p_market_fighter_a": 0.7162545601945682,
+        "outcome": "fighter_a",
+        "bets": {
+          "market_favourite": {
+            "side": "fighter_a",
+            "profit": 35.08771929824562
+          },
+          "model_pick": {
+            "side": "fighter_a",
+            "profit": 35.08771929824562
+          },
+          "model_edge": {
+            "side": "fighter_b",
+            "profit": -100.0
+          }
+        },
+        "running_profit": {
+          "market_favourite": 239.08742495328872,
+          "model_pick": 833.0874249532886,
+          "model_edge": 339.59024492799324
+        }
+      }
+    ],
+    "excluded": [
+      {
+        "bout_id": "wb14f318064265e1bf",
+        "event_name": "UFC Fight Night: Procházka vs. Stirling",
+        "event_date": "2026-11-21",
+        "fighter_a": "Jake Matthews",
+        "fighter_b": "Tahir Abdullayev",
+        "reason": "stale_snapshot",
+        "detail": "last snapshot before the start (20261118T201555Z.json) is 67.3 hours old"
+      },
+      {
+        "bout_id": "wb50f296efdbee58b6",
+        "event_name": "UFC Fight Night: Procházka vs. Stirling",
+        "event_date": "2026-11-21",
+        "fighter_a": "Kyoji Horiguchi",
+        "fighter_b": "Asu Almabayev",
+        "reason": "stale_snapshot",
+        "detail": "last snapshot before the start (20261118T201555Z.json) is 67.3 hours old"
+      },
+      {
+        "bout_id": "wb51b9a3b838ce7698",
+        "event_name": "UFC Fight Night: Procházka vs. Stirling",
+        "event_date": "2026-11-21",
+        "fighter_a": "Diyar Nurgozhay",
+        "fighter_b": "Alik Lorenz",
+        "reason": "stale_snapshot",
+        "detail": "last snapshot before the start (20261118T201555Z.json) is 67.3 hours old"
+      },
+      {
+        "bout_id": "wb7294e2e15456f7c7",
+        "event_name": "UFC Fight Night: Procházka vs. Stirling",
+        "event_date": "2026-11-21",
+        "fighter_a": "Jared Cannonier",
+        "fighter_b": "Ikram Aliskerov",
+        "reason": "stale_snapshot",
+        "detail": "last snapshot before the start (20261118T201555Z.json) is 67.3 hours old"
+      },
+      {
+        "bout_id": "wb7dc965cdcfe2f9c7",
+        "event_name": "UFC Fight Night: Procházka vs. Stirling",
+        "event_date": "2026-11-21",
+        "fighter_a": "Dan Hooker",
+        "fighter_b": "Brian Ortega",
+        "reason": "stale_snapshot",
+        "detail": "last snapshot before the start (20261118T201555Z.json) is 67.3 hours old"
+      },
+      {
+        "bout_id": "wb8ac1566d2d3e5b51",
+        "event_name": "UFC Fight Night: Procházka vs. Stirling",
+        "event_date": "2026-11-21",
+        "fighter_a": "Jiří Procházka",
+        "fighter_b": "Navajo Stirling",
+        "reason": "stale_snapshot",
+        "detail": "last snapshot before the start (20261118T201555Z.json) is 67.3 hours old"
+      },
+      {
+        "bout_id": "wb9bc38e83195eeeff",
+        "event_name": "UFC Fight Night: Procházka vs. Stirling",
+        "event_date": "2026-11-21",
+        "fighter_a": "Aljamain Sterling",
+        "fighter_b": "Kevin Vallejos",
+        "reason": "stale_snapshot",
+        "detail": "last snapshot before the start (20261118T201555Z.json) is 67.3 hours old"
+      },
+      {
+        "bout_id": "wba442e3d099b8c557",
+        "event_name": "UFC Fight Night: Procházka vs. Stirling",
+        "event_date": "2026-11-21",
+        "fighter_a": "Nikolas Motta",
+        "fighter_b": "Dom Mar Fan",
+        "reason": "stale_snapshot",
+        "detail": "last snapshot before the start (20261118T201555Z.json) is 67.3 hours old"
+      },
+      {
+        "bout_id": "wba4dae62c164939c3",
+        "event_name": "UFC Fight Night: Procházka vs. Stirling",
+        "event_date": "2026-11-21",
+        "fighter_a": "Amir Albazi",
+        "fighter_b": "Alessandro Costa",
+        "reason": "stale_snapshot",
+        "detail": "last snapshot before the start (20261118T201555Z.json) is 67.3 hours old"
+      },
+      {
+        "bout_id": "wba9e57d69a3e6a480",
+        "event_name": "UFC Fight Night: Procházka vs. Stirling",
+        "event_date": "2026-11-21",
+        "fighter_a": "Shamil Gaziev",
+        "fighter_b": "Tallison Teixeira",
+        "reason": "stale_snapshot",
+        "detail": "last snapshot before the start (20261118T201555Z.json) is 67.3 hours old"
+      },
+      {
+        "bout_id": "wbdf1637a142246ae8",
+        "event_name": "UFC Fight Night: Procházka vs. Stirling",
+        "event_date": "2026-11-21",
+        "fighter_a": "Aleksandre Topuria",
+        "fighter_b": "Santiago Luna",
+        "reason": "stale_snapshot",
+        "detail": "last snapshot before the start (20261118T201555Z.json) is 67.3 hours old"
+      },
+      {
+        "bout_id": "wb1b963aaa89885c90",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Abdul Hussein",
+        "fighter_b": "Hecher Sosa",
+        "reason": "unmatched",
+        "detail": "no feed bout matched in 20261204T223905Z.json"
+      },
+      {
+        "bout_id": "wb814f363b43e7d23e",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Marco Tulio",
+        "fighter_b": "Park Jun-yong",
+        "reason": "unmatched",
+        "detail": "no feed bout matched in 20261204T223905Z.json"
+      },
+      {
+        "bout_id": "wbe384b0dc834caecb",
+        "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+        "event_date": "2026-12-05",
+        "fighter_a": "Mateusz Rębecki",
+        "fighter_b": "Elves Brener",
+        "reason": "unmatched",
+        "detail": "no feed bout matched in 20261204T223905Z.json"
+      },
+      {
+        "bout_id": "wb110c21c1869bca03",
+        "event_name": "UFC 335: Oliveira vs. Lopes",
+        "event_date": "2026-12-12",
+        "fighter_a": "Chris Gutiérrez",
+        "fighter_b": "Cody Haddon",
+        "reason": "stale_snapshot",
+        "detail": "last snapshot before the start (20261204T223905Z.json) is 191.5 hours old"
+      },
+      {
+        "bout_id": "wb249ebd7391749999",
+        "event_name": "UFC 335: Oliveira vs. Lopes",
+        "event_date": "2026-12-12",
+        "fighter_a": "King Green",
+        "fighter_b": "Jared Gordon",
+        "reason": "stale_snapshot",
+        "detail": "last snapshot before the start (20261204T223905Z.json) is 191.5 hours old"
+      },
+      {
+        "bout_id": "wb2a92d2d7bc88d6bb",
+        "event_name": "UFC 335: Oliveira vs. Lopes",
+        "event_date": "2026-12-12",
+        "fighter_a": "Angela Hill",
+        "fighter_b": "Shanelle Dyer",
+        "reason": "stale_snapshot",
+        "detail": "last snapshot before the start (20261204T223905Z.json) is 191.5 hours old"
+      },
+      {
+        "bout_id": "wb4077350f19362201",
+        "event_name": "UFC 335: Oliveira vs. Lopes",
+        "event_date": "2026-12-12",
+        "fighter_a": "Quentin Pasley",
+        "fighter_b": "Junior Tafa",
+        "reason": "stale_snapshot",
+        "detail": "last snapshot before the start (20261204T223905Z.json) is 191.5 hours old"
+      },
+      {
+        "bout_id": "wb52e38733addd57e3",
+        "event_name": "UFC 335: Oliveira vs. Lopes",
+        "event_date": "2026-12-12",
+        "fighter_a": "Charles Oliveira",
+        "fighter_b": "Diego Lopes",
+        "reason": "stale_snapshot",
+        "detail": "last snapshot before the start (20261204T223905Z.json) is 191.5 hours old"
+      },
+      {
+        "bout_id": "wb56889c79ab15e45b",
+        "event_name": "UFC 335: Oliveira vs. Lopes",
+        "event_date": "2026-12-12",
+        "fighter_a": "Malcolm Wellmaker",
+        "fighter_b": "John Yannis",
+        "reason": "stale_snapshot",
+        "detail": "last snapshot before the start (20261204T223905Z.json) is 191.5 hours old"
+      },
+      {
+        "bout_id": "wb7199cd0bc907a9cf",
+        "event_name": "UFC 335: Oliveira vs. Lopes",
+        "event_date": "2026-12-12",
+        "fighter_a": "Damian Pinas",
+        "fighter_b": "Christopher Ewert",
+        "reason": "stale_snapshot",
+        "detail": "last snapshot before the start (20261204T223905Z.json) is 191.5 hours old"
+      },
+      {
+        "bout_id": "wb871991cc1f0c7c1b",
+        "event_name": "UFC 335: Oliveira vs. Lopes",
+        "event_date": "2026-12-12",
+        "fighter_a": "Brandon Moreno",
+        "fighter_b": "Charles Johnson",
+        "reason": "stale_snapshot",
+        "detail": "last snapshot before the start (20261204T223905Z.json) is 191.5 hours old"
+      },
+      {
+        "bout_id": "wb88ad4876316443e2",
+        "event_name": "UFC 335: Oliveira vs. Lopes",
+        "event_date": "2026-12-12",
+        "fighter_a": "Roque Conceição Jr.",
+        "fighter_b": "Nilson Rojas",
+        "reason": "stale_snapshot",
+        "detail": "last snapshot before the start (20261204T223905Z.json) is 191.5 hours old"
+      },
+      {
+        "bout_id": "wbb770c0ed0e760519",
+        "event_name": "UFC 335: Oliveira vs. Lopes",
+        "event_date": "2026-12-12",
+        "fighter_a": "Alex Pereira",
+        "fighter_b": "Sergei Pavlovich",
+        "reason": "stale_snapshot",
+        "detail": "last snapshot before the start (20261204T223905Z.json) is 191.5 hours old"
+      },
+      {
+        "bout_id": "wbc4897c56c0435209",
+        "event_name": "UFC 335: Oliveira vs. Lopes",
+        "event_date": "2026-12-12",
+        "fighter_a": "Jacqueline Cavalcanti",
+        "fighter_b": "Michelle Montague",
+        "reason": "stale_snapshot",
+        "detail": "last snapshot before the start (20261204T223905Z.json) is 191.5 hours old"
+      },
+      {
+        "bout_id": "wbc72e71a815029abb",
+        "event_name": "UFC 335: Oliveira vs. Lopes",
+        "event_date": "2026-12-12",
+        "fighter_a": "Chase Hooper",
+        "fighter_b": "Chris Padilla",
+        "reason": "stale_snapshot",
+        "detail": "last snapshot before the start (20261204T223905Z.json) is 191.5 hours old"
+      },
+      {
+        "bout_id": "wbf1cace51f17dd4d4",
+        "event_name": "UFC 335: Oliveira vs. Lopes",
+        "event_date": "2026-12-12",
+        "fighter_a": "Kyler Phillips",
+        "fighter_b": "Ethyn Ewing",
+        "reason": "stale_snapshot",
+        "detail": "last snapshot before the start (20261204T223905Z.json) is 191.5 hours old"
+      }
+    ],
+    "clv": {
+      "explanation": "Closing line value (CLV) is how much the closing market's probability for the fighter bet on moved from the price available when the bet could be placed; positive means the market moved toward the model.",
+      "rule": "Bet-time price: the first odds snapshot taken after the prediction was published and at least 24 hours before the card's first bout. Model-edge bets are decided at that price. Fixed on 2026-12-04, before any December 5 result (DECISIONS D76).",
+      "sample": {
+        "settled_live_bouts": 38,
+        "bouts": 4
+      },
+      "exclusions": {
+        "no_closing_price": 27,
+        "no_bet_time_snapshot": 0,
+        "no_bet_time_price": 7
+      },
+      "strategies": [
+        {
+          "key": "model_pick",
+          "name": "Model pick",
+          "bets": 4,
+          "no_bet": 0,
+          "mean_clv": 0.004501939108270514,
+          "mean_clv_low": 0.0019394255568515872,
+          "mean_clv_high": 0.007598314698520653,
+          "positive_share": 1.0
+        },
+        {
+          "key": "model_edge",
+          "name": "Model edge",
+          "bets": 2,
+          "no_bet": 2,
+          "mean_clv": 0.003970650977280499,
+          "mean_clv_low": -0.0010651501698212273,
+          "mean_clv_high": 0.009006452124382225,
+          "positive_share": 0.5
+        }
+      ],
+      "bouts": [
+        {
+          "bout_id": "wb0d800c7d555f3512",
+          "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+          "event_date": "2026-12-05",
+          "fighter_a": "Israel Adesanya",
+          "fighter_b": "Roman Kopylov",
+          "bet_time_snapshot_at": "2026-12-03T18:14:59Z",
+          "closing_snapshot_at": "2026-12-04T22:39:05Z",
+          "p_model_fighter_a": 0.5806113567818131,
+          "p_bet_time_fighter_a": 0.6096664944607083,
+          "p_closing_fighter_a": 0.6130403968816442,
+          "bets": {
+            "model_pick": {
+              "side": "fighter_a",
+              "clv": 0.003373902420935937
+            },
+            "model_edge": null
+          }
+        },
+        {
+          "bout_id": "wb278e7a7a0a57eb34",
+          "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+          "event_date": "2026-12-05",
+          "fighter_a": "Magomed Tuchalov",
+          "fighter_b": "Ion Cuțelaba",
+          "bet_time_snapshot_at": "2026-12-03T18:12:28Z",
+          "closing_snapshot_at": "2026-12-04T22:39:05Z",
+          "p_model_fighter_a": 0.6701833442994016,
+          "p_bet_time_fighter_a": 0.611633972105681,
+          "p_closing_fighter_a": 0.6206404242300633,
+          "bets": {
+            "model_pick": {
+              "side": "fighter_a",
+              "clv": 0.009006452124382225
+            },
+            "model_edge": {
+              "side": "fighter_a",
+              "clv": 0.009006452124382225
+            }
+          }
+        },
+        {
+          "bout_id": "wba304bdc0dd00b5e8",
+          "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+          "event_date": "2026-12-05",
+          "fighter_a": "Luke Riley",
+          "fighter_b": "Gabriel Santos",
+          "bet_time_snapshot_at": "2026-12-03T18:12:28Z",
+          "closing_snapshot_at": "2026-12-04T22:39:05Z",
+          "p_model_fighter_a": 0.5390617876465033,
+          "p_bet_time_fighter_a": 0.5276162790697675,
+          "p_closing_fighter_a": 0.5321785307877102,
+          "bets": {
+            "model_pick": {
+              "side": "fighter_a",
+              "clv": 0.004562251717942667
+            },
+            "model_edge": null
+          }
+        },
+        {
+          "bout_id": "wbe403f99a2f27a857",
+          "event_name": "UFC Fight Night: Adesanya vs. Kopylov",
+          "event_date": "2026-12-05",
+          "fighter_a": "Anvarbek Daniyalbekov",
+          "fighter_b": "Robert Bryczek",
+          "bet_time_snapshot_at": "2026-12-03T18:14:59Z",
+          "closing_snapshot_at": "2026-12-04T22:39:05Z",
+          "p_model_fighter_a": 0.5820991517443938,
+          "p_bet_time_fighter_a": 0.715189410024747,
+          "p_closing_fighter_a": 0.7162545601945682,
+          "bets": {
+            "model_pick": {
+              "side": "fighter_a",
+              "clv": 0.0010651501698212273
+            },
+            "model_edge": {
+              "side": "fighter_b",
+              "clv": -0.0010651501698212273
+            }
+          }
+        }
+      ]
+    }
+  }
+}

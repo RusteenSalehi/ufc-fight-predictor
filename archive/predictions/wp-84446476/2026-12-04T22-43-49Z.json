@@ -1,0 +1,367 @@
+{
+  "schema_version": 2,
+  "kind": "prediction_archive",
+  "published_at": "2026-12-04T22:43:49Z",
+  "event": {
+    "event_key": "wp:84446476",
+    "name": "UFC Fight Night: Rodríguez vs. Garcia",
+    "date": "2027-01-16",
+    "wikipedia_page": "UFC Fight Night: Rodríguez vs. Garcia",
+    "wikipedia_revision": 1387605195
+  },
+  "model_version": "xgboost-a586af7b-609ecab1",
+  "content_sha256": "fe18f44898e5da27c4698e8893ee895a10db3022f80e27323485b9ebee2668d7",
+  "bouts": [
+    {
+      "bout_id": "wb90963d1865875927",
+      "order": 0,
+      "weight_class": "Featherweight",
+      "fighter_a": {
+        "name": "Yair Rodríguez",
+        "ref": "cbf5e6f231b55443",
+        "provisional": false,
+        "wikipedia_page": "Yair Rodríguez"
+      },
+      "fighter_b": {
+        "name": "Steve Garcia",
+        "ref": "97cf1a2c7c5e7889",
+        "provisional": false,
+        "wikipedia_page": "Steve Garcia"
+      },
+      "prediction_id": 95,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "8d42d23a1f27655e79ea7149f1596305c1e544787a72de7383bdadf31c70cc1f",
+      "p_fighter_a": 0.53129471875987,
+      "p_fighter_b": 0.46870528124013,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Yair Rodríguez (53%). What it weighs most toward Yair Rodríguez: (1) the rating gap, a 71-point rating edge (1,734 vs 1,663); (2) the age gap, 0.4 years younger (34.3 vs 34.7); (3) significant-strike accuracy, relative to what was expected against those opponents, recent fights weighted most: +6 pts vs -4 pts. What it weighs most toward Steve Garcia: significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -1.30 vs -0.58."
+    },
+    {
+      "bout_id": "wb558c26197a34d774",
+      "order": 1,
+      "weight_class": "Welterweight",
+      "fighter_a": {
+        "name": "Daniel Rodriguez",
+        "ref": "8a1f3b5c526cd6e6",
+        "provisional": false,
+        "wikipedia_page": "Daniel Rodriguez (fighter)"
+      },
+      "fighter_b": {
+        "name": "Roberto Soldić",
+        "ref": "5a229cbd9cdd28ca",
+        "provisional": false,
+        "wikipedia_page": "Roberto Soldić"
+      },
+      "prediction_id": 72,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "67cdc1a89a9c99707ffae7eecacb653aa4cb30d7e0f3890f740aed7c45a2f166",
+      "p_fighter_a": 0.2946365748226384,
+      "p_fighter_b": 0.7053634251773616,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [
+        "attribute gap: no stance for Roberto Soldić"
+      ],
+      "why_summary": "The model favors Roberto Soldić (71%). What it weighs most toward Roberto Soldić: (1) the age gap, 8.1 years younger (32.0 vs 40.0); (2) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -1.39 vs +1.02; (3) damage absorbed so far, head strikes absorbed per minute, recent fights weighted most: 1.48 vs 3.17. What it weighs most toward Daniel Rodriguez: the rating gap, a 111-point rating edge (1,666 vs 1,555)."
+    },
+    {
+      "bout_id": "wb439cd0cb5412654b",
+      "order": 2,
+      "weight_class": "Welterweight",
+      "fighter_a": {
+        "name": "Geoff Neal",
+        "ref": "b997be68943010fc",
+        "provisional": false,
+        "wikipedia_page": "Geoff Neal"
+      },
+      "fighter_b": {
+        "name": "Chris Curtis",
+        "ref": "5442f1bc4b47eaf3",
+        "provisional": false,
+        "wikipedia_page": "Chris Curtis (fighter)"
+      },
+      "prediction_id": 96,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "d76b4fd3473366f0bdedf40c0c2081881566ac29324297ebb0fdb1335a6ac07e",
+      "p_fighter_a": 0.7146589457463371,
+      "p_fighter_b": 0.28534105425366285,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Geoff Neal (71%). What it weighs most toward Geoff Neal: (1) the age gap, 3.1 years younger (36.4 vs 39.5); (2) the opposition faced, past opponents rated 30 points higher on average (1,653 vs 1,623); (3) share of cage time controlled by opponents, last 3 fights: 0% vs 32%. What it weighs most toward Chris Curtis: damage absorbed so far, knockdowns absorbed per 15 minutes, recent fights weighted most: 0.17 vs 0.64."
+    },
+    {
+      "bout_id": "wb5b16afbd41f640f4",
+      "order": 3,
+      "weight_class": "Welterweight",
+      "fighter_a": {
+        "name": "Chidi Njokuani",
+        "ref": "c68c68efaa5ca6ef",
+        "provisional": false,
+        "wikipedia_page": "Chidi Njokuani"
+      },
+      "fighter_b": {
+        "name": "Ignacio Bahamondes",
+        "ref": "e4a47b07044ddd72",
+        "provisional": false,
+        "wikipedia_page": "Ignacio Bahamondes"
+      },
+      "prediction_id": 97,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "eefb74fab00015fb92d40a9cd8cc6b21b2fd77fa6b6ed67b3991a4f1a2f8001b",
+      "p_fighter_a": 0.3130761187672354,
+      "p_fighter_b": 0.6869238812327646,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Ignacio Bahamondes (69%). What it weighs most toward Ignacio Bahamondes: (1) the age gap, 8.7 years younger (29.4 vs 38.0); (2) the rating gap, a 75-point rating edge (1,633 vs 1,558); (3) damage absorbed so far, head strikes absorbed per minute, recent fights weighted most: 1.91 vs 2.47. What it weighs most toward Chidi Njokuani: significant-strike accuracy, relative to what was expected against those opponents, recent fights weighted most: +16 pts vs +2 pts."
+    },
+    {
+      "bout_id": "wb36d5e55b34b7414e",
+      "order": 4,
+      "weight_class": "Heavyweight",
+      "fighter_a": {
+        "name": "Ryan Spann",
+        "ref": "a67f5afa8d6a1b80",
+        "provisional": false,
+        "wikipedia_page": "Ryan Spann"
+      },
+      "fighter_b": {
+        "name": "Louie Sutherland",
+        "ref": "cdb7b38b1b357f26",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 98,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "ec498e1375c02d1612f568d093ffeca3b8ef6925b1ba102e672c710901ff8d1b",
+      "p_fighter_a": 0.3179717781250292,
+      "p_fighter_b": 0.6820282218749708,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Louie Sutherland (68%). What it weighs most toward Louie Sutherland: (1) the age gap, 2.5 years younger (32.9 vs 35.4); (2) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -0.82 vs +0.87; (3) damage absorbed so far, head strikes absorbed per minute, recent fights weighted most: 1.78 vs 3.10. What it weighs most toward Ryan Spann: significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: -0.52 vs -1.23."
+    },
+    {
+      "bout_id": "wb4e6b1c950ffe817c",
+      "order": 5,
+      "weight_class": "Heavyweight",
+      "fighter_a": {
+        "name": "Kennedy Nzechukwu",
+        "ref": "8667caa0451d245b",
+        "provisional": false,
+        "wikipedia_page": "Kennedy Nzechukwu"
+      },
+      "fighter_b": {
+        "name": "Elisha Ellison",
+        "ref": "87e4a3a5080ee7ce",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 99,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "dd312a7b3a0b52f095ce3bef5c54e33ebbf74a5f2a224dc64b5ba3512c3a42e4",
+      "p_fighter_a": 0.6932248798886437,
+      "p_fighter_b": 0.3067751201113563,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Kennedy Nzechukwu (69%). What it weighs most toward Kennedy Nzechukwu: (1) the rating gap, a 112-point rating edge (1,511 vs 1,399); (2) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: +0.89 vs +2.09; (3) damage absorbed so far, head strikes absorbed per minute, recent fights weighted most: 2.61 vs 3.72. What it weighs most toward Elisha Ellison: the age gap, 4.7 years younger (29.9 vs 34.6)."
+    },
+    {
+      "bout_id": "wb0a26e9b1f976bd38",
+      "order": 6,
+      "weight_class": "Middleweight",
+      "fighter_a": {
+        "name": "Gilbert Urbina",
+        "ref": "b12fb759e02378de",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Robert Valentin",
+        "ref": "0cd0456d6029cec2",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 100,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "9c02353daa63dae99376ff490f6982c383379e6f0856bbb23da33cb203528a45",
+      "p_fighter_a": 0.6553669021135523,
+      "p_fighter_b": 0.3446330978864477,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Gilbert Urbina (66%). What it weighs most toward Gilbert Urbina: (1) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +1.48 vs -1.74; (2) the age gap, 1.0 years younger (30.8 vs 31.8); (3) share of cage time controlled by opponents, recent fights weighted most: 4% vs 59%. What it weighs most toward Robert Valentin: significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -0.63 vs +0.49."
+    },
+    {
+      "bout_id": "wb47f32d12f0a00c14",
+      "order": 7,
+      "weight_class": "Flyweight",
+      "fighter_a": {
+        "name": "Alden Coria",
+        "ref": "5e9ca8dd7d783a75",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Michael Aljarouj",
+        "ref": "22e3458965d5d08a",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 101,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "665d3d3389e4363bac3e8bc3b10e91d1381ef34b616592871b95a21f742c7b11",
+      "p_fighter_a": 0.7181679834996201,
+      "p_fighter_b": 0.2818320165003799,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [
+        "attribute gap: no height, reach, stance for Michael Aljarouj"
+      ],
+      "why_summary": "The model favors Alden Coria (72%). What it weighs most toward Alden Coria: (1) the rating gap, a 101-point rating edge (1,559 vs 1,458); (2) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: -0.42 vs -1.33; (3) significant-strike accuracy, relative to what was expected against those opponents, recent fights weighted most: -6 pts vs -14 pts. What it weighs most toward Michael Aljarouj: the UFC record, UFC win rate, career: 0% vs 75%."
+    },
+    {
+      "bout_id": "wb815d846678f891a9",
+      "order": 8,
+      "weight_class": "Lightweight",
+      "fighter_a": {
+        "name": "Carlos Diego Ferreira",
+        "ref": "wp:Carlos Diego Ferreira",
+        "provisional": true,
+        "wikipedia_page": "Carlos Diego Ferreira"
+      },
+      "fighter_b": {
+        "name": "MarQuel Mederos",
+        "ref": "e2be0c1a9b886d92",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 102,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "c61fb3e1385ecc9f42a0535f22d0d92107e7900d2452019461a3766f69126a27",
+      "p_fighter_a": 0.1498348057167863,
+      "p_fighter_b": 0.8501651942832137,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [
+        "debut: Carlos Diego Ferreira has no earlier UFC bout in the dataset",
+        "attribute gap: no reach, stance for Carlos Diego Ferreira"
+      ],
+      "why_summary": "The model favors MarQuel Mederos (85%). What it weighs most toward MarQuel Mederos: (1) the age gap, 11.9 years younger (30.1 vs 42.0); (2) the rating gap, a 139-point rating edge (1,639 vs 1,500); (3) recent activity, fights in the last two years: 4 vs 0. What it weighs most toward Carlos Diego Ferreira: significant-strike defense, relative to what was expected against those opponents, recent fights weighted most: no data vs -3 pts."
+    },
+    {
+      "bout_id": "wb7e7ddc67d9701946",
+      "order": 9,
+      "weight_class": "Lightweight",
+      "fighter_a": {
+        "name": "Magomed Zaynukov",
+        "ref": "04ff3a711504d6b3",
+        "provisional": false,
+        "wikipedia_page": "Magomed Zaynukov"
+      },
+      "fighter_b": {
+        "name": "Piero Guaylupo",
+        "ref": "b4e8867d60ef0e69",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 103,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "3b704f01d1fb7a0d9bfd1456eed26ac8b792004453a5f277ae510a1c2d6d8569",
+      "p_fighter_a": 0.4620210360807028,
+      "p_fighter_b": 0.5379789639192972,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [
+        "debut: Piero Guaylupo has no earlier UFC bout in the dataset",
+        "attribute gap: no height, reach, stance for Piero Guaylupo"
+      ],
+      "why_summary": "The model favors Piero Guaylupo (54%). What it weighs most toward Piero Guaylupo: (1) the age gap, 9.8 years younger (22.2 vs 32.0); (2) share of cage time controlled by opponents, career: no data vs 34%; (3) weight-class history, fights at this weight: 0 vs 1. What it weighs most toward Magomed Zaynukov: the rating gap, a 42-point rating edge (1,542 vs 1,500)."
+    },
+    {
+      "bout_id": "wb9fd1238cb62fded3",
+      "order": 10,
+      "weight_class": "Bantamweight",
+      "fighter_a": {
+        "name": "John Garza",
+        "ref": "a54b961a1f8be1d5",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Toshiomi Kazama",
+        "ref": "148bb103cfbf123e",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 104,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "98e03f70c0ea2228547d5b8c97e8654e44122ff0a64ad14cbb1ee08ac966c216",
+      "p_fighter_a": 0.8199585488417226,
+      "p_fighter_b": 0.1800414511582774,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors John Garza (82%). What it weighs most toward John Garza: (1) the rating gap, a 53-point rating edge (1,480 vs 1,427); (2) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +1.04 vs -0.86; (3) the age gap, 5.5 years younger (24.2 vs 29.7). What it weighs most toward Toshiomi Kazama: takedowns per 15 minutes, last 5 fights: 1.72 vs 0.77."
+    },
+    {
+      "bout_id": "wb5a31621297443d51",
+      "order": 11,
+      "weight_class": "Heavyweight",
+      "fighter_a": {
+        "name": "Steven Asplund",
+        "ref": "e56cee1ad697db04",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Gökhan Saricam",
+        "ref": "1a97a3ef4c758fae",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 105,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "32dafdd0ebd1e0cfa6a4a105e152eb12add2cb4466bf2eb2fd66eac8638f7362",
+      "p_fighter_a": 0.7033637361113494,
+      "p_fighter_b": 0.2966362638886506,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [
+        "attribute gap: no height, reach, stance for Gökhan Saricam"
+      ],
+      "why_summary": "The model favors Steven Asplund (70%). What it weighs most toward Steven Asplund: (1) the age gap, 7.4 years younger (28.5 vs 35.9); (2) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +2.77 vs +1.06; (3) significant-strike defense, relative to what was expected against those opponents, recent fights weighted most: -5 pts vs -10 pts. What it weighs most toward Gökhan Saricam: significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: +0.61 vs +1.18."
+    },
+    {
+      "bout_id": "wba496117b82e2af2f",
+      "order": 12,
+      "weight_class": "Women's Strawweight",
+      "fighter_a": {
+        "name": "Sam Hughes",
+        "ref": "e94085e821bd81de",
+        "provisional": false,
+        "wikipedia_page": "Sam Hughes (fighter)"
+      },
+      "fighter_b": {
+        "name": "Karolina Kowalkiewicz",
+        "ref": "d7c3816669784109",
+        "provisional": false,
+        "wikipedia_page": "Karolina Kowalkiewicz"
+      },
+      "prediction_id": 106,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "aba9d04b7dc589b323602639926c1f708b84e84bcdd957bc0cf46da7a9805fd2",
+      "p_fighter_a": 0.8603651142211004,
+      "p_fighter_b": 0.1396348857788996,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Sam Hughes (86%). What it weighs most toward Sam Hughes: (1) the age gap, 6.7 years younger (34.6 vs 41.3); (2) the rating gap, a 50-point rating edge (1,535 vs 1,484); (3) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: +0.76 vs +1.82. What it weighs most toward Karolina Kowalkiewicz: the UFC record, title fights: 1 vs 0."
+    }
+  ],
+  "unresolved_bouts": []
+}

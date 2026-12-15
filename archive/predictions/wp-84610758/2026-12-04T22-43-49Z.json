@@ -1,0 +1,149 @@
+{
+  "schema_version": 2,
+  "kind": "prediction_archive",
+  "published_at": "2026-12-04T22:43:49Z",
+  "event": {
+    "event_key": "wp:84610758",
+    "name": "UFC Fight Night: Salkilld vs. Saint Denis",
+    "date": "2027-02-07",
+    "wikipedia_page": "UFC Fight Night: Salkilld vs. Saint Denis",
+    "wikipedia_revision": 1387552586
+  },
+  "model_version": "xgboost-a586af7b-609ecab1",
+  "content_sha256": "7c8ed461f1caef9bd12fdafebfd3905f84b65e3ec0224b5aea88bdf4ee48b431",
+  "bouts": [
+    {
+      "bout_id": "wbe24f9593f170b21d",
+      "order": 0,
+      "weight_class": "Lightweight",
+      "fighter_a": {
+        "name": "Quillan Salkilld",
+        "ref": "17734443a833cdf7",
+        "provisional": false,
+        "wikipedia_page": "Quillan Salkilld"
+      },
+      "fighter_b": {
+        "name": "Benoît Saint Denis",
+        "ref": "c2299ec916bc7c56",
+        "provisional": false,
+        "wikipedia_page": "Benoît Saint Denis"
+      },
+      "prediction_id": 113,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "df006ddd80d71af489dc4af1ce896c1c0e97c606187cca33732607303ff8a6de",
+      "p_fighter_a": 0.6472228292688234,
+      "p_fighter_b": 0.35277717073117665,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Quillan Salkilld (65%). What it weighs most toward Quillan Salkilld: (1) the age gap, 4.0 years younger (27.1 vs 31.1); (2) damage absorbed so far, head strikes absorbed per minute, recent fights weighted most: 1.76 vs 2.28; (3) significant-strike defense, relative to what was expected against those opponents, recent fights weighted most: -2 pts vs -13 pts. What it weighs most toward Benoît Saint Denis: significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +1.16 vs +0.17."
+    },
+    {
+      "bout_id": "wb4c56f11a829f8d10",
+      "order": 1,
+      "weight_class": "Light Heavyweight",
+      "fighter_a": {
+        "name": "Bogdan Guskov",
+        "ref": "ef5dcb10d2bd4b0f",
+        "provisional": false,
+        "wikipedia_page": "Bogdan Guskov"
+      },
+      "fighter_b": {
+        "name": "Robert Whittaker",
+        "ref": "e1147d3d2dabe1ce",
+        "provisional": false,
+        "wikipedia_page": "Robert Whittaker (fighter)"
+      },
+      "prediction_id": 114,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "c13a807c5d35d676874c0902b8a079ed4b985fc29817e0085aa2d8dedf364661",
+      "p_fighter_a": 0.3509393969469834,
+      "p_fighter_b": 0.6490606030530166,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Robert Whittaker (65%). What it weighs most toward Robert Whittaker: (1) the rating gap, a 138-point rating edge (1,773 vs 1,635); (2) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +0.55 vs +0.27; (3) takedown defense, relative to what was expected against those opponents, recent fights weighted most: +10 pts vs -22 pts. What it weighs most toward Bogdan Guskov: the age gap, 1.7 years younger (34.4 vs 36.1)."
+    },
+    {
+      "bout_id": "wbd6a4f7c33a8e56e2",
+      "order": 2,
+      "weight_class": "Welterweight",
+      "fighter_a": {
+        "name": "Jonathan Micallef",
+        "ref": "f782f953bfe7b5f2",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Sam Patterson",
+        "ref": "8b6e5dc2ba1edbe7",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 115,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "bdc529c3c774612b2c8fb06f73d7fa91739a9759e02ffffabbdb5e57460f448c",
+      "p_fighter_a": 0.47023940459687874,
+      "p_fighter_b": 0.5297605954031213,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Sam Patterson (53%). What it weighs most toward Sam Patterson: (1) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -0.62 vs -0.17; (2) the opposition faced, past opponents rated 13 points lower on average (1,546 vs 1,560); (3) share of cage time controlled by opponents, recent fights weighted most: 2% vs 20%. What it weighs most toward Jonathan Micallef: the age gap, 2.8 years younger (27.9 vs 30.8)."
+    },
+    {
+      "bout_id": "wb3467102f1f748b04",
+      "order": 3,
+      "weight_class": "Featherweight",
+      "fighter_a": {
+        "name": "Marwan Rahiki",
+        "ref": "6eedb757f13b9978",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Yoo Joo-sang",
+        "ref": "a44020ea2e8cd026",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 82,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "04f36ff69a976764569f7823a3a61e09d0f5aea26afe3d209d3834d297b3667d",
+      "p_fighter_a": 0.682893979276177,
+      "p_fighter_b": 0.317106020723823,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [
+        "attribute gap: no height, reach, date of birth, stance for Marwan Rahiki"
+      ],
+      "why_summary": "The model favors Marwan Rahiki (68%). What it weighs most toward Marwan Rahiki: (1) the rating gap, a 103-point rating edge (1,553 vs 1,450); (2) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +1.64 vs -1.03; (3) significant-strike accuracy, relative to what was expected against those opponents, recent fights weighted most: +6 pts vs -7 pts. What it weighs most toward Yoo Joo-sang: the UFC record, UFC win rate, career: 33% vs 67%."
+    },
+    {
+      "bout_id": "wb674f81a4c27168a6",
+      "order": 4,
+      "weight_class": "Featherweight",
+      "fighter_a": {
+        "name": "Kaan Ofli",
+        "ref": "7facc9c45d792985",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Joanderson Brito",
+        "ref": "791c8437b341fba5",
+        "provisional": false,
+        "wikipedia_page": "Joanderson Brito"
+      },
+      "prediction_id": 83,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "71b8067cdf25728abab7f3a2644d316d212d2ceec20009d503a76cbf5bc867e2",
+      "p_fighter_a": 0.12915406605491997,
+      "p_fighter_b": 0.87084593394508,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Joanderson Brito (87%). What it weighs most toward Joanderson Brito: (1) the rating gap, a 144-point rating edge (1,704 vs 1,560); (2) the age gap, 1.6 years younger (32.0 vs 33.6); (3) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -0.87 vs +0.05. What it weighs most toward Kaan Ofli: share of cage time controlled by opponents, recent fights weighted most: 14% vs 40%."
+    }
+  ],
+  "unresolved_bouts": []
+}

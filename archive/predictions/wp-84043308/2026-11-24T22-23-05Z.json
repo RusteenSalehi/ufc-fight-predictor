@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "kind": "prediction_archive",
+  "published_at": "2026-11-24T22:23:05Z",
+  "event": {
+    "event_key": "wp:84043308",
+    "name": "UFC 335: Oliveira vs. Lopes",
+    "date": "2026-12-12",
+    "wikipedia_page": "UFC 335",
+    "wikipedia_revision": 1387604924
+  },
+  "model_version": "xgboost-a586af7b-609ecab1",
+  "content_sha256": "55e02535d8e3bd2a121f12ce49f56cb0bf9705b413436bc1684c90ebaf20dfb8",
+  "bouts": [
+    {
+      "bout_id": "wb52e38733addd57e3",
+      "order": 0,
+      "weight_class": "Lightweight",
+      "fighter_a": {
+        "name": "Charles Oliveira",
+        "ref": "07225ba28ae309b6",
+        "provisional": false,
+        "wikipedia_page": "Charles Oliveira"
+      },
+      "fighter_b": {
+        "name": "Diego Lopes",
+        "ref": "f166e93d04a8c274",
+        "provisional": false,
+        "wikipedia_page": "Diego Lopes (fighter)"
+      },
+      "prediction_id": 90,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "9aa81b6b45848a5f43374a7fb335a09af3a7123a96e2a373f53a339400d7a370",
+      "p_fighter_a": 0.541462596206574,
+      "p_fighter_b": 0.458537403793426,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [],
+      "why_summary": "The model favours Charles Oliveira (54%). What it weighs most toward Charles Oliveira: (1) the rating gap, a 130-point rating edge (1,882 vs 1,753); (2) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -1.77 vs -0.19; (3) significant-strike accuracy, relative to what was expected against those opponents, recent fights weighted most: +17 pts vs +2 pts. What it weighs most toward Diego Lopes: the age gap, 5.2 years younger (32.0 vs 37.2)."
+    },
+    {
+      "bout_id": "wbb770c0ed0e760519",
+      "order": 1,
+      "weight_class": "Heavyweight",
+      "fighter_a": {
+        "name": "Sergei Pavlovich",
+        "ref": "f14cf73e51b29254",
+        "provisional": false,
+        "wikipedia_page": "Sergei Pavlovich"
+      },
+      "fighter_b": {
+        "name": "Alex Pereira",
+        "ref": "e5549c82bfb5582d",
+        "provisional": false,
+        "wikipedia_page": "Alex Pereira"
+      },
+      "prediction_id": 91,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "3b35c47d0855e3b2dc171ab4ea310a929cf4ec9aa865e014d53a2178ddd9f333",
+      "p_fighter_a": 0.5228620068151124,
+      "p_fighter_b": 0.4771379931848876,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [],
+      "why_summary": "The model favours Sergei Pavlovich (52%). What it weighs most toward Sergei Pavlovich: (1) the age gap, 4.9 years younger (34.6 vs 39.4); (2) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -0.74 vs -0.12; (3) significant-strike defence, relative to what was expected against those opponents, recent fights weighted most: +10 pts vs +2 pts. What it weighs most toward Alex Pereira: the rating gap, a 58-point rating edge (1,822 vs 1,764)."
+    },
+    {
+      "bout_id": "wb871991cc1f0c7c1b",
+      "order": 2,
+      "weight_class": "Flyweight",
+      "fighter_a": {
+        "name": "Brandon Moreno",
+        "ref": "792be9a24df82ed6",
+        "provisional": false,
+        "wikipedia_page": "Brandon Moreno"
+      },
+      "fighter_b": {
+        "name": "Charles Johnson",
+        "ref": "814e5233e2acf2ee",
+        "provisional": false,
+        "wikipedia_page": "Charles Johnson (fighter)"
+      },
+      "prediction_id": 92,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "58429e202d0b8f1d618a763cff951b24044ba0fb4d5a9c1c46f36839a4bb42f0",
+      "p_fighter_a": 0.6616765753422865,
+      "p_fighter_b": 0.3383234246577135,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [],
+      "why_summary": "The model favours Brandon Moreno (66%). What it weighs most toward Brandon Moreno: (1) the rating gap, a 90-point rating edge (1,685 vs 1,595); (2) the age gap, 2.9 years younger (33.0 vs 35.9); (3) share of cage time controlled by opponents, last 5 fights: 5% vs 28%. What it weighs most toward Charles Johnson: significant-strike accuracy, relative to what was expected against those opponents, career: +5 pts vs -1 pts."
+    },
+    {
+      "bout_id": "wb4147b2387bc4bb9c",
+      "order": 3,
+      "weight_class": "Middleweight",
+      "fighter_a": {
+        "name": "Damian Pinas",
+        "ref": "fdd22e895a70e4a8",
+        "provisional": false,
+        "wikipedia_page": "Damian Pinas"
+      },
+      "fighter_b": {
+        "name": "Baisangur Susurkaev",
+        "ref": "d1feea7a4bdcd503",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 70,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "99ebd87bba9111618e365d5830353770a8515216c387c8ca5703783ccd338282",
+      "p_fighter_a": 0.49250889819696275,
+      "p_fighter_b": 0.5074911018030372,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [],
+      "why_summary": "The model favours Baisangur Susurkaev (51%). What it weighs most toward Baisangur Susurkaev: (1) significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: +0.15 vs +0.68; (2) significant-strike defence, relative to what was expected against those opponents, recent fights weighted most: +2 pts vs -8 pts; (3) takedowns per 15 minutes, last 5 fights: 2.03 vs 0.95. What it weighs most toward Damian Pinas: the age gap, 1.2 years younger (24.8 vs 25.9)."
+    },
+    {
+      "bout_id": "wbf1cace51f17dd4d4",
+      "order": 4,
+      "weight_class": "Bantamweight",
+      "fighter_a": {
+        "name": "Kyler Phillips",
+        "ref": "60425d07ef4b91a7",
+        "provisional": false,
+        "wikipedia_page": "Kyler Phillips"
+      },
+      "fighter_b": {
+        "name": "Ethyn Ewing",
+        "ref": "d776b5814f2400b4",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 68,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "9f3d528716b4917fa751e9fb20267c16829f0f93e87cbd64794163dc657302bb",
+      "p_fighter_a": 0.4340134434257691,
+      "p_fighter_b": 0.5659865565742309,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [
+        "attribute gap: no height, reach, stance for Ethyn Ewing"
+      ],
+      "why_summary": "The model favours Ethyn Ewing (57%). What it weighs most toward Ethyn Ewing: (1) the age gap, 2.7 years younger (28.8 vs 31.5); (2) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +2.47 vs -0.05; (3) takedown defence, relative to what was expected against those opponents, recent fights weighted most: +38 pts vs +6 pts. What it weighs most toward Kyler Phillips: significant strikes absorbed per minute, relative to what was expected against those opponents, recent fights weighted most: -0.45 vs +1.02."
+    },
+    {
+      "bout_id": "wbc4897c56c0435209",
+      "order": 5,
+      "weight_class": "Women's Bantamweight",
+      "fighter_a": {
+        "name": "Jacqueline Cavalcanti",
+        "ref": "e3964ece586e0635",
+        "provisional": false,
+        "wikipedia_page": "Jacqueline Cavalcanti"
+      },
+      "fighter_b": {
+        "name": "Michelle Montague",
+        "ref": "ca80d72da81d7224",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 93,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "b878d1a3cb14c03e6d4a352266e87fa8914207620b339030c0a9ebe385c5b6a6",
+      "p_fighter_a": 0.6906702195495937,
+      "p_fighter_b": 0.30932978045040627,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [],
+      "why_summary": "The model favours Jacqueline Cavalcanti (69%). What it weighs most toward Jacqueline Cavalcanti: (1) significant strikes landed per minute, relative to what was expected against those opponents, recent fights weighted most: +0.84 vs -0.86; (2) the rating gap, a 43-point rating edge (1,630 vs 1,588); (3) the age gap, 3.8 years younger (29.3 vs 33.0). What it weighs most toward Michelle Montague: takedowns per 15 minutes, relative to what was expected against those opponents, recent fights weighted most: +1.05 vs -1.13."
+    },
+    {
+      "bout_id": "wb4077350f19362201",
+      "order": 6,
+      "weight_class": "Light Heavyweight",
+      "fighter_a": {
+        "name": "Quentin Pasley",
+        "ref": "15b1f83a90302adf",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Junior Tafa",
+        "ref": "c15fa95b9a12fde4",
+        "provisional": false,
+        "wikipedia_page": "Junior Tafa"
+      },
+      "prediction_id": 69,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "a5824f45417a93dffa78b65db5eacbc34150e1d7cfad18bf6976c70922c4fb21",
+      "p_fighter_a": 0.6226204043341487,
+      "p_fighter_b": 0.37737959566585133,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [
+        "debut: Quentin Pasley has no earlier UFC bout in the dataset",
+        "attribute gap: no height, reach, date of birth, stance for Quentin Pasley"
+      ],
+      "why_summary": "The model favours Quentin Pasley (62%). What it weighs most toward Quentin Pasley: (1) the rating gap, a 68-point rating edge (1,500 vs 1,432); (2) damage absorbed so far, KO/TKO losses: 0 vs 2; (3) significant-strike accuracy, relative to what was expected against those opponents, career: no data vs +1 pts. What it weighs most toward Junior Tafa: UFC experience, 9 more UFC fights (9 vs 0)."
+    },
+    {
+      "bout_id": "wb88ad4876316443e2",
+      "order": 7,
+      "weight_class": "Flyweight",
+      "fighter_a": {
+        "name": "Roque Conceição Jr.",
+        "ref": "wpname:roque conceicao jr",
+        "provisional": true,
+        "wikipedia_page": null
+      },
+      "fighter_b": {
+        "name": "Nilson Rojas",
+        "ref": "bf60dd3256801649",
+        "provisional": false,
+        "wikipedia_page": null
+      },
+      "prediction_id": 94,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-24T22:23:05Z",
+      "inputs_sha256": "0a2f221fd5054d4bee638de8b86ed1c14833c12aa6d7bb536e496c267d9c1c03",
+      "p_fighter_a": 0.6007829616057683,
+      "p_fighter_b": 0.3992170383942317,
+      "predicted_winner": "fighter_a",
+      "limited_data_reasons": [
+        "debut: Roque Conceição Jr. has no earlier UFC bout in the dataset",
+        "attribute gap: no height, reach, date of birth, stance for Roque Conceição Jr."
+      ],
+      "why_summary": "The model favours Roque Conceição Jr. (60%). What it weighs most toward Roque Conceição Jr.: (1) the rating gap, a 55-point rating edge (1,500 vs 1,445); (2) damage absorbed so far, KO/TKO losses, last 5 fights: 0 vs 1; (3) significant-strike accuracy, relative to what was expected against those opponents, career: no data vs +7 pts. What it weighs most toward Nilson Rojas: UFC experience, 1 more UFC fight (1 vs 0)."
+    }
+  ],
+  "unresolved_bouts": []
+}

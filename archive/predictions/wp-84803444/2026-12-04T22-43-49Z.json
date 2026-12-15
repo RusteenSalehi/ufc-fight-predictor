@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "kind": "prediction_archive",
+  "published_at": "2026-12-04T22:43:49Z",
+  "event": {
+    "event_key": "wp:84803444",
+    "name": "UFC Fight Night: Pyfer vs. Nickal",
+    "date": "2027-02-13",
+    "wikipedia_page": "UFC Fight Night: Pyfer vs. Nickal",
+    "wikipedia_revision": 1386179296
+  },
+  "model_version": "xgboost-a586af7b-609ecab1",
+  "content_sha256": "2602f8b4a50d6a44d4f45030df20fc72445bfd8fefd8ca68ad21a1b5ce52f1a0",
+  "bouts": [
+    {
+      "bout_id": "wb727abcb97f54b56c",
+      "order": 0,
+      "weight_class": "Middleweight",
+      "fighter_a": {
+        "name": "Joe Pyfer",
+        "ref": "c1085e1701b13eca",
+        "provisional": false,
+        "wikipedia_page": "Joe Pyfer"
+      },
+      "fighter_b": {
+        "name": "Bo Nickal",
+        "ref": "35673bf5204524ee",
+        "provisional": false,
+        "wikipedia_page": "Bo Nickal"
+      },
+      "prediction_id": 84,
+      "model_version": "xgboost-a586af7b-609ecab1",
+      "predicted_at": "2026-11-18T00:21:57Z",
+      "inputs_sha256": "39511f7bde8efab51bc42609f7b9bf4987cf6baf82bda9681f3d49b8ee2f4841",
+      "p_fighter_a": 0.47207584183990225,
+      "p_fighter_b": 0.5279241581600977,
+      "predicted_winner": "fighter_b",
+      "limited_data_reasons": [],
+      "why_summary": "The model favors Bo Nickal (53%). What it weighs most toward Bo Nickal: (1) significant-strike accuracy, relative to what was expected against those opponents, recent fights weighted most: +11 pts vs +1 pts; (2) takedowns per 15 minutes, last 5 fights: 2.04 vs 0.93; (3) significant-strike defense, relative to what was expected against those opponents, recent fights weighted most: +9 pts vs -3 pts. What it weighs most toward Joe Pyfer: the rating gap, a 63-point rating edge (1,743 vs 1,680)."
+    }
+  ],
+  "unresolved_bouts": []
+}
