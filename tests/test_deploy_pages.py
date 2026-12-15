@@ -104,3 +104,33 @@ def test_a_secret_in_any_file_fails(site):
     assert pages.check(dest, files, odds, secrets=("console.log",)) == [
         "assets/index-abc.js: contains a secret"
     ]
+
+
+def test_gitleaks_findings_fail_the_deploy(site, tmp_path, monkeypatch):
+    dest, _, _ = site
+    fake = tmp_path / "gitleaks"
+    fake.write_text("#!/bin/sh\necho leak found; exit 1\n")
+    fake.chmod(0o755)
+    monkeypatch.setattr(pages, "_find_gitleaks", lambda: str(fake))
+    assert "leak found" in pages.scan_secrets(dest)[0]
+    fake.write_text("#!/bin/sh\nexit 0\n")
+    assert pages.scan_secrets(dest) == []
+
+
+def test_git_failure_shows_stderr(tmp_path):
+    with pytest.raises(pages.DeployError, match="not a git repository"):
+        pages._git("status", cwd=tmp_path)
+
+
+def test_no_verify_commit_skips_a_failing_hook(tmp_path):
+    """The shared pre-commit hook aborts where no .pre-commit-config.yaml exists."""
+    ident = ["-c", "user.name=t", "-c", "user.email=t@t"]
+    pages._git("init", "-q", cwd=tmp_path)
+    hook = tmp_path / ".git/hooks/pre-commit"
+    hook.write_text("#!/bin/sh\necho no config >&2; exit 1\n")
+    hook.chmod(0o755)
+    (tmp_path / "a").write_text("x")
+    pages._git("add", "a", cwd=tmp_path)
+    with pytest.raises(pages.DeployError, match="no config"):
+        pages._git(*ident, "commit", "-q", "-m", "t", cwd=tmp_path)
+    pages._git(*ident, "commit", "--no-verify", "-q", "-m", "t", cwd=tmp_path)

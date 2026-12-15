@@ -152,9 +152,49 @@ def check(
 
 
 def _git(*args: str, cwd: Path | None = None) -> str:
-    return subprocess.run(
-        ["git", *args], cwd=cwd, check=True, capture_output=True, text=True
-    ).stdout.strip()
+    try:
+        return subprocess.run(
+            ["git", *args], cwd=cwd, check=True, capture_output=True, text=True
+        ).stdout.strip()
+    except subprocess.CalledProcessError as exc:
+        raise DeployError(
+            f"git {' '.join(args)} failed ({exc.returncode}): "
+            f"{(exc.stderr or exc.stdout or '').strip()}"
+        ) from exc
+
+
+def _find_gitleaks() -> str:
+    """The gitleaks on PATH, else the copy pre-commit installed for this repo."""
+    found = shutil.which("gitleaks") or next(
+        iter(
+            sorted(
+                Path.home().glob(
+                    ".cache/pre-commit/repo*/golangenv-default/bin/gitleaks"
+                )
+            )
+        ),
+        None,
+    )
+    if not found:
+        raise DeployError(
+            "gitleaks not found (PATH or the pre-commit cache); refusing to deploy "
+            "without a secret scan. Run `uv run pre-commit install-hooks`."
+        )
+    return str(found)
+
+
+def scan_secrets(dest: Path) -> list[str]:
+    """Run gitleaks over the assembled files (not git history); problems if it finds any."""
+    run = subprocess.run(
+        [_find_gitleaks(), "dir", "--no-banner", "--redact", str(dest)],
+        capture_output=True,
+        text=True,
+        timeout=300,
+        check=False,
+    )
+    if run.returncode == 0:
+        return []
+    return [f"gitleaks ({run.returncode}): {(run.stdout + run.stderr).strip()}"]
 
 
 def _add_worktree(repo: Path, where: Path) -> None:
@@ -202,6 +242,7 @@ def deploy(
         work.mkdir(parents=True, exist_ok=True)
         assemble(work, files)
         problems = check(work, files, repo / "data/odds", secrets)
+        problems += scan_secrets(work)
         if problems:
             for p in problems:
                 logger.error("UNSAFE: %s", p)
@@ -223,7 +264,16 @@ def deploy(
             return 0
         head = _git("rev-parse", "--short", "HEAD", cwd=repo)
         dirty = "-dirty" if _git("status", "--porcelain", cwd=repo) else ""
-        _git("commit", "-q", "-m", f"Deploy site from {head}{dirty}", cwd=work)
+        # --no-verify: the shared pre-commit hook needs a config the orphan branch lacks;
+        # scan_secrets above already scanned exactly these files.
+        _git(
+            "commit",
+            "--no-verify",
+            "-q",
+            "-m",
+            f"Deploy site from {head}{dirty}",
+            cwd=work,
+        )
         subprocess.run(
             ["git", "push", "origin", BRANCH], cwd=work, check=True, timeout=300
         )
