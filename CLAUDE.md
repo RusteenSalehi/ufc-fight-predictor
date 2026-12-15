@@ -84,6 +84,8 @@ Do not create `infra/` or `analyst/` until the roadmap reaches them.
 - Routing must keep working as a static site (D71): new routes are client-side paths without file extensions.
 - `uv run python -m ufc.deploy pages` publishes the site to GitHub Pages (D80): it builds with base `/ufc-fight-predictor/`, assembles the build, `data/publish/public/` and `data/publish/archive/predictions/` in a worktree of the orphan `gh-pages` branch, runs the safety check, then commits and pushes `gh-pages` only. `--dry-run` assembles and checks without committing. Run it only when the user asks; never push `main`. A new parameterless route also goes in `STATIC_ROUTES` (`src/ufc/deploy/pages.py`).
 
+- `scripts/daily_pipeline.sh` runs fetch, load, refresh and deploy in order, stops at the first failure (a refresh that prints STOPPED counts), logs to `data/logs/pipeline.log`, writes `data/logs/LAST_FAILURE.txt` on failure and shows a Windows toast. It shares `data/logs/ufc.lock` with `scripts/scheduled_snapshot.sh`. It is run by Windows Task Scheduler; setup and the deploy-key push auth are in `docs/SCHEDULING.md` (D81). Never change auth to use the main SSH key, and never store credentials in the repo.
+
 Use American English spelling everywhere.
 
 ## Hard rules
