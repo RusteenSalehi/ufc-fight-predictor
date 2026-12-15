@@ -12,6 +12,7 @@ caller's decision, not the parser's.
 
 from __future__ import annotations
 
+import logging
 import re
 from dataclasses import dataclass
 from datetime import date
@@ -128,6 +129,9 @@ class Card:
     announced: tuple[str, ...]  # "Announced bouts" list items, not predicted
 
 
+log = logging.getLogger(__name__)
+
+
 def parse_dts(template: Template) -> date:
     """``{{dts|2027|Feb|20}}`` (or numeric month) -> date."""
     values = [v for v in template.positional if v]
@@ -150,6 +154,11 @@ def _rows(body: str) -> list[ListedEvent]:
         dts = templates(row, "dts")
         if link is None or not dts:
             raise CardParseError(f"event row without a link or a date: {row[:120]!r}")
+        if (
+            len([v for v in dts[0].positional if v]) < 3
+        ):  # year- or month-only: not schedulable
+            log.info("skipping %s: date not set (%s)", link[1], dts[0])
+            continue
         events.append(ListedEvent(page=link[0], name=link[1], date=parse_dts(dts[0])))
     return events
 

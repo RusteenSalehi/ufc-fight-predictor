@@ -166,6 +166,32 @@ def test_event_list_has_scheduled_and_past_events():
         parse_event_list("==Scheduled events==\nnothing here")
 
 
+def _list_with(scheduled_rows: str) -> str:
+    return (
+        "==Scheduled events==\n{|\n! Event\n! Date\n"
+        + scheduled_rows
+        + "\n|}\n==Past events==\n{|\n! #\n! Event\n! Date\n|-\n|1\n|[[UFC 1]]\n"
+        "|{{dts|1993|Nov|12}}\n|}\n"
+    )
+
+
+def test_event_list_skips_year_only_and_month_only_dates(caplog):
+    rows = (
+        "|-\n|[[UFC A]]\n|{{dts|2027}}\n"
+        "|-\n|[[UFC B]]\n|{{dts|2027|Mar}}\n"
+        "|-\n|[[UFC C]]\n|{{dts|2027|Feb|20}}"
+    )
+    with caplog.at_level("INFO"):
+        events = parse_event_list(_list_with(rows))
+    assert [e.page for e in events.scheduled] == ["UFC C"]
+    assert "skipping UFC A" in caplog.text and "skipping UFC B" in caplog.text
+
+
+def test_event_list_still_fails_on_a_malformed_full_date():
+    with pytest.raises(CardParseError):
+        parse_event_list(_list_with("|-\n|[[UFC D]]\n|{{dts|2027|Foo|20}}"))
+
+
 def test_upcoming_card_in_page_order_with_segments():
     card = parse_card(legacy_wikitext("upcoming_event_parse.json"))
     assert len(card.bouts) == 9
