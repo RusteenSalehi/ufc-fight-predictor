@@ -80,6 +80,9 @@ def candidate(build, request):
     return _fit(build, request.param)
 
 
+DEBUTANT = "no-such-fighter"  # an ID with no history is a debutant
+
+
 def pairs(league, n=12):
     fighters = sorted(league.data().fighters)
     return [(fighters[i], fighters[(i * 7 + 3) % len(fighters)]) for i in range(n)]
@@ -183,8 +186,9 @@ def test_contributions_add_up_to_the_symmetric_log_odds(candidate, build, league
 def test_swapping_the_fighters_gives_the_mirrored_summary(candidate, build, league):
     store = build.store
     flipped = {"fighter_a": "fighter_b", "fighter_b": "fighter_a", None: None}
-    seen_favourite = 0
-    for a, b in pairs(league):
+    seen_favourite = seen_debut = 0
+    debut_pairs = [(a, DEBUTANT) for a, _ in pairs(league, n=3)]
+    for a, b in pairs(league) + debut_pairs:
         ab, _, _ = _explained(candidate, store, a, b, ("Ann Alpha", "Bea Beta"))
         ba, _, _ = _explained(candidate, store, b, a, ("Bea Beta", "Ann Alpha"))
         # Every contribution changes sign exactly.
@@ -208,7 +212,9 @@ def test_swapping_the_fighters_gives_the_mirrored_summary(candidate, build, leag
             assert x["against"]["detail"] == y["against"]["detail"]
             assert x["against"]["log_odds"] == y["against"]["log_odds"]
         seen_favourite += x["favored"] is not None
+        seen_debut += "Bea Beta has no UFC fights on record" in x["summary"]
     assert seen_favourite > 0
+    assert seen_debut == 3
 
 
 def test_reasons_are_ranked_and_point_the_right_way(candidate, build, league):
@@ -388,6 +394,34 @@ def test_a_favourite_with_no_reason_toward_them_is_said_plainly():
     assert why["favored"] == "fighter_b" and why["for"] == []
     assert "No reason the model weighs points toward B on its own." in why["summary"]
     assert why["against"]["toward"] == "fighter_a"
+
+
+def test_a_debutant_or_a_fighter_without_stats_gets_its_own_line():
+    a = {"age": 30.0, "n_fights": 9.0, "debut": 0.0, "no_stats": 0.0}
+    b = {"age": 24.0, "n_fights": 0.0, "debut": 1.0, "no_stats": 1.0}
+    toward_a = {"d_age": -0.1, "d_elo": 0.4}
+    why = explain(toward_a, _matchup(a, b), ("A", "Ewert"), 0.7, 0.3)
+    line = (
+        "Ewert has no UFC fights on record, so the model has no stats to weigh "
+        "for this fighter and falls back on how debutants have historically done."
+    )
+    assert why["summary"].endswith(" " + line)
+    assert not CAUSAL.search(why["summary"])
+    # Stored values (None for a missing flag) and the mirrored bout read the same.
+    mirrored = explain_values(
+        {k: -v for k, v in toward_a.items()}, b, a, ("Ewert", "A"), 0.3, 0.7
+    )
+    assert mirrored["summary"] == why["summary"]
+    # Earlier bouts without recorded stats: a different line, and only one.
+    b2 = {**b, "debut": 0.0, "n_fights": 2.0}
+    text = explain(toward_a, _matchup(a, b2), ("A", "Ewert"), 0.7, 0.3)["summary"]
+    assert "no recorded per-fight stats" in text and "debutants" not in text
+    # Both fighters with full stats: no line; an even bout still says it.
+    plain = explain(toward_a, _matchup(a, {**a}), ("A", "B"), 0.7, 0.3)["summary"]
+    assert "no UFC fights" not in plain and "no recorded" not in plain
+    even = explain({"d_age": 0.0}, _matchup(b, a), ("Ewert", "A"), 0.5, 0.5)
+    swapped = explain({"d_age": 0.0}, _matchup(a, b), ("A", "Ewert"), 0.5, 0.5)
+    assert line in even["summary"] and even["summary"] == swapped["summary"]
 
 
 def test_level_inputs_are_explained_too():

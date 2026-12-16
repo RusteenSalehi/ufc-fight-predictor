@@ -552,6 +552,33 @@ def factors(
     return out
 
 
+def data_gap(name: str, vals: Mapping) -> str | None:
+    """A sentence saying what the model has no stats for, so that a
+    debutant's side is not left silent; None when the fighter has stats.
+    ``debut`` and ``no_stats`` are the per-fighter flags (stored as 1.0/0.0)."""
+    if vals.get("debut"):
+        return (
+            f"{name} has no UFC fights on record, so the model has no stats to "
+            "weigh for this fighter and falls back on how debutants have "
+            "historically done."
+        )
+    if vals.get("no_stats"):
+        return (
+            f"{name}'s earlier UFC fights have no recorded per-fight stats, so "
+            "the model has no striking or grappling stats to weigh for this "
+            "fighter, only the record, rating and profile."
+        )
+    return None
+
+
+def _gap_text(first: tuple[str, Mapping], second: tuple[str, Mapping]) -> str:
+    """Data-gap sentences, ``first`` fighter first (the favored one, so the
+    mirrored bout gives the same text)."""
+    return "".join(
+        " " + s for s in (data_gap(*first), data_gap(*second)) if s is not None
+    )
+
+
 def explain(
     toward_a: Mapping[str, float],
     matchup: Matchup,
@@ -586,7 +613,11 @@ def explain_values(
             "favored": None,
             "for": [],
             "against": None,
-            "summary": "The model rates this bout even; no side is favored.",
+            "summary": "The model rates this bout even; no side is favored."
+            # No favored side: name order, so the mirrored bout reads the same.
+            + _gap_text(
+                *sorted(((names[0], a_vals), (names[1], b_vals)), key=lambda t: t[0])
+            ),
             "method": METHOD,
         }
     a_fav = p_a > p_b
@@ -634,6 +665,8 @@ def explain_values(
         )
     else:
         text += f" Nothing the model weighs points toward {other_name}."
+    f_vals, o_vals = (a_vals, b_vals) if a_fav else (b_vals, a_vals)
+    text += _gap_text((fav_name, f_vals), (other_name, o_vals))
     return {
         "favored": fav_side,
         "favored_name": fav_name,
