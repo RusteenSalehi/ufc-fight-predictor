@@ -168,6 +168,13 @@ def test_user_agent_is_descriptive_and_overridable(monkeypatch):
     assert fetch.make_session().headers["User-Agent"] == "custom-agent/1.0 (contact)"
 
 
+def test_session_sends_a_github_token_only_when_set(monkeypatch):
+    monkeypatch.delenv(fetch.TOKEN_ENV, raising=False)
+    assert "Authorization" not in fetch.make_session().headers
+    monkeypatch.setenv(fetch.TOKEN_ENV, "t0k")
+    assert fetch.make_session().headers["Authorization"] == "Bearer t0k"
+
+
 def test_cli_fetch_reports_failure(monkeypatch, tmp_path, capsys):
     from ufc.ingest import __main__ as cli
 

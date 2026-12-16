@@ -30,6 +30,8 @@ COMMIT_URL = "https://api.github.com/repos/{repo}/commits/{ref}"
 RAW_URL = "https://raw.githubusercontent.com/{repo}/{commit}/{file_name}"
 DEFAULT_USER_AGENT = "ufcstats-dataset-ingest/0.1 (python-requests)"
 USER_AGENT_ENV = "UFC_INGEST_USER_AGENT"
+# Set in GitHub Actions: unauthenticated API calls from shared runner IPs hit 60/hour (D82).
+TOKEN_ENV = "GITHUB_TOKEN"
 TIMEOUT_S = (10, 120)
 MAX_ATTEMPTS = 4
 BACKOFF_BASE_S = 2.0
@@ -44,6 +46,8 @@ class FetchError(Exception):
 def make_session() -> requests.Session:
     session = requests.Session()
     session.headers["User-Agent"] = os.environ.get(USER_AGENT_ENV, DEFAULT_USER_AGENT)
+    if token := os.environ.get(TOKEN_ENV, "").strip():
+        session.headers["Authorization"] = f"Bearer {token}"
     return session
 
 
