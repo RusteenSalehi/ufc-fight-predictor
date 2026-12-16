@@ -5,6 +5,7 @@ uv run python -m ufc.predict refresh   read cards from Wikipedia, predict with t
                                        under data/publish/ (public/ and archive/)
 uv run python -m ufc.predict show      print stored predictions (read-only)
 uv run python -m ufc.predict matchup   predict a hypothetical bout (read-only, not stored)
+uv run python -m ufc.predict verify    recompute current predictions; exact inputs (read-only)
 """
 
 from __future__ import annotations
@@ -23,6 +24,7 @@ from ufc.models import registry
 from ufc.predict import publish, show
 from ufc.predict.refresh import RefreshResult, refresh
 from ufc.predict.resolve import load_wikipedia_overrides, resolver_from_snapshot
+from ufc.predict.verify import verify
 from ufc.predict.wikipedia import DEFAULT_CACHE, Wikipedia, http_transport
 from ufc.publish import gate
 from ufc.publish.performance import DEFAULT_REPORTS
@@ -212,6 +214,20 @@ def run_matchup(args: argparse.Namespace) -> int:
     return 0
 
 
+def run_verify(args: argparse.Namespace) -> int:
+    try:
+        conn = show.connect_readonly(args.db)
+        try:
+            report = verify(conn, args.models, _today())
+        finally:
+            conn.close()
+    except (show.ShowError, registry.RegistryError) as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+    print("\n".join(report.lines()))
+    return 0 if report.ok else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(
         level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s"
@@ -261,7 +277,14 @@ def main(argv: list[str] | None = None) -> int:
     hyp.add_argument("--snapshot", type=Path, default=Path("data/external/greco"))
     hyp.add_argument("--models", type=Path, default=registry.DEFAULT_ROOT)
     hyp.add_argument("--width", type=int, default=None, help="default: terminal width")
+    ver = commands.add_parser(
+        "verify", help="check this machine reproduces the current predictions"
+    )
+    ver.add_argument("--db", type=Path, default=Path("data/ufc.db"))
+    ver.add_argument("--models", type=Path, default=registry.DEFAULT_ROOT)
     args = parser.parse_args(argv)
+    if args.command == "verify":
+        return run_verify(args)
     if args.command == "show":
         return run_show(args)
     if args.command == "matchup":

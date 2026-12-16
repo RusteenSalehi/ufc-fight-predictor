@@ -580,3 +580,59 @@ def test_a_past_card_fighter_linked_this_run_is_not_listed(world, league):
     result, _ = run(world, now=LATER, today=date(2026, 11, 22))
     assert (pid, veteran.fighter_id) in result.linked
     assert not any(v.provisional_id == pid for v in result.possible_veterans)
+
+
+def test_verify_reproduces_every_current_prediction_and_catches_drift(world):
+    from ufc.predict.verify import verify
+
+    run(world)
+    conn = connect(world["db"])
+    try:
+        report = verify(conn, world["models"], TODAY)
+        assert report.ok and report.checked > 0, report.lines()
+        assert report.max_input_diff == 0 and report.max_p_diff == 0
+        (pid,) = conn.execute(
+            "SELECT min(prediction_id) FROM predictions WHERE superseded_at IS NULL"
+        ).fetchone()
+        conn.execute(
+            "UPDATE predictions SET inputs_sha256 = 'x', p_fighter_a = p_fighter_a / 2 "
+            "WHERE prediction_id = ?",
+            (pid,),
+        )
+        drifted = verify(conn, world["models"], TODAY)
+    finally:
+        conn.close()
+    assert not drifted.ok
+    assert drifted.input_mismatches == [f"prediction {pid}"]
+    assert drifted.max_p_diff > 1e-3
+
+
+def test_verify_fails_when_there_is_nothing_to_check(world):
+    from ufc.predict.verify import verify
+
+    conn = connect(world["db"])
+    try:
+        assert not verify(conn, world["models"], TODAY).ok
+    finally:
+        conn.close()
+
+
+def test_a_stopped_refresh_exits_non_zero(world, monkeypatch, tmp_path):
+    from ufc.predict import __main__ as cli
+    from ufc.predict.refresh import RefreshResult
+
+    snapshot = tmp_path / "greco"
+    snapshot.mkdir()
+    (snapshot / "ufc_fighter_tott.csv").write_text("")
+    monkeypatch.setattr(cli, "resolver_from_snapshot", lambda *a: None)
+    calls = []
+
+    def stopped(*a, **k):
+        calls.append(1)
+        return RefreshResult(run_at=NOW, stopped="network")
+
+    monkeypatch.setattr(cli, "refresh", stopped)
+    args = ["refresh", "--db", str(world["db"]), "--snapshot", str(snapshot)]
+    args += ["--publish", str(world["publish"]), "--cache", str(tmp_path / "c")]
+    assert cli.main(args) == 1
+    assert calls == [1]  # failed because the refresh stopped, not before it

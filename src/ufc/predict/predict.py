@@ -79,6 +79,11 @@ def _clean(value):
     return value
 
 
+def inputs_digest(inputs: Mapping) -> str:
+    """The SHA-256 a prediction row stores; a new one means a new row (D53)."""
+    return hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
+
+
 def _clean_map(values: Mapping) -> dict:
     return {k: _clean(v) for k, v in values.items()}
 
@@ -173,7 +178,7 @@ def predict_upcoming(
             "inputs": [_clean(float(v)) for v in model_inputs(matchup, names).iloc[0]],
             "limited_reasons": reasons,
         }
-        digest = hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
+        digest = inputs_digest(inputs)
         current = conn.execute(
             "SELECT inputs_sha256 FROM predictions WHERE bout_id = ? AND superseded_at IS NULL",
             (bout["bout_id"],),
