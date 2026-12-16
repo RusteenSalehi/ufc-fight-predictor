@@ -106,6 +106,14 @@ COUNTS: tuple[Count, ...] = (
     Count("sub_losses", "durability", "sub_loss"),
 )
 
+DECLINE_MIN_STAT_BOUTS = 6
+"""Family 17 is NaN below this many earlier bouts with stats (D84)."""
+_DECLINE_BASE = ("sig_diff_pm", "sapm", "kd_abs_per15", "deserved")
+DECLINE_NAMES: tuple[str, ...] = (
+    *(f"decline_{n}" for n in _DECLINE_BASE),
+    *(f"decline_{n}_x_age32" for n in _DECLINE_BASE),
+)
+
 # Computed one at a time in fighter_vector.
 SCALARS: tuple[tuple[str, str], ...] = (
     ("age", "physical"),
@@ -156,6 +164,9 @@ SCALARS: tuple[tuple[str, str], ...] = (
     ("luck_l3", "performance"),
     ("perf_elo", "performance"),
     ("deserved_vs_strong", "performance"),
+    # M4.7 candidates, family 17 (D84): last 3 minus career, and each times
+    # years past 32. Read by no model unless its feature list names them.
+    *((name, "decline") for name in DECLINE_NAMES),
 )
 
 
@@ -373,6 +384,30 @@ def _performance(
         out[POS["perf_elo"]] = store.performance_elo.rating_before(fighter_id, ordinal)
 
 
+_W = {r.name: i for i, r in enumerate(WINDOWED)}
+
+
+def _decline(out: np.ndarray, raw: np.ndarray, n_stat: float) -> None:
+    """Family 17 (M4.7, D84): last 3 bouts minus career, from the unshrunk
+    pooled rates ``raw`` (rows in WINDOWS order) and family 16's deserved
+    shares; then each times years past 32. NaN below
+    ``DECLINE_MIN_STAT_BOUTS`` earlier bouts with stats."""
+    if n_stat < DECLINE_MIN_STAT_BOUTS:
+        return
+    career, recent = raw[0], raw[1]
+    sig_diff = raw[:, _W["slpm"]] - raw[:, _W["sapm"]]
+    values = (
+        sig_diff[1] - sig_diff[0],
+        recent[_W["sapm"]] - career[_W["sapm"]],
+        recent[_W["kd_abs_per15"]] - career[_W["kd_abs_per15"]],
+        out[POS["deserved_l3"]] - out[POS["deserved_career"]],
+    )
+    hinge = out[POS["age_past_32"]]
+    for name, value in zip(_DECLINE_BASE, values, strict=True):
+        out[POS[f"decline_{name}"]] = value
+        out[POS[f"decline_{name}_x_age32"]] = value * hinge
+
+
 def fighter_vector(
     store: FeatureStore, fighter_id: str, ordinal: int, weight_class: str | None
 ) -> np.ndarray:
@@ -395,7 +430,7 @@ def fighter_vector(
     decay = sums[3]
 
     out = np.full(len(FIGHTER_FEATURES), np.nan)
-    windowed = _ratios(sums, _W_NUM, _W_DEN, _W_SCALE, _W_COMPLEMENT)
+    windowed = raw = _ratios(sums, _W_NUM, _W_DEN, _W_SCALE, _W_COMPLEMENT)
     prior = store.shrink_prior(weight_class)
     if prior is not None:
         # The prior counts as minutes fought at the cutoff, so in the decayed
@@ -441,5 +476,6 @@ def fighter_vector(
     _schedule(out, history, idx)
     _age_shape(out, store, weight_class)
     _performance(out, store, fighter_id, history, idx, ordinal)
+    _decline(out, raw, career[IDX["n_stat"]])
     out[_SL_ADJUSTED] = adjusted_stats(store, fighter_id, history, idx, ordinal)
     return out

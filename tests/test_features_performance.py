@@ -324,8 +324,10 @@ def test_parameters_saved_before_m46_give_nan_and_leave_everything_else(data, bu
     assert restored.performance_elo == built.params.performance_elo
     old = {k: v for k, v in raw.items() if k not in ("performance", "performance_elo")}
     before = build_features(data, built.store.config, FittedParams.from_dict(old))
-    assert before.frame[PERFORMANCE].isna().all().all()
-    others = [c for c in built.frame.columns if c not in PERFORMANCE]
+    # Family 17's deserved-share columns are built from family 16 (D84).
+    derived = [*PERFORMANCE, "d_decline_deserved", "d_decline_deserved_x_age32"]
+    assert before.frame[derived].isna().all().all()
+    others = [c for c in built.frame.columns if c not in derived]
     pd.testing.assert_frame_equal(
         before.frame[others], built.frame[others], check_exact=True
     )
