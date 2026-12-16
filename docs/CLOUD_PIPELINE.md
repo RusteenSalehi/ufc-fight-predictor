@@ -1,8 +1,17 @@
-# Cloud pipeline: design (proposal, not implemented)
+# Cloud pipeline (D82)
 
-Goal: run the routine pipeline (ingest fetch and load, predict refresh, deploy pages, odds snapshots) on scheduled GitHub Actions, so no personal machine has to be on. This file is the design for review. Nothing in it is built yet. Once approved, it becomes a DECISIONS entry and the implementation follows it exactly.
+The routine pipeline (ingest fetch and load, predict refresh, deploy pages, odds snapshots) runs on scheduled GitHub Actions in a private state repo, so no personal machine has to be on. The design was approved on 2026-12-15 with the answers recorded in section 3. Section 10 lists what must be done by hand on GitHub.
 
 Measured on 2026-12-15, on the laptop's `data/`, unless marked as an estimate.
+
+| Piece | Where |
+|---|---|
+| Integrity check, save, load, retention | `src/ufc/deploy/state.py`; `uv run python -m ufc.deploy state-check / state-save / state-load / state-pull / state-prune` |
+| Portability gate | `uv run python -m ufc.predict verify` (`src/ufc/predict/verify.py`, read-only) |
+| One pipeline for the laptop and the cloud | `scripts/daily_pipeline.sh` |
+| The workflow logic (reusable, runs only when called) | `.github/workflows/pipeline.yml` |
+| The private repo's files | `scripts/state_repo/gitignore`, `scripts/state_repo/workflows/{daily,odds,verify}.yml` |
+| Tests | `tests/test_deploy_state.py`, `tests/test_daily_pipeline.py`, `tests/test_workflows.py`, and the verify and STOPPED tests in `tests/test_predict_refresh.py` |
 
 ## 1. State inventory
 
@@ -17,16 +26,16 @@ Measured on 2026-12-15, on the laptop's `data/`, unless marked as an estimate.
 | `publish/archive/predictions/` (37 files, 9 events) | 528 KB | refresh (append only) | deploy | **Irreplaceable**: the evidence for the live record (D66) |
 | `publish/public/` (45 bout pages, `upcoming.json`, `performance.json`) | 1.2 MB; 104 KB gzipped | refresh (rewritten) | deploy | Reproducible from `ufc.db` + models + reports + odds |
 | `external/greco/` | 12 MB | fetch | load | Reproducible: `ingest fetch` |
-| `external/greco_history/` | 3 MB | never (only `scripts/profile_history.py`) | no | Laptop only; old upstream commits can be re-fetched |
+| `external/greco_history/` | 3 MB | never (only `scripts/profile_history.py`) | no | Laptop only |
 | `cache/wikipedia/` (18 files) | 2.9 MB | refresh | refresh, one-hour cache | Reproducible; not kept |
 | `features/` | 7.0 MB | `models train` only | no | Reproducible; not kept |
-| `logs/` | 8 KB | the local scripts | no | Replaced by Actions run logs |
+| `logs/` | 8 KB | the scripts | no | Replaced by Actions run logs |
 
-Inside `ufc.db` (rows; bytes from `dbstat`):
+Inside `ufc.db`:
 
 | Table | Rows | Kind |
 |---|---|---|
-| `predictions` | 181 (98 superseded), 4.0 MB | **Irreplaceable**: the live record (D53, D67). It grew 3.7 MB of JSON in 27 days, so roughly 4 MB a month (estimate) |
+| `predictions` | 181 (98 superseded), 4.0 MB | **Irreplaceable**: the live record (D53, D67). 3.7 MB of JSON in 27 days, so roughly 4 MB a month (estimate) |
 | `refresh_log` | 72 | **Irreplaceable** (append-only history) |
 | `upcoming_events`, `upcoming_bouts`, `provisional_fighters`, `attribute_backfill`, `wikipedia_results` | 12, 89, 8, 21, 14 | **Irreplaceable**: what Wikipedia said at the time; predictions reference these rows |
 | `events`, `fighters`, `bouts`, `bout_round_stats`, `bout_fighter_stats`, `source_files`, `ingest_issues` | 801, 4,630, 9,047, 42,474, 18,048, 6, 78 | Reproducible from the upstream snapshot (`ingest load`) |
@@ -35,61 +44,55 @@ Because one file holds both kinds, the whole database is treated as irreplaceabl
 
 ## 2. Where state lives
 
-The state can never go in the public repo (raw odds prices cannot be published under The Odds API's terms, and the dataset's license is unclear). The options:
+The state can never go in the public repo (raw odds prices cannot be published under The Odds API's terms, and the dataset's license is unclear).
 
-**(a) A private repo, committing everything, the database included, on each run.**
-- One measured quiet day (a reload with a new upstream timestamp and no new fights) changed 7.3 million of the database's 16.1 million bytes: `last_seen_at` is rewritten on every row. Git still stored that version as a **175 KB delta**, after `git gc --aggressive`. Fight days add new pages, so growth would be larger but similar in scale.
-- GitHub's own repacking is outside our control. If a version is stored without a delta, each day costs the full 5.4 MB compressed: **about 2 GB a year** (estimate), past GitHub's "ideally under 1 GB" guidance.
-- **Hard limit:** GitHub rejects files over 100 MB and warns above 50 MB. At about 4 MB a month (estimate) the raw file would reach 50 MB around mid-2027 and 100 MB around 2028. Committing it gzipped avoids the limit but defeats delta compression (back to 5.4 MB a day).
-- Old versions can be pruned only by rewriting history and force-pushing a repo that holds the live record.
+**Chosen: a private repo for the small files, and the database as a release asset in that repo.**
+- The repo holds `models/`, `reports/`, `odds/raw/`, `publish/`, `db.json` (the current asset's name, SHA-256 of the gzipped and the raw file, size, the run that saved it), its `.gitignore` and the three caller workflows. Initial size is about 7 MB compressed; growth is an estimated few MB a month.
+- Each run that changes the database uploads a new, never-overwritten asset `ufc-<UTC time>.db.gz` to that month's release (`db-2026-12`), then commits the new `db.json`. Earlier assets stay as dated backups until the retention rule (section 3) drops them. The commit is the switch: an upload followed by a failed commit leaves an unused asset and the old state.
+- GitHub limits: each asset under 2 GiB, up to 1,000 assets per release, no limit on total release size or bandwidth.
 
-**(b) A private repo for the small files, and the database as a GitHub Release asset in that repo.** *(recommended)*
-- The repo holds `models/`, `reports/`, `odds/raw/`, `publish/` and a pointer file `db.json` (asset name, SHA-256 of the gzipped and the raw file, size, run link). Initial size about 7 MB compressed; growth an estimated few MB a month (odds snapshots gzip to 3 KB each, and the public files are mostly unchanged from day to day).
-- Each run that writes the database uploads a **new, never-overwritten** asset, `ufc-<UTC timestamp>.db.gz`, to a release named for the month (`db-2026-12`), then commits the new `db.json`. Every earlier asset stays: that is the dated backup. The commit of `db.json` is the switch, so an upload followed by a failed commit leaves an unused asset and the old state, never a half state.
-- Limits (GitHub docs): each asset under 2 GiB, up to 1,000 assets per release (one release a month keeps this far away), and no limit on total release size or bandwidth. Private-repo releases are visible only to people with access to the repo.
-- Storage: about 5 to 25 MB a day as the file grows, so 2 to 9 GB a year if nothing is ever deleted (estimate). No pruning is built now. Old assets can be deleted later by hand with one `gh` command, without touching history.
+**Rejected:**
+- *Committing the database to git.* One measured quiet day (a reload with a new upstream timestamp, no new fights) rewrote 7.3 million of its 16.1 million bytes, yet git stored it as a 175 KB delta. The problem is size: GitHub warns above 50 MB and rejects files over 100 MB, which at about 4 MB a month the file would reach around mid-2027 and 2028. Gzipping it defeats the delta (5.4 MB a day, about 2 GB a year), and pruning would mean rewriting the history of the repo that holds the live record.
+- *Actions cache* (evicted after 7 days unused) and *artifacts* (500 MB on Free, at most 90 days): not durable.
+- *Git LFS:* 10 GiB of storage and 10 GiB of bandwidth a month on Free, and every version is stored whole. It can bill when a payment method is on file.
+- *Object storage* (R2, B2, S3): another account and usually a card; AWS needs approval (hard rule 4).
 
-**(c) Other free options considered.**
-- *Actions cache:* entries unused for 7 days are evicted. Not durable.
-- *Actions artifacts:* 500 MB of storage on Free and at most 90 days of retention. Not durable.
-- *Git LFS:* 10 GiB of storage and 10 GiB of bandwidth a month on Free. LFS keeps each version whole (16 MB raw a day, about 6 GB a year), so it would reach the cap in about 18 months, and above the cap it can bill if a payment method is on file.
-- *Object storage (Cloudflare R2, Backblaze B2, S3):* another account, usually a card on file, and AWS needs approval (hard rule 4). Not worth it for one file.
+**Where the workflows run:** in the private repo, so logs, failure issues and secrets stay private. A public repo's logs are public, and GitHub turns off its schedules after 60 days without activity. The logic is `.github/workflows/pipeline.yml` in this repo (`on: workflow_call` only). The private repo's three callers hold the cron lines and call it at `@main`.
 
-**Recommendation: (b).** It costs one `gh release upload` and one download per run, keeps the repo small, makes every database version an immutable dated backup, and lets old backups be removed without rewriting history. (a) is simpler today but runs into the 100 MB file limit.
-
-**Where the workflows run.** The scheduled workflows live in the **private** repo, so their logs, failure issues and secrets stay private. Their logic lives in this repo as a reusable workflow (`.github/workflows/pipeline.yml`, `on: workflow_call`), so it is versioned, reviewed and tested with the code. The private repo holds two short caller files with the cron schedules. Running in the public repo instead would make every run log public, and GitHub turns off a public repo's schedules after 60 days without activity.
-
-**Layout on the runner and the laptop:** `data/` *is* the checkout of the state repo. Its own `.gitignore` excludes `ufc.db`, `external/`, `cache/`, `features/`, `logs/` and `backups/`. Every command keeps its default paths.
+**Layout:** `data/` is the checkout of the state repo, on the runner and on the laptop. Its `.gitignore` excludes `ufc.db`, `backups/`, `external/`, `cache/`, `features/` and `logs/`. Every command keeps its default paths.
 
 ## 3. Integrity
 
-**One writer at a time.** Both caller workflows set `concurrency: {group: ufc-state, cancel-in-progress: false}`, so their runs queue instead of overlapping. GitHub keeps one running and at most one pending run per group: a third run that arrives while one is pending replaces it. That can drop a queued odds snapshot; it never runs two at once. The state push is fast-forward only, never forced. If anything else pushed in the meantime (for example the laptop), the push is rejected and the run fails without losing anything.
+**One writer at a time.** Every caller sets `concurrency: {group: ufc-state, cancel-in-progress: false}`. GitHub keeps one running and at most one pending run per group; a later arrival replaces the pending one. That can drop a queued odds snapshot but never runs two at once. State pushes are fast-forward only, never forced: if anything else pushed meanwhile, the push is rejected and the run fails without losing anything.
 
-**A dated backup before every write.** The pipeline script copies `ufc.db` to `data/backups/ufc-<UTC timestamp>.db` before the first step that writes it. In the cloud, the database the run starts from is also an immutable release asset, and the script checks its SHA-256 against `db.json` before using it. A mismatch stops the run.
+**A dated backup before every write.** `daily_pipeline.sh` copies `ufc.db` to `data/backups/ufc-<UTC time>.db` before the first step that writes it. In the cloud, the database the run starts from is also an immutable release asset, checked against both hashes in `db.json` by `state-load`. A mismatch stops the run.
 
-**The check before saving state** (`uv run python -m ufc.deploy state-check`, new). It compares the backup with the new database, and the state checkout with its last commit. Any failure means nothing is uploaded, committed or deployed:
+**The check** (`state-check`, and the first thing `state-save` does, so state cannot be saved without it) compares that backup with the new database, and the checkout with its last commit. One problem means nothing is uploaded, committed or deployed. The rules, as approved:
 
-1. **Schema:** `PRAGMA integrity_check` returns `ok`; every table and column of `src/ufc/db/schema.sql` is present, and none appeared or disappeared during the run.
-2. **Predictions:** every row in the backup is in the new database with every column identical. One exception, required by D53: `superseded_at` and `superseded_reason` may go from NULL to a value. They may never change once set.
-3. **Row counts:** no table loses rows, with these exemptions, each printed when it applies: `ingest_issues` and `source_files` (the report of the last load, replaced whole by design), `bout_round_stats` and `bout_fighter_stats` (replaced per bout when upstream corrects a bout), and `wikipedia_results` (re-read per event, D77). **This list needs your confirmation.**
-4. **Files** (the state checkout against its last commit): under `publish/archive/` and `odds/raw/`, files may be added but never changed, deleted or renamed. `models/` and `reports/` may not change at all in a scheduled run (`approved.json` is the user's). The only other files a run may change are `db.json` and `publish/public/`.
-5. **Deploy only from saved state:** if `data/` is a git checkout, `deploy pages` refuses to run while `publish/` has uncommitted changes. The site therefore never shows predictions or archive files that are not already in the state repo. Without this, a later deploy would drop public archive files that were never saved.
+1. **Schema:** `PRAGMA integrity_check` is `ok`, and the tables and columns equal those of `schema.sql`.
+2. **Predictions:** no row is deleted, and every column is identical, except that `superseded_at` and `superseded_reason` may go from NULL to a value, once. A value, once set, never changes.
+3. **The live pick:** for every bout whose event's live cut-off (D67) had passed when the run started (the backup's time), the prediction the live record scores, and whether the bout counts as cancelled, must be the same after the run. A supersede after the cut-off passes. A backdated supersede, or a backdated new prediction, that would change the pick fails. Tested both ways.
+4. **Row counts:** no table loses rows, except `ingest_issues`, `source_files` and `wikipedia_results`, which are replaced by design. `bout_round_stats` and `bout_fighter_stats` may be replaced per bout, but the run fails if either total drops by more than 1%, or if any bout that had rows in either has none.
+5. **Live outcomes:** every bout the live record had settled (`scored` or `no_result`) must keep its status and outcome. A change is allowed only through the disputed flow (D77): the bout is now `disputed`, or its ID is in `result_confirmations.csv`. Anything else fails, including a settled bout going back to `pending`.
+6. **Files:** under `publish/archive/` and `odds/raw/`, files may be added, never changed, deleted or renamed. `models/` and `reports/` may not change in a run (`approved.json` is the user's). Otherwise only `db.json` and `publish/public/` may change; anything else fails.
+7. **Deploy only from saved state:** when `data/` is a git checkout, `deploy pages` (except `--dry-run`) refuses while `publish/` has uncommitted changes, so the site never shows archive files the state repo does not hold.
 
-**Order of a daily run:** load state → backup → fetch → load → refresh → state-check → save (upload the database, commit, push) → deploy. Deploying last means a failed save can never leave the site ahead of the record. A failed deploy is fixed by the next run.
+**Order of a daily run:** state load → backup → fetch → load → refresh → state save (check, upload, commit, push) → deploy → prune.
+
+**Retention** (`state-prune`, after a successful deploy): never prune the backup `db.json` names, or the last backup taken at or before any event's live cut-off. Of the rest, keep the newest per UTC day for 30 days, per ISO week for a year, and per month after that. `archive/` is in git and never pruned. On the laptop, `state-prune --local` applies the same rule to `data/backups/`.
 
 ## 4. Secrets and auth
 
 | Credential | Where | Scope | Used by |
 |---|---|---|---|
-| `GITHUB_TOKEN` (automatic) | private repo, `permissions: contents: write, issues: write` | that repo only, expires when the job ends | reading and writing the state repo and its releases, the failure issue, and `ingest fetch`'s one `api.github.com` call |
-| `PAGES_DEPLOY_KEY` (secret) | a **new** deploy key with write access on the public repo; its private half is a secret in the private repo | the public repo only | the push of `gh-pages`, through `GIT_SSH_COMMAND`, given only to the deploy step |
-| `ODDS_API_KEY` (secret) | private repo | The Odds API | the odds snapshot step, and the deploy step's "key not in any file" check |
+| `GITHUB_TOKEN` (automatic) | private repo; `permissions: contents: write, issues: write` | that repo only; expires with the job | state checkout and push, release assets, the failure issue, and `ingest fetch`'s one `api.github.com` call |
+| `PAGES_DEPLOY_KEY` (secret) | a new deploy key with write access on the public repo | the public repo only | the `gh-pages` push. The workflow writes it to a 0600 file in the runner's temp directory and unsets the variable. The script passes it only to the deploy step, through `GIT_SSH_COMMAND` |
+| `ODDS_API_KEY` (secret) | private repo | The Odds API | the odds snapshot step, and the deploy's "key not in any file" check |
 
-- No personal access token is needed. A fine-grained PAT would also work, but it is tied to your account, expires and must be rotated, and has no narrower scope than a deploy key.
-- The deploy key can push any branch, not just `gh-pages`. Add a ruleset on the public repo's `main` that requires pull requests (rulesets are free on public repos, and deploy keys cannot bypass them). The laptop's `~/.ssh/ufc_deploy` stays separate, so revoking one key never breaks the other.
-- The code repo is checked out with `persist-credentials: false`. Secrets go to individual steps as `env`, never to the whole job. GitHub masks secret values in logs. The odds code already never prints the key (`redact`). The failure-issue text is passed through the same redaction, because masking applies to logs only, not to text we post.
-- `ingest fetch` makes its one `api.github.com` call with `GITHUB_TOKEN` when the variable is set (a one-line change). Unauthenticated calls from shared runner IPs hit the 60-requests-an-hour limit.
-- `UFC_WIKI_CONTACT` is not set in the cloud, so the default (the repo URL) applies.
+- No personal access token is used. The laptop's `~/.ssh/ufc_deploy` stays a separate key, so revoking one never breaks the other.
+- A deploy key can push any branch, so `main` gets a ruleset (section 10).
+- GitHub's SSH host keys come from `gh api meta` over HTTPS, not from trust on first use. The code checkout uses `persist-credentials: false`.
+- Secrets are masked in logs by GitHub. The failure issue's text passes through `ufc.deploy redact`, which masks `ODDS_API_KEY`, `GH_TOKEN` and `GITHUB_TOKEN`, because GitHub masks logs only, not text we post.
 
 ## 5. Schedules and free-tier math
 
@@ -98,76 +101,109 @@ The state can never go in the public repo (raw odds prices cannot be published u
 | daily | `17 19 * * *` | upstream commits land around 18:00 UTC; minute 17 avoids GitHub's busy top of the hour |
 | odds | `41 0,6,12,18 * * *` | every 6 hours; the 18:41 run ends before the 19:17 daily |
 
-GitHub cron is best effort: runs can start late, and under heavy load some are skipped. A skipped odds run near a card can leave a bout without a closing line (`stale_snapshot`, D72). Both workflows also allow a manual run (`workflow_dispatch`).
+Scheduled runs happen only while the private repo's variable `PIPELINE_LIVE` is `true`. That variable is the on/off switch. Manual runs (`workflow_dispatch`) default to dry runs. GitHub cron is best effort: runs can start late or be skipped under load. A skipped odds run near a card can leave a bout without a closing line (`stale_snapshot`, D72).
 
-**Actions (GitHub docs).** GitHub Free includes $12 of compute a month for private repos. A standard Linux runner costs $0.006 a minute on x64 and $0.005 on arm64, and each job is rounded up to the whole minute. That is 2,000 x64 minutes or 2,400 arm64 minutes.
+**Actions:** GitHub Free includes $12 of compute a month for private repos. A standard Linux runner costs $0.005 a minute on arm64 and $0.006 on x64, and each job is rounded up to the whole minute. Estimates, to be replaced by measured times after the first runs:
 
-| Job | Estimated billed minutes | Runs a month | Minutes a month |
+| Job | Billed minutes (estimate) | Runs a month | Minutes a month |
 |---|---|---|---|
-| daily: setup (checkouts, `uv sync --locked` with cache, Node and `npm ci`, gitleaks), fetch, load (1.6 s locally), refresh (about 2 min locally, from `refresh_log`), check, save, build and deploy | 8 | 31 | 248 |
-| odds: checkout, `uv sync`, one snapshot, save | 2 | 124 | 248 |
-| **Total** | | | **about 500 (about $2.50 of the $12), estimate** |
+| daily: checkouts, `uv sync --locked`, Node and `npm ci`, gitleaks build, fetch, load (1.6 s locally), refresh (about 2 min locally), save, build and deploy, prune | 8 | 31 | 248 |
+| odds: checkouts, `uv sync`, one snapshot, save | 2 | 124 | 248 |
+| **Total** | | | **about 500 (about $2.50 of the $12)** |
 
-Even at three times the estimate, it stays under the allowance. The first real runs replace these estimates with measured times.
-
-**Odds credits.** The Starter plan has 500 credits a month, reset on the 1st. A snapshot costs 2 (`us,eu`, h2h; the log shows "last call cost 2"). So 4 a day × 2 × 31 = **248 credits a month at most**, leaving about 250 for manual snapshots. The existing refusal below 50 remaining stays. Dry runs never call the API.
+**Odds credits:** 500 a month on the Starter plan, reset on the 1st. A snapshot costs 2 (`us,eu`, h2h; the log shows "last call cost 2"), so 4 a day × 2 × 31 = 248 at most. The refusal below 50 remaining stays. Dry runs never call the API.
 
 ## 6. Portability
 
-The current docs list a standard **arm64** runner, `ubuntu-24.04-arm`, for private repos on the included allowance. The plan uses it, so the runner has the same architecture as the laptop. It is still a different CPU, so the check below runs anyway. If the label is refused, the fallback is `ubuntu-24.04` (x86_64), and the same check decides.
+The runner is `ubuntu-24.04-arm`, the laptop's architecture. The current GitHub docs list it for private repos on the included allowance; no changelog announcement confirms it yet. If the label is refused, the private repo's variable `UFC_RUNNER=ubuntu-24.04` switches to x86_64. Either way, the gate below must pass on the runner actually used before going live.
 
-What must match, and why it matters: a prediction's `inputs_sha256` hashes the model inputs at full float precision (`predict.py`). If any input differs in its last bit on the runner, the first cloud refresh supersedes **every** current prediction with "inputs changed". The numbers would hardly move, but the record would be churned and the archive would fill with new snapshots.
+`inputs_sha256` hashes the model inputs at full float precision, so a last-bit difference on the runner would supersede every current prediction on the first cloud refresh. **`uv run python -m ufc.predict verify`** (read-only) checks every current prediction of a scheduled event made by the approved model:
+1. **Inputs:** rebuilt from the database at the event date, they must give exactly the stored `inputs_sha256` (with the stored limited-data reasons).
+2. **Probability:** the stored inputs scored by the approved model must be within **1e-9** of the stored probability.
 
-**The check** (`uv run python -m ufc.predict verify`, new, read-only like `show`, D60). For every current prediction of a scheduled event:
-1. **Inputs:** rebuild the model inputs from the database at the event date and compare them with the stored `model_inputs`. They must be **bit-identical**: the digest, computed with the stored limited-data reasons, must equal `inputs_sha256`.
-2. **Probability:** score the stored inputs with the approved model. |p − stored p| ≤ **1e-9**. The site shows one decimal of a percent, but agreement this tight is expected from the same library versions (pinned by `uv.lock`, installed with `--locked`) and shows that nothing else differs.
-3. It reports the counts and the largest difference, and exits non-zero on any failure.
-
-**When:** first on the laptop against the migrated state (it must pass 100%, which proves the check itself is sound), then on the runner through a manual `verify` workflow before the first scheduled run, and again whenever the runner image, `uv.lock` or the approved model changes. It is valid only while the database matches the one the predictions were made from, which is why it runs right after migration. **If the inputs check fails, do not cut over.** The options then (round the inputs before hashing, accept a one-time supersede wave, or stay local) would be a separate decision.
+It exits non-zero on any failure, or when it has nothing to check. Run on the laptop on 2026-12-15: 45 of 45 predictions bit-identical, largest probability difference 0, PASS. It is valid only while the database is the one those predictions were made from, so it runs right after migration (section 10, step 7). **If it fails on the runner: stop and report. Do not change the input hash or re-predict to work around it.**
 
 ## 7. Failure visibility
 
-- **Email:** GitHub emails the person who last edited a scheduled workflow's cron when its run fails. Check Settings → Notifications → Actions → "Only notify for failed workflows" with email on.
-- **Issue:** a final step with `if: failure()` opens one issue in the private repo, labeled `pipeline-failure`, or comments on it if it is already open. It holds the workflow, the failed step, the exit code, the UTC time, the run link, and the last 20 lines of that step's output after redaction (the existing `LAST_FAILURE.txt` content). The next fully successful run comments and closes it.
-- **A failed refresh never deploys,** by three independent layers:
-  1. The pipeline script stops at the first non-zero step, as `daily_pipeline.sh` does now.
-  2. `predict refresh` exits non-zero when it prints `STOPPED`. Today that path exits 0, and the script greps for it. Fixing the cause in `ufc.predict.__main__` also protects the laptop.
-  3. Deploy runs only after the state check and the save succeed (section 3), and refuses unsaved `publish/` files.
-- **Tests (phase 2):** the state check is tested on synthetic databases: an edited prediction, a deleted prediction, a superseded one (allowed), a row-count drop, a changed archive file, and a schema change. The pipeline script is run with stub `uv`, `gh` and `git` commands on `PATH` that fail at each step in turn, or print `STOPPED`, and the test asserts that deploy was never invoked and nothing was saved.
-- **Dry run:** `workflow_dispatch` with `dry_run: true` (the default for manual runs) does everything on the runner's copy: fetch, load, refresh, state-check, then `deploy pages --dry-run`. It takes no odds snapshot, uploads nothing, pushes nothing and opens no issue.
+- **Email:** GitHub emails the person who last edited a scheduled workflow when its run fails (see section 10 for the setting).
+- **Issue:** on failure (not in dry runs, not for `verify`), one open issue per task, labeled `pipeline-failure-daily` or `pipeline-failure-odds`, gets a comment (or is opened). It holds the task, the time, the run link, and `data/logs/LAST_FAILURE.txt` (the failed step and its last 20 lines), redacted. The task's next full success closes it.
+- **A failed refresh never deploys:**
+  1. `daily_pipeline.sh` stops at the first non-zero step; prune and deploy come after the save.
+  2. A refresh that stops (`STOPPED`) exits 1: `RefreshResult.ok` is false. The old script also grepped for `STOPPED`; D81 said that path exited 0, but it does not, and a test now pins the exit code, so the grep was removed.
+  3. Deploy runs only after `state-save`, which runs the check first, and it refuses unsaved `publish/` files.
+- **Tests:** the check on synthetic databases and git checkouts (`test_deploy_state.py`). The script run with a stub `uv` that fails at each step in turn: no deploy, no prune, a `LAST_FAILURE.txt` (`test_daily_pipeline.py`). The workflow properties: one queue, no `continue-on-error`, the daily job going through the script (`test_workflows.py`).
+- **Dry run:** `dry_run: true` (the default for manual runs) does fetch, load, refresh, `state-check` and `deploy pages --dry-run` on the runner's copy. It takes no odds snapshot, uploads, pushes and prunes nothing, and opens no issue.
 
-**One pipeline script for both hosts:** `scripts/daily_pipeline.sh` gains the backup, state-check and save steps (save only when `UFC_STATE_SAVE=1`), honors `DRY_RUN=1`, and shows the Windows toast only where `powershell.exe` exists. The cloud and the laptop then run the same steps in the same order.
+## 8. The laptop afterwards, and rollback
 
-## 8. Migration
+- **Look at the state:** `uv run python -m ufc.deploy state-pull` (fast-forward `git pull` of `data/`, then the database `db.json` names; a different local `ufc.db` is moved to `data/backups/`, never overwritten). Then every read-only command works: `show`, `matchup`, `verify`, `odds match`, `odds explore`, `npm run dev`.
+- **Overrides and result confirmations** live in the code repo: push them to `main`, and the next cloud run uses them.
+- **Approve a model or add a refit:** `state-pull`, change `models/`, then `git -C data add models && git -C data commit -m "..." && git -C data push`, while no run is active (Actions tab). If the push is rejected because a run pushed first: `git -C data pull --rebase`, then push again.
+- **Never run refresh, odds snapshot or deploy on the laptop while `PIPELINE_LIVE` is `true`.**
 
-1. **Pause the laptop:** disable both Windows tasks ("UFC daily pipeline" and the odds snapshot). Make sure no run is active (`data/logs/ufc.lock` is free).
-2. **Back up locally:** `sqlite3 data/ufc.db ".backup ..."` and a tarball of `data/`, both outside the repo. Keep them until the cloud has run cleanly for 30 days.
-3. **Create the private repo** (empty), then turn `data/` into its checkout: `git -C data init -b main`, add the state `.gitignore`, then one save run of the script with `--initial`. It creates the month's release, uploads the database, writes `db.json`, commits and pushes. Everything is uploaded once, from the laptop.
-4. **Credentials:** create the new deploy key, add `PAGES_DEPLOY_KEY` and `ODDS_API_KEY` as secrets, add the ruleset on the public `main`, and check the billing budget (section 9).
-5. **Callers:** commit the two caller workflows to the private repo with `workflow_dispatch` only, no cron yet.
-6. **Verify:** `ufc.predict verify` on the laptop (100%), then the `verify` workflow on the runner.
-7. **Dry runs:** dispatch daily and odds with `dry_run: true` and read the logs.
-8. **Go live:** add the cron lines. Watch the first scheduled daily and odds runs. Revoke the laptop's deploy key after two weeks of clean runs (it is recreated if you roll back).
-
-**The laptop afterwards:** `scripts/state_pull.sh` (`git -C data pull --ff-only`, then download the database that `db.json` names; any local `ufc.db` is moved to `data/backups/` first, never overwritten). After that, every read-only command works: `show`, `matchup`, `odds match`, `odds explore`, `npm run dev`. Overrides and result confirmations live in the code repo: push them to `main`, and the next cloud run uses them. To approve a model or add a refit: pull, change `models/`, commit and push to the state repo while no run is active. A race makes that run fail safely (fast-forward only). Never run refresh, odds snapshot or deploy locally while the cloud schedule is on.
-
-**Rollback to local:** disable both workflows in the private repo (Actions → workflow → Disable), run `scripts/state_pull.sh`, recreate the laptop deploy key if it was revoked, and re-enable the Windows tasks. To return to the cloud later, run the save step once from the laptop (it needs your own push access to the private repo), disable the tasks, then enable the workflows.
+**Rollback to local:** set `PIPELINE_LIVE` to `false`; run `uv run python -m ufc.deploy state-pull`; recreate the laptop deploy key if it was revoked (`docs/SCHEDULING.md`); change the Windows task's arguments to `-d Ubuntu -e env UFC_STATE=1 bash /home/rusteen/ufc-fight-predictor/scripts/daily_pipeline.sh` and enable it, and enable the odds snapshot task. With `UFC_STATE=1` the laptop saves to the state repo after each run (it needs `gh auth login` and `gh auth setup-git`), so the cloud can take over again later. **Back to the cloud:** disable both Windows tasks, make sure `git -C data status` is clean, then set `PIPELINE_LIVE` to `true`.
 
 ## 9. Costs and risks
 
 **What could ever bill you:**
-- *GitHub Actions:* with **no payment method** on file, usage is blocked once the $12 is used up. Nothing is billed; runs simply stop until the 1st. **If a payment method is on file**, check Settings → Billing → Budgets: Actions needs a $0 budget with "stop usage" on. Only standard runners are used; larger runners are not available on Free.
-- *Git LFS:* not used.
-- *Releases and repo storage:* no charge on GitHub's current docs.
-- *The Odds API:* the free Starter plan has no card attached, so it cannot bill. Upgrading the plan is the only way it could.
-- *AWS:* nothing is used.
+- *GitHub Actions:* with no payment method on file, usage is blocked once the included $12 is used up; nothing is billed. With one on file, the $0 budget in section 10 is what stops it. Only standard runners are used.
+- *Git LFS:* not used. *Releases and repo storage:* no charge in GitHub's current docs.
+- *The Odds API:* the free Starter plan has no card attached; only upgrading the plan could bill.
+- *AWS:* nothing.
 
 **Risks:**
 - Cron is best effort: late or skipped runs, mostly a problem for odds snapshots near a card.
-- `ubuntu-24.04-arm` for private repos is not confirmed by a changelog, only by the docs' runner table. The x86_64 fallback depends on the verify check.
-- Wikipedia or GitHub can refuse requests from shared cloud IPs. A refresh then fails: nothing is saved or deployed, and an issue is opened.
-- Pushes to the public `main` change the production pipeline at the next run, because callers use `@main`, as the laptop uses its working tree today.
-- The deploy key, if leaked, can push to the public repo. It is revocable, and the `main` ruleset limits it to other branches.
-- Anyone who controls your GitHub account controls the code, the state and the site. Use two-factor authentication.
-- Backup assets accumulate (about 2 to 9 GB a year, estimate) until pruned by hand.
-- Raw odds now sit in a private GitHub repo rather than on the laptop. That is storage, not publication. The deploy's safety check still keeps them off the site.
+- `ubuntu-24.04-arm` for private repos is documented but not announced; the fallback depends on `verify` passing on x86_64.
+- Wikipedia or GitHub may refuse requests from shared cloud IPs. A refresh then fails, nothing is saved or deployed, and an issue is opened.
+- Callers use `@main`: a push to the public `main` changes the production pipeline at the next run.
+- A leaked deploy key can push to the public repo (revocable; the ruleset keeps it off `main`).
+- Whoever controls your GitHub account controls the code, the state and the site: use two-factor authentication.
+- Backup assets: retention keeps about 30 daily, 48 weekly and then one monthly copy, roughly 100 files of 5 to 25 MB once the rule settles (estimate).
+- Raw odds sit in a private GitHub repo rather than on the laptop. That is storage, not publication; the deploy's safety check still keeps them off the site.
+
+## 10. Setup by hand, in order
+
+Nothing below has been done; each step is yours. `OWNER` is your GitHub user name. The private repo is called `ufc-state` here; another name works if every command uses it.
+
+1. **Billing.**
+   - Payment method: open https://github.com/settings/billing (avatar → Settings → **Billing and licensing**) and look at **Payment information**. If no card or PayPal account is listed, GitHub cannot bill you, and Actions stops when the included $12 is used up.
+   - Budget, either way: on the same page open **Budgets and alerts** → **New budget**. Budget type: **Product-level budget**; product: **Actions**; scope: your account; amount: **0**. If **Stop usage when budget limit is reached** is shown, tick it (GitHub's docs say user-level budgets always stop at the limit). Click **Create budget**.
+   - Under **Budgets and alerts**, also turn on **Included usage alerts** (email at 90% and 100% of the included amount).
+   - GitHub's docs do not say whether 0 is accepted or how a $0 budget interacts with the included $12. If the form refuses 0, or runs are blocked before the $12 is used, tell me before going further.
+2. **Notifications:** https://github.com/settings/notifications → **System** → **Actions**: email on, **Only notify for failed workflows**.
+3. **Review and push this branch** to the public repo's `main`. The callers run `pipeline.yml@main`, so it must be there first.
+4. **Pause the laptop:** Task Scheduler → right-click **UFC daily pipeline** → **Disable**; the same for the odds snapshot task. Then check that no run holds the lock: `flock -n data/logs/ufc.lock true && echo free`.
+5. **Back up `data/` outside the repo** and keep it for 30 days after go-live: `tar czf ~/ufc-data-premigration.tgz -C ~/ufc-fight-predictor data`
+6. **Create the private repo and upload the state once** (from `~/ufc-fight-predictor`):
+   ```bash
+   gh repo create ufc-state --private --description "UFC predictor pipeline state (private)"
+   cd data
+   cp ../scripts/state_repo/gitignore .gitignore
+   mkdir -p .github/workflows && cp ../scripts/state_repo/workflows/*.yml .github/workflows/
+   git init -b main
+   git add -A
+   git status --short | cut -c4- | cut -d/ -f1 | sort -u   # expect: .github .gitignore models odds publish reports
+   git commit -m "Initial state from the laptop"
+   gh auth setup-git
+   git remote add origin https://github.com/OWNER/ufc-state.git
+   git push -u origin main    # if refused for the workflow files: gh auth refresh -s workflow, then push again
+   cd ..
+   uv run python -m ufc.deploy state-save   # uploads ufc.db to release db-YYYY-MM, commits db.json
+   cat data/db.json
+   ```
+7. **Verify locally, right away** (before any run touches the database): `uv run python -m ufc.predict verify` must print `PASS`.
+8. **Credentials on GitHub:**
+   - New deploy key for the cloud: `ssh-keygen -t ed25519 -N "" -C "ufc cloud gh-pages" -f ~/ufc_cloud_deploy`. Public repo → **Settings** → **Deploy keys** → **Add deploy key**: title `cloud pipeline (gh-pages)`, paste `~/ufc_cloud_deploy.pub`, tick **Allow write access**.
+   - Secrets in the private repo, without printing them:
+     ```bash
+     gh secret set PAGES_DEPLOY_KEY -R OWNER/ufc-state < ~/ufc_cloud_deploy
+     grep '^ODDS_API_KEY=' .env | cut -d= -f2- | gh secret set ODDS_API_KEY -R OWNER/ufc-state
+     shred -u ~/ufc_cloud_deploy ~/ufc_cloud_deploy.pub   # GitHub holds the only copy now
+     ```
+   - Variable: `gh variable set PIPELINE_LIVE -R OWNER/ufc-state --body false`
+   - Ruleset on the public repo: **Settings** → **Rules** → **Rulesets** → **New ruleset** → **New branch ruleset**. Name `protect main`, enforcement **Active**, target **Include default branch**, rules **Restrict deletions**, **Block force pushes**, **Require a pull request before merging** (0 approvals). Under **Bypass list** add **Repository admin**, so your own pushes to `main` still work. Do not add deploy keys to the bypass list.
+   - Private repo → **Settings** → **Actions** → **General**: Actions permissions **Allow all actions and reusable workflows** (the default).
+9. **Verify on the runner:** private repo → **Actions** → **verify** → **Run workflow**. The log shows `aarch64` and must end with `PASS`. If the job stays "Waiting for a runner" for more than 10 minutes, cancel it, run `gh variable set UFC_RUNNER -R OWNER/ufc-state --body ubuntu-24.04`, and run it again (it then shows `x86_64`). **If it prints FAIL, stop here and tell me.**
+10. **Dry runs:** **Actions** → **daily** → **Run workflow** with **dry_run** ticked. The log should show fetch, load, refresh, `state check passed`, and the deploy's "files passed every check". Then the same for **odds** (it reports that no snapshot was taken).
+11. **Go live:** **Actions** → **daily** → **Run workflow** with **dry_run** unticked, and watch it. Check: a new commit in `ufc-state`, a new asset in its release, the site updated after about ten minutes, no open issue. Then `gh variable set PIPELINE_LIVE -R OWNER/ufc-state --body true`. The next odds run is at the next :41 of 00, 06, 12 or 18 UTC.
+12. **After two weeks of clean runs:** delete the laptop's deploy key (public repo → **Settings** → **Deploy keys**) and `~/.ssh/ufc_deploy`. A rollback recreates it (`docs/SCHEDULING.md`). Keep the Windows tasks disabled.

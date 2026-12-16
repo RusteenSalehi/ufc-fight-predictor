@@ -40,17 +40,21 @@ src/ufc/
               staleness, attribute backfill, predictions, card checks, CLI (M5)
   publish/    artifact schemas, bout pages, upcoming and performance JSON, the
               validation gate, the prediction archive, live scoring (M6)
-  deploy/     GitHub Pages deploy: build, assemble, safety check, push gh-pages (D80)
+  deploy/     GitHub Pages deploy: build, assemble, safety check, push gh-pages (D80);
+              the state repo's check, save, load and retention (D82)
   odds/       forward odds capture from The Odds API (raw snapshots), matching to our bouts,
               the closing line and the pre-registered betting record (D62, D72, D73)
   analyst/    AI analyst backend (later)
-scripts/      one-off and operational scripts (fixture generator, reports)
+scripts/      one-off and operational scripts (fixture generator, reports, the daily
+              pipeline); state_repo/ holds the private state repo's .gitignore and callers
+.github/      workflows/pipeline.yml: the reusable cloud pipeline (D82)
 tests/        pytest; synthetic dataset fixtures in tests/fixtures/greco/, saved
               Wikipedia API responses in tests/fixtures/wikipedia/
 web/          static frontend (M7): React + TypeScript + Vite, Tailwind, React Router, Recharts,
               Vitest; schema/ holds the exported JSON Schema, src/types/ the generated types
 infra/        AWS CDK app in Python (later)
-data/         gitignored: external/greco snapshot, ufc.db, features/, model artifacts
+data/         gitignored here; the checkout of the private state repo (D82). Also holds the
+              local-only external/greco snapshot, ufc.db, features/, backups/
 ```
 
 Do not create `infra/` or `analyst/` until the roadmap reaches them.
@@ -84,7 +88,10 @@ Do not create `infra/` or `analyst/` until the roadmap reaches them.
 - Routing must keep working as a static site (D71): new routes are client-side paths without file extensions.
 - `uv run python -m ufc.deploy pages` publishes the site to GitHub Pages (D80): it builds with base `/ufc-fight-predictor/`, assembles the build, `data/publish/public/` and `data/publish/archive/predictions/` in a worktree of the orphan `gh-pages` branch, runs the safety check, then commits and pushes `gh-pages` only. `--dry-run` assembles and checks without committing. Run it only when the user asks; never push `main`. A new parameterless route also goes in `STATIC_ROUTES` (`src/ufc/deploy/pages.py`).
 
-- `scripts/daily_pipeline.sh` runs fetch, load, refresh and deploy in order, stops at the first failure (a refresh that prints STOPPED counts), logs to `data/logs/pipeline.log`, writes `data/logs/LAST_FAILURE.txt` on failure and shows a Windows toast. It shares `data/logs/ufc.lock` with `scripts/scheduled_snapshot.sh`. It is run by Windows Task Scheduler; setup and the deploy-key push auth are in `docs/SCHEDULING.md` (D81). Never change auth to use the main SSH key, and never store credentials in the repo.
+- `scripts/daily_pipeline.sh` runs state load (with `UFC_STATE=1`), a dated backup of `ufc.db`, fetch, load, refresh, `state-save` (or `state-check`), deploy and backup pruning in order, and stops at the first failure (a refresh that prints STOPPED exits 1). `DRY_RUN=1` saves, pushes and prunes nothing. It logs to `data/logs/pipeline.log`, writes `data/logs/LAST_FAILURE.txt` on failure, and shows a Windows toast on the laptop. It shares `data/logs/ufc.lock` with `scripts/scheduled_snapshot.sh`.
+- **The pipeline runs on GitHub Actions (D82, `docs/CLOUD_PIPELINE.md`).** `.github/workflows/pipeline.yml` is reusable only; the private state repo's callers (`scripts/state_repo/workflows/`) schedule it while its variable `PIPELINE_LIVE` is `true`. `data/` is the checkout of that private repo, and the database is a release asset named by `data/db.json`. While the cloud schedule is live, never run refresh, odds snapshot or deploy on the laptop; `uv run python -m ufc.deploy state-pull` fetches the state to look at it. The Windows tasks (D81, `docs/SCHEDULING.md`) are the rollback. Never change auth to use the main SSH key, and never store credentials in the repo.
+- `uv run python -m ufc.deploy state-check` is the integrity check before any state is saved; `state-save` runs it first. Never weaken its rules to get a run through: a failure means the live record would change, so stop and report it. `state-prune` deletes backups only by the D82 retention rule.
+- `uv run python -m ufc.predict verify` is read-only: it checks that this machine reproduces the current predictions' input hashes exactly. It is the portability gate before going live on a runner. If it fails, stop and report; never change the input hash or re-predict to get around it.
 
 Use American English spelling everywhere.
 

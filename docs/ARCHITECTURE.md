@@ -252,10 +252,26 @@ The build is static files; the routes above exist only in the browser (D71). The
 3. **Caching.** `/assets/*` file names carry content hashes: cache for a year, `immutable`. `/index.html`: `no-cache` (revalidate every time), so a deploy is visible at once. `/data/*.json`: a short TTL (a few minutes) or an invalidation of `/data/*` after each publish, since the refresh rewrites them in place; `Content-Type: application/json`.
 4. **Order of uploads.** Data and site deploy independently. For data, keep the gate's order (D66): bout pages before `upcoming.json`, so a link on the home page never points at a missing page. For the site, upload `assets/` before `index.html`.
 
+## Scheduled pipeline (D81, D82)
+
+`scripts/daily_pipeline.sh` is the one pipeline: [state load] → backup → `ingest fetch` → `ingest load` → `predict refresh` → `state-save` (or `state-check`) → `deploy pages` → `state-prune`, stopping at the first failing step. It runs on GitHub Actions in the private state repo (D82, `docs/CLOUD_PIPELINE.md`): `.github/workflows/pipeline.yml` here is a reusable workflow, called at `@main` by three callers there (`scripts/state_repo/workflows/`): daily at 19:17 UTC, odds every 6 hours at minute 41, and a manual `verify`. Scheduled runs happen only while the state repo's variable `PIPELINE_LIVE` is `true`. The laptop's Windows tasks (D81, `docs/SCHEDULING.md`) are the rollback.
+
+| Piece | What it does |
+|---|---|
+| `data/` | the checkout of the private state repo: `models/`, `reports/`, `odds/raw/`, `publish/`, `db.json`; its `.gitignore` is `scripts/state_repo/gitignore` |
+| `db.json` | the current database: a gzipped release asset `ufc-<UTC time>.db.gz` in release `db-YYYY-MM`, with the SHA-256 of both forms |
+| `ufc.deploy state-load` / `state-pull` | download that asset, hash-checked; `state-pull` first does a fast-forward `git pull` |
+| `ufc.deploy state-check` | the integrity check (D82): schema, immutable predictions, frozen live picks after the cut-off, row counts, stats, settled outcomes, append-only archive and odds, untouched models and reports |
+| `ufc.deploy state-save` | the check, then upload the database if it changed, commit, push (fast-forward only) |
+| `ufc.deploy state-prune` | retention: never the current backup or the last one before a live cut-off; daily for 30 days, weekly for a year, monthly after |
+| `ufc.predict verify` | read-only portability gate: current predictions' inputs reproduced bit for bit, probabilities within 1e-9 |
+
+Every caller shares the concurrency group `ufc-state`, so one job touches the state at a time. When `data/` is a checkout, `deploy pages` refuses `publish/` changes that are not committed there.
+
 ## Storage choices
 
 - SQLite: a few thousand bouts, written by one batch job at a time. No server, no monthly cost.
-- In production, `ufc.db` lives in S3. The refresh job downloads it, updates it, and uploads it. Lambda reserved concurrency of 1 prevents two writers.
+- `ufc.db` lives as release assets in the private state repo (D82). Each run downloads the one `db.json` names, checks its hashes, and uploads a new asset if it changed; the concurrency group prevents two writers.
 - No managed relational database: it would cost money every month to hold a few megabytes.
 
 ## AWS (V1, deployed later with approval)

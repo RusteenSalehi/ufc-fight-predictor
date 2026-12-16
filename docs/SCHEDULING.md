@@ -1,6 +1,8 @@
-# Scheduling the daily pipeline (D81)
+# Scheduling the daily pipeline on the laptop (D81)
 
-`scripts/daily_pipeline.sh` runs `ingest fetch`, `ingest load`, `predict refresh`, `deploy pages`, stopping at the first failure. Log: `data/logs/pipeline.log`. On failure: `data/logs/LAST_FAILURE.txt` (step and last 20 lines) plus a Windows toast; the file is deleted after a fully successful run. `scripts/scheduled_snapshot.sh` shares the lock `data/logs/ufc.lock`, so the two wait for each other (up to 30 minutes).
+**The pipeline now runs on GitHub Actions (D82, `docs/CLOUD_PIPELINE.md`).** This page is the rollback: use it only after setting the state repo's `PIPELINE_LIVE` to `false`. Once `data/` is the state repo's checkout, run the task with `UFC_STATE=1` (Arguments `-d Ubuntu -e env UFC_STATE=1 bash /home/rusteen/ufc-fight-predictor/scripts/daily_pipeline.sh`), so each run saves to the state repo.
+
+`scripts/daily_pipeline.sh` backs up `ufc.db` to `data/backups/`, runs `ingest fetch`, `ingest load`, `predict refresh`, the state check (or save), `deploy pages`, then prunes old backups by the D82 rule, stopping at the first failure. Log: `data/logs/pipeline.log`. On failure: `data/logs/LAST_FAILURE.txt` (step and last 20 lines) plus a Windows toast; the file is deleted after a fully successful run. `scripts/scheduled_snapshot.sh` shares the lock `data/logs/ufc.lock`, so the two wait for each other (up to 30 minutes).
 
 ## Git auth for the unattended push
 
