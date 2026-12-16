@@ -77,6 +77,8 @@ The state can never go in the public repo (raw odds prices cannot be published u
 6. **Files:** under `publish/archive/` and `odds/raw/`, files may be added, never changed, deleted or renamed. `models/` and `reports/` may not change in a run (`approved.json` is the user's). Otherwise only `db.json` and `publish/public/` may change; anything else fails.
 7. **Deploy only from saved state:** when `data/` is a git checkout, `deploy pages` (except `--dry-run`) refuses while `publish/` has uncommitted changes, so the site never shows archive files the state repo does not hold.
 
+**Report directories need a deliberate promote step.** Rule 6 means a new or changed directory under `reports/` (for example `reports/debut/`, written by `ufc.models.debut`, D83) is refused by the check. Such files stay local on the laptop until a person decides to promote them: commit them to the state repo by hand, outside a pipeline run, then let runs start from that commit. No code does this, and the check is not relaxed for it.
+
 **Order of a daily run:** state load → backup → fetch → load → refresh → state save (check, upload, commit, push) → deploy → prune.
 
 **Retention** (`state-prune`, after a successful deploy): never prune the backup `db.json` names, or the last backup taken at or before any event's live cut-off. Of the rest, keep the newest per UTC day for 30 days, per ISO week for a year, and per month after that. `archive/` is in git and never pruned. On the laptop, `state-prune --local` applies the same rule to `data/backups/`.
