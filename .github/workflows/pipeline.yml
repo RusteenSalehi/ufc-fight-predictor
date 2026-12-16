@@ -1,0 +1,186 @@
+# The cloud pipeline (DECISIONS D82, docs/CLOUD_PIPELINE.md). Reusable only: it runs when
+# a workflow in the private state repo calls it, with that repo's token, secrets, logs and
+# billing. Nothing here runs in this public repo.
+name: pipeline
+
+on:
+  workflow_call:
+    inputs:
+      task:
+        description: daily, odds or verify
+        type: string
+        required: true
+      dry_run:
+        description: save nothing, push nothing, spend no odds credits, open no issue
+        type: boolean
+        default: true
+      runner:
+        type: string
+        default: ubuntu-24.04-arm
+      code_repo:
+        type: string
+        default: RusteenSalehi/ufc-fight-predictor
+      code_ref:
+        type: string
+        default: main
+    secrets:
+      ODDS_API_KEY:
+        required: false
+      PAGES_DEPLOY_KEY:
+        required: false
+
+permissions:
+  contents: write  # the state repo and its releases
+  issues: write    # the failure issue
+
+jobs:
+  run:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 90
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.code_repo }}
+          ref: ${{ inputs.code_ref }}
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Check out the state into data/
+        uses: actions/checkout@v4
+        with:
+          path: data
+          fetch-depth: 1
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install Python dependencies
+        run: uv sync --locked
+
+      - name: Set up Node
+        if: inputs.task == 'daily'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install web dependencies
+        if: inputs.task == 'daily'
+        run: npm ci
+        working-directory: web
+
+      - name: Set up Go (for gitleaks)
+        if: inputs.task == 'daily'
+        uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+
+      - name: Install gitleaks (the version .pre-commit-config.yaml pins)
+        if: inputs.task == 'daily'
+        run: |
+          rev=$(sed -n '/gitleaks\/gitleaks/{n;s/.*rev: *//p}' .pre-commit-config.yaml)
+          go install "github.com/zricethezav/gitleaks/v8@${rev}"
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Configure git for the state repo and the gh-pages push
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git -C data config user.name "github-actions[bot]"
+          git -C data config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote set-url --push origin "git@github.com:${{ inputs.code_repo }}.git"
+          # GitHub's SSH host keys over authenticated HTTPS, not trust on first use.
+          mkdir -p ~/.ssh
+          gh api meta --jq '.ssh_keys[] | "github.com " + .' > ~/.ssh/known_hosts
+
+      - name: Daily pipeline
+        if: inputs.task == 'daily'
+        env:
+          UFC_STATE: "1"
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          PAGES_DEPLOY_KEY: ${{ secrets.PAGES_DEPLOY_KEY }}
+        run: |
+          if [ -n "$PAGES_DEPLOY_KEY" ]; then
+            export UFC_DEPLOY_KEY="$RUNNER_TEMP/deploy_key"
+            ( umask 077; printf '%s\n' "$PAGES_DEPLOY_KEY" > "$UFC_DEPLOY_KEY" )
+          fi
+          unset PAGES_DEPLOY_KEY
+          bash scripts/daily_pipeline.sh
+
+      - name: Odds snapshot
+        if: inputs.task == 'odds'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: |
+          mkdir -p data/logs
+          step() { echo "step: $1" > data/logs/LAST_FAILURE.txt; }
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            echo "dry run: no snapshot taken, no credits spent"
+            step "state check"; uv run python -m ufc.deploy state-check
+          else
+            step "odds snapshot"; uv run python -m ufc.odds snapshot
+            step "state save"; uv run python -m ufc.deploy state-save
+          fi
+          rm -f data/logs/LAST_FAILURE.txt
+
+      - name: Verify predictions on this runner
+        if: inputs.task == 'verify'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          uv run python -m ufc.deploy state-load
+          uname -m
+          uv run python -m ufc.predict verify
+
+      - name: Open or update the failure issue
+        if: failure() && !inputs.dry_run && inputs.task != 'verify'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          LABEL: pipeline-failure-${{ inputs.task }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            echo "Task ${{ inputs.task }} failed at $(date -u +%Y-%m-%dT%H:%M:%SZ)."
+            echo "Run: $RUN_URL"
+            echo
+            echo '```'
+            cat data/logs/LAST_FAILURE.txt 2>/dev/null || echo "Failed in a setup step; see the run log."
+            echo '```'
+          } > "$RUNNER_TEMP/raw.md"
+          # GitHub masks secrets in logs, not in text we post, so mask them here.
+          uv run python -m ufc.deploy redact < "$RUNNER_TEMP/raw.md" > "$RUNNER_TEMP/issue.md" \
+            || printf 'Task ${{ inputs.task }} failed; see %s\n' "$RUN_URL" > "$RUNNER_TEMP/issue.md"
+          gh label create "$LABEL" --color B60205 --force -R "$REPO"
+          issue=$(gh issue list -R "$REPO" --label "$LABEL" --state open --json number --jq '.[0].number')
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" -R "$REPO" --body-file "$RUNNER_TEMP/issue.md"
+          else
+            gh issue create -R "$REPO" --label "$LABEL" \
+              --title "Pipeline failure: ${{ inputs.task }}" --body-file "$RUNNER_TEMP/issue.md"
+          fi
+
+      - name: Close the failure issue after a full success
+        if: success() && !inputs.dry_run && inputs.task != 'verify'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LABEL: pipeline-failure-${{ inputs.task }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          issue=$(gh issue list -R "$REPO" --label "$LABEL" --state open --json number --jq '.[0].number' || true)
+          if [ -n "$issue" ]; then
+            gh issue close "$issue" -R "$REPO" --comment "Recovered: $RUN_URL"
+          fi

@@ -1,0 +1,28 @@
+# Copy to .github/workflows/ in the private state repo (docs/CLOUD_PIPELINE.md, D82).
+name: daily
+on:
+  schedule:
+    - cron: "17 19 * * *"  # upstream commits land around 18:00 UTC
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        type: boolean
+        default: true
+concurrency:
+  group: ufc-state  # every job that touches the state queues here
+  cancel-in-progress: false
+permissions:
+  contents: write
+  issues: write
+jobs:
+  daily:
+    # Scheduled runs only while the repo variable PIPELINE_LIVE is "true".
+    if: github.event_name != 'schedule' || vars.PIPELINE_LIVE == 'true'
+    uses: RusteenSalehi/ufc-fight-predictor/.github/workflows/pipeline.yml@main
+    with:
+      task: daily
+      dry_run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+      runner: ${{ vars.UFC_RUNNER || 'ubuntu-24.04-arm' }}
+    secrets:
+      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      PAGES_DEPLOY_KEY: ${{ secrets.PAGES_DEPLOY_KEY }}
