@@ -227,6 +227,17 @@ def deploy(
     """Build, assemble into ``work``, check, then (unless ``dry_run``) commit
     to ``gh-pages`` and push it. Returns a process exit code."""
     web = repo / "web"
+    data = repo / "data"
+    # D82: the site never shows files the state repo does not hold yet.
+    if (
+        not dry_run
+        and (data / ".git").exists()
+        and _git("status", "--porcelain", "--", "publish", cwd=data)
+    ):
+        raise DeployError(
+            "data/publish/ has changes not saved to the state repo; "
+            "run `uv run python -m ufc.deploy state-save` first"
+        )
     logger.info("building the site with base %s", BASE_PATH)
     subprocess.run(
         ["npm", "run", "build", "--", f"--base={BASE_PATH}"], cwd=web, check=True

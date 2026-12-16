@@ -134,3 +134,27 @@ def test_no_verify_commit_skips_a_failing_hook(tmp_path):
     with pytest.raises(pages.DeployError, match="no config"):
         pages._git(*ident, "commit", "-q", "-m", "t", cwd=tmp_path)
     pages._git(*ident, "commit", "--no-verify", "-q", "-m", "t", cwd=tmp_path)
+
+
+def test_deploy_refuses_publish_files_the_state_repo_does_not_hold(
+    tmp_path, monkeypatch
+):
+    """D82: when data/ is the state checkout, unsaved publish/ files stop the deploy
+    before anything is built; a dry run is allowed."""
+    data = tmp_path / "data"
+    (data / "publish/public").mkdir(parents=True)
+    pages._git("init", "-q", cwd=data)
+    (data / "publish/public/upcoming.json").write_text("{}")
+    built = []
+    real = pages.subprocess.run
+
+    def run(cmd, *a, **k):
+        if cmd[0] != "git":
+            built.append(cmd)
+            return None
+        return real(cmd, *a, **k)
+
+    monkeypatch.setattr(pages.subprocess, "run", run)
+    with pytest.raises(pages.DeployError, match="not saved to the state repo"):
+        pages.deploy(tmp_path, tmp_path / "work", dry_run=False)
+    assert built == []
