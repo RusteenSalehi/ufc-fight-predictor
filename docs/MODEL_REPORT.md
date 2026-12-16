@@ -1320,3 +1320,136 @@ predictions the wrong way. Worth watching in the live record as debut bouts accu
 their models stay close to 50% for a debutant (mean predicted 49.1% to 50.4% from 2014 to 2022). The debutants'
 win rate itself has risen, from 32.0% in 2014 to about 47% in 2023 to 2024 (1 minus the actual rates
 above); a change in who debuts would explain it, but the data here cannot show that.
+
+## Model revision M4.7
+
+Written by hand on 2026-12-16 from `data/reports/m47/` (`revision.json`, `ablation.json`), which two commands
+write:
+
+    uv run python -m ufc.models.revision_m47 run
+    uv run python -m ufc.models.revision_m47 ablation
+
+**Question.** Age reaches the model only at the group level (age, years past 32, years past the class
+median, the bout's age for its class), so two 36-year-olds look alike whether one is still at his best and
+the other is fading. Does comparing each fighter with his own past help? Family 17 (`decline`) holds eight
+as-of differences: last 3 bouts minus career for significant strikes landed minus absorbed per minute,
+strikes absorbed per minute, knockdowns absorbed per 15 minutes (unshrunk rates) and deserved win share
+(M4.6's performance model, fitted on training only), and each of the four times years past 32. A fighter
+needs 6 earlier bouts with stats, so a column is known in 20.0% of training bouts and 33.0% of validation
+bouts (both fighters must qualify; `revision.json`, `coverage`). The design, the columns and the adoption
+rule were registered in DECISIONS D84 and committed before any variant was run. No upcoming bout was read.
+
+### 0. The base no longer reproduces the registered candidate
+
+Unlike M4.5 and M4.6, `base` does not repeat the candidate's validation probabilities or the saved backtest
+exactly (largest fold difference in log loss 0.0037; `backtest_reproduces_saved`). The cause is the data,
+not the code: the database is now built from upstream commit `32a9443`, the candidate from `96adace`. The
+newer snapshot has 8 more bouts before 2025 and revised stat lines in about a hundred, which moves the
+ratings and so the Elo, opponent-quality and opponent-adjusted inputs of nearly every bout. Built from the
+same database with and without the family 17 code, every existing column of the feature table is
+bit-identical. `base` and `decline` are fitted on the same rows from the same snapshot, so the comparison
+the rule reads is paired; the absolute numbers below are the production recipe on today's data, not the
+saved candidate's.
+
+### 1. Family 17 under the pre-registered rule
+
+| | base | decline | difference (95% interval) |
+|---|---:|---:|---:|
+| validation log loss, uncalibrated, mean of seeds 0-4 (**rule**) | 0.6366 | 0.6362 | -0.0004 (-0.0013 to +0.0005) |
+| validation log loss, Platt cross-validated | 0.6358 | 0.6352 | -0.0006 (-0.0016 to +0.0004) |
+| backtest 2013-2024, 5,702 bouts (**rule**) | 0.6605 | 0.6599 | -0.0006 (-0.0012 to +0.0000) |
+| secondary 2025-2026, 1,051 bouts (already seen) | 0.6226 | 0.6225 | -0.0001 (-0.0022 to +0.0017) |
+
+Per seed, the uncalibrated validation difference is -0.0000, -0.0016, -0.0007, -0.0006 and +0.0011. By
+backtest year it ranges from -0.0032 (2018) to +0.0010 (2022); it is lower or equal in every year from 2013
+to 2024 except 2020 and 2022.
+
+**Fighters aged 32+** (bouts with exactly one fighter 32 or older, from his side; criterion 3 reads the
+absolute gap between his mean predicted probability and his win rate):
+
+| period | bouts | win rate | gap, base | gap, decline | log loss, base | log loss, decline |
+|---|---:|---:|---:|---:|---:|---:|
+| backtest 2013-2024 (**rule**) | 2,362 | 0.3997 | +0.0189 (-0.0007 to +0.0374) | +0.0197 (+0.0000 to +0.0381) | 0.6531 | 0.6527 |
+| validation (**rule**) | 468 | 0.3782 | +0.0083 (-0.0330 to +0.0489) | +0.0073 (-0.0339 to +0.0481) | 0.6190 | 0.6182 |
+| secondary 2025-2026 (already seen) | 478 | 0.3452 | +0.0082 | +0.0089 | 0.5932 | 0.5918 |
+
+Both versions overrate the 32+ fighter slightly on the backtest (positive gap), and `decline` by 0.0007
+more. Bouts with both fighters 32+ (reported, not in the rule): log loss 0.6612 against 0.6606 on the
+backtest (878 bouts), 0.6238 against 0.6246 on validation (216).
+
+| criterion (D84) | result |
+|---|---|
+| 1. validation difference negative, interval's upper end below +0.001 | **yes**: -0.0004, upper end +0.0005 |
+| 2. backtest 2013-2024 improves | **yes**: -0.0006 |
+| 3. 32+ calibration gap not larger, backtest and validation | **no**: backtest 0.0189 to 0.0197; validation 0.0083 to 0.0073 |
+
+**Family 17 fails criterion 3 and is not recommended for adoption.**
+
+### 2. The M4.5 slices
+
+Older fighter's side, older by 6+ years; validation uses seed-mean calibrated probabilities. Log-loss
+difference is `decline` minus `base`, paired.
+
+| slice | period | bouts | gap, base | gap, decline | log loss difference (95% interval) |
+|---|---|---:|---:|---:|---:|
+| any 6-year gap | validation | 274 | +0.0529 | +0.0516 | -0.0015 (-0.0037 to +0.0006) |
+| older, rated 50+ higher | validation | 54 | +0.1001 | +0.0986 | -0.0062 (-0.0114 to -0.0012) |
+| older, rated 100+ higher | validation | 20 | +0.1272 | +0.1240 | -0.0100 (-0.0194 to -0.0012) |
+| older, rated 50+ lower | validation | 71 | +0.1274 | +0.1255 | +0.0025 (-0.0010 to +0.0067) |
+| any 6-year gap | backtest 2013-2024 | 1,455 | +0.0396 | +0.0404 | +0.0000 (-0.0012 to +0.0013) |
+| older, rated 50+ higher | backtest 2013-2024 | 358 | +0.0352 | +0.0374 | +0.0006 (-0.0022 to +0.0032) |
+| older, rated 100+ higher | backtest 2013-2024 | 131 | -0.0416 | -0.0384 | +0.0028 (-0.0019 to +0.0074) |
+| older, rated 50+ lower | backtest 2013-2024 | 370 | +0.0649 | +0.0648 | -0.0003 (-0.0026 to +0.0019) |
+
+On validation the family helps the elite-veteran slices, with intervals that exclude zero on 54 and 20
+bouts; on the backtest, with about seven times the bouts, the same slices get slightly worse. The model
+still overrates the older fighter in both periods, as M4.5 found, and family 17 does not change that.
+
+### 3. Ablation with family 17 in the model
+
+Validation log loss without the family minus with it (positive: the family helps), seeds 0 to 4, full
+model 0.6362. The M4.5 candidate's own ablation (older snapshot, without family 17) is beside it.
+
+| family | inputs | with family 17 | M4.5 candidate |
+|---|---:|---:|---:|
+| physical | 6 | +0.0009 (-0.0020 to +0.0039) | -0.0004 |
+| record | 15 | -0.0001 (-0.0023 to +0.0023) | -0.0012 |
+| striking | 30 | +0.0007 (-0.0016 to +0.0027) | +0.0007 |
+| grappling | 24 | -0.0013 (-0.0038 to +0.0013) | -0.0015 |
+| durability | 13 | -0.0007 (-0.0029 to +0.0014) | -0.0009 |
+| activity | 2 | +0.0011 (-0.0004 to +0.0027) | +0.0003 |
+| weight change | 3 | +0.0000 (-0.0003 to +0.0003) | -0.0004 |
+| opponent quality | 4 | **+0.0033 (+0.0009 to +0.0059)** | +0.0029 |
+| opponent-adjusted stats | 20 | **+0.0040 (+0.0003 to +0.0077)** | +0.0038 |
+| style matchup | 5 | +0.0000 (-0.0013 to +0.0014) | -0.0007 |
+| debut | 1 | +0.0004 (-0.0005 to +0.0012) | -0.0002 |
+| cardio | 9 | +0.0000 (-0.0008 to +0.0009) | -0.0001 |
+| rating | 1 | +0.0017 (-0.0017 to +0.0050) | +0.0009 |
+| age shape | 3 | -0.0005 (-0.0029 to +0.0019) | -0.0011 |
+| **decline (17)** | 8 | +0.0004 (-0.0005 to +0.0013) | |
+| level | 3 | -0.0001 (-0.0008 to +0.0007) | +0.0001 |
+
+Opponent quality and opponent-adjusted stats remain the only families whose intervals exclude zero.
+Family 17's contribution is small and inside its interval.
+
+### Recommendation (not applied)
+
+**Do not adopt family 17.** It passes the two log-loss criteria and fails the calibration criterion by
+0.0007 on the backtest, a difference far inside that gap's own interval (about ±0.019). The rule was fixed
+before the run so the verdict would not depend on how close the margin was; overriding it because the
+miss is small would be the same mistake M4.5 refused to make in the other direction (D56). Read plainly,
+the evidence is that family 17 is worth at most a few ten-thousandths of log loss and does not change how
+the model treats fighters past 32: it neither fixes the slight overrating of older fighters nor makes it
+meaningfully worse. The columns stay in the feature table as candidates that no model reads, like families
+14 and 16. No model was saved, nothing was refitted, and `data/models/approved.json` is unchanged.
+
+**Why it may not help, as a hypothesis (not tested).** The family is defined only when both fighters have
+6 earlier bouts with stats, a fifth of training bouts; and a three-bout window of per-minute rates is
+noisy, so "recent minus career" is mostly noise for any one fighter. The model also already reads last-3,
+last-5 and time-decayed versions of the same rates beside the career ones (families 3 and 5), from which a
+tree can form a similar contrast.
+
+**Limits.** The comparison ran on a newer upstream snapshot than the registered candidate (section 0).
+Validation has 1,017 bouts, so differences under about 0.001 cannot be told from noise. The 2025 to 2026
+folds read test-period outcomes that had been looked at before; they were logged in
+`test_diagnostics.jsonl` and used for no decision.
