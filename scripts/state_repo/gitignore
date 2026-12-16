@@ -1,0 +1,10 @@
+# .gitignore of the private state repo (data/ is its checkout; DECISIONS D82).
+# The database is a release asset named by db.json; the rest is reproducible or local.
+ufc.db
+ufc.db-journal
+*.db.part
+backups/
+external/
+cache/
+features/
+logs/
