@@ -1209,3 +1209,114 @@ finishes, where the stats cover a shorter, different kind of fight; a finishing 
 knockdown. Damage that the stats do not record (a hurt opponent, a near-finish) is invisible to it. The
 2025 to 2026 folds and the example bouts read test-period outcomes that had been looked at before; they
 were logged and used for no decision.
+
+## Debutant calibration
+
+Written by hand on 2026-12-15 from `data/reports/debut/debut.json`, which one command writes (and prints these
+tables):
+
+    uv run python -m ufc.models.debut
+
+**Question.** On bouts where exactly one fighter is a UFC debutant, is the model too soft on debutants (it
+gives them more than they win), too harsh (less than they win), or about right? Every prediction is read
+as the experienced fighter's probability. Analysis only: no model was changed, and nothing here feeds a
+selection.
+
+**Samples.** The M4.5 recipe (the production refit's recipe) in its walk-forward folds, from the M4.6
+record (`data/reports/m46/backtest.parquet`, column `base`, which that run checked reproduces the saved
+backtest exactly), and the registered candidate `xgboost-ed7a4d35-852c380d` on validation
+(`validation.parquet`, seed 0; the command checks it reproduces the candidate's recorded validation log
+loss exactly). The validation sample is not fully out of sample: the Platt calibrator was fitted on those
+bouts. The 2025 to 2026 folds are in the test period and had been looked at before; reading them is logged
+in `data/models/test_diagnostics.jsonl` and used for no decision. The rule was set in the command before
+it ran: the verdict comes from the pooled 2013 to 2024 walk-forward; a 95% bootstrap interval of
+(predicted minus actual) above zero is "too harsh", below zero "too soft", otherwise "about right". The
+buckets (under 40%, 40-50%, 50-60%, 60-70%, 70% and over) were also fixed before the run.
+
+**Overall.** Mean predicted probability and actual win rate of the experienced fighter (Wilson 95%
+interval), the gap with its bootstrap interval, and the debutants' win rate.
+
+| sample | bouts | predicted | actual (95%) | gap, pts (95%) | debutant win rate | verdict |
+|---|---:|---:|---:|---:|---:|---|
+| walk-forward 2013-2024 (decides) | 998 | 50.6% | 57.2% (54.1 to 60.3) | -6.6 (-9.6 to -3.7) | 42.8% | too soft |
+| walk-forward 2023-2024 | 168 | 52.4% | 53.0% (45.4 to 60.4) | -0.6 (-7.6 to +6.7) | 47.0% | about right |
+| validation 2023-2024, registered candidate | 168 | 54.9% | 53.0% (45.4 to 60.4) | +1.9 (-5.0 to +9.2) | 47.0% | about right |
+| walk-forward 2025-2026 (test period, already seen) | 166 | 53.2% | 46.4% (39.0 to 54.0) | +6.8 (-0.5 to +14.1) | 53.6% | about right |
+
+**By bucket**, walk-forward 2013-2024:
+
+| experienced fighter's probability | bouts | mean predicted | actual win rate | 95% interval |
+|---|---:|---:|---:|---:|
+| 0% to 40% | 71 | 36.5% | 43.7% | 32.7 to 55.2 |
+| 40% to 50% | 419 | 45.7% | 51.3% | 46.5 to 56.1 |
+| 50% to 60% | 394 | 54.6% | 62.2% | 57.3 to 66.8 |
+| 60% to 70% | 112 | 63.4% | 71.4% | 62.5 to 79.0 |
+| 70% to 100% | 2 | 70.3% | 0.0% | 0.0 to 65.8 |
+
+Walk-forward 2023-2024:
+
+| experienced fighter's probability | bouts | mean predicted | actual win rate | 95% interval |
+|---|---:|---:|---:|---:|
+| 0% to 40% | 13 | 37.3% | 30.8% | 12.7 to 57.6 |
+| 40% to 50% | 58 | 45.1% | 46.6% | 34.3 to 59.2 |
+| 50% to 60% | 61 | 55.2% | 50.8% | 38.6 to 62.9 |
+| 60% to 70% | 36 | 64.8% | 75.0% | 58.9 to 86.2 |
+
+Validation 2023-2024, registered candidate:
+
+| experienced fighter's probability | bouts | mean predicted | actual win rate | 95% interval |
+|---|---:|---:|---:|---:|
+| 0% to 40% | 7 | 35.4% | 28.6% | 8.2 to 64.1 |
+| 40% to 50% | 60 | 45.0% | 41.7% | 30.1 to 54.3 |
+| 50% to 60% | 37 | 54.9% | 43.2% | 28.7 to 59.1 |
+| 60% to 70% | 48 | 64.2% | 68.8% | 54.7 to 80.1 |
+| 70% to 100% | 16 | 72.4% | 81.2% | 57.0 to 93.4 |
+
+Walk-forward 2025-2026 (test period, already seen):
+
+| experienced fighter's probability | bouts | mean predicted | actual win rate | 95% interval |
+|---|---:|---:|---:|---:|
+| 0% to 40% | 24 | 35.2% | 20.8% | 9.2 to 40.5 |
+| 40% to 50% | 41 | 44.7% | 26.8% | 15.7 to 41.9 |
+| 50% to 60% | 44 | 53.8% | 56.8% | 42.2 to 70.3 |
+| 60% to 70% | 50 | 65.5% | 58.0% | 44.2 to 70.6 |
+| 70% to 100% | 7 | 73.5% | 100.0% | 64.6 to 100.0 |
+
+**By year**, walk-forward (gap = predicted minus actual for the experienced fighter):
+
+| year | bouts | mean predicted | actual win rate | gap (pts) | 95% interval |
+|---|---:|---:|---:|---:|---:|
+| 2013 | 76 | 54.3% | 46.1% | +8.2 | -2.8 to +19.2 |
+| 2014 | 103 | 50.4% | 68.0% | -17.6 | -26.7 to -8.4 |
+| 2015 | 56 | 49.4% | 58.9% | -9.6 | -22.4 to +2.9 |
+| 2016 | 90 | 49.3% | 62.2% | -12.9 | -22.6 to -2.7 |
+| 2017 | 86 | 49.6% | 46.5% | +3.1 | -7.5 to +13.2 |
+| 2018 | 83 | 50.2% | 51.8% | -1.6 | -12.2 to +8.8 |
+| 2019 | 103 | 50.2% | 58.3% | -8.0 | -17.7 to +1.7 |
+| 2020 | 83 | 49.8% | 61.4% | -11.7 | -21.3 to -1.9 |
+| 2021 | 73 | 49.1% | 64.4% | -15.2 | -25.9 to -3.3 |
+| 2022 | 77 | 50.1% | 61.0% | -10.9 | -21.1 to +0.0 |
+| 2023 | 102 | 51.8% | 50.0% | +1.8 | -7.3 to +10.9 |
+| 2024 | 66 | 53.2% | 57.6% | -4.4 | -15.7 to +7.7 |
+| 2025 (test period, already seen) | 81 | 54.1% | 48.1% | +6.0 | -4.6 to +16.2 |
+| 2026 (test period, already seen) | 85 | 52.3% | 44.7% | +7.6 | -2.3 to +17.4 |
+
+### Verdict
+
+**By the rule fixed before the run: too soft on debutants.** Over 2013 to 2024 the experienced fighter won
+57.2% of these bouts and was given 50.6% on average, a gap whose interval excludes zero; it shows in every
+bucket but the two-bout top one.
+
+**For the model on the site today: about right, within wide intervals.** The softness is a 2013 to 2022
+pattern. In the out-of-sample 2023 and 2024 folds, the years closest to the production model, the gap is
+-0.6 points (-7.6 to +6.7), and the registered candidate on validation is +1.9 (-5.0 to +9.2). The 2025 to
+2026 folds lean the other way (+6.8, -0.5 to +14.1), not significantly, and they were already seen. With
+about 170 such bouts in two years, a bias smaller than about 7 points either way cannot be detected.
+
+**What follows.** No change to the model. A debut adjustment fitted on the full history would push recent
+predictions the wrong way. Worth watching in the live record as debut bouts accumulate.
+
+**Why the earlier folds are soft, as a hypothesis (not tested).** Early folds train on fewer bouts, and
+their models stay close to 50% for a debutant (mean predicted 49.1% to 50.4% from 2014 to 2022). The debutants'
+win rate itself has risen, from 32.0% in 2014 to about 47% in 2023 to 2024 (1 minus the actual rates
+above); a change in who debuts would explain it, but the data here cannot show that.
