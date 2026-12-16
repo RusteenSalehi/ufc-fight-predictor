@@ -367,7 +367,7 @@ def run_validation(
         delayed(_fit_validation)(v.recipe(recipe), s, *builds[v.config_key])
         for v, s in tasks
     )
-    out = reference[["bout_id", "date", "label", "d_age", "d_elo"]].copy()
+    out = reference[["bout_id", "date", "label", "d_age", "d_elo", "lvl_age"]].copy()
     y = reference["label"].to_numpy(dtype=np.float64)
     folds = fold_ids(reference["date"].to_numpy())
     out["p_elo"] = predict(EloModel(), reference, ELO_SPEC)
@@ -435,7 +435,9 @@ def run_fold(
         train, valid, scored = built[variant.config_key]
         candidate, _ = fit_recipe(variant.recipe(recipe), train, valid, dates.train_end)
         if out is None:
-            out = scored[["bout_id", "date", "label", "d_age", "d_elo"]].copy()
+            out = scored[
+                ["bout_id", "date", "label", "d_age", "d_elo", "lvl_age"]
+            ].copy()
             out["year"] = year
             out["p_elo"] = predict(EloModel(), scored, ELO_SPEC)
         elif list(scored["bout_id"]) != list(out["bout_id"]):
