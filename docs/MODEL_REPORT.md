@@ -1344,8 +1344,9 @@ rule were registered in DECISIONS D84 and committed before any variant was run. 
 Unlike M4.5 and M4.6, `base` does not repeat the candidate's validation probabilities or the saved backtest
 exactly (largest fold difference in log loss 0.0037; `backtest_reproduces_saved`). The cause is the data,
 not the code: the database is now built from upstream commit `32a9443`, the candidate from `96adace`. The
-newer snapshot has 8 more bouts before 2025 and revised stat lines in about a hundred, which moves the
-ratings and so the Elo, opponent-quality and opponent-adjusted inputs of nearly every bout. Built from the
+newer snapshot has 8 more bouts before 2025; about a hundred bouts' rate features differ from the feature
+table saved at training, and the ratings move, and with them the Elo, opponent-quality and
+opponent-adjusted inputs of nearly every bout. Built from the
 same database with and without the family 17 code, every existing column of the feature table is
 bit-identical. `base` and `decline` are fitted on the same rows from the same snapshot, so the comparison
 the rule reads is paired; the absolute numbers below are the production recipe on today's data, not the
